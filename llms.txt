@@ -58,6 +58,12 @@
 - Global Central Bank FX, US Treasury Yields & Sovereign Macro API (ECB + US Treasury + World Bank): Live FX + 30d bps momentum, Treasury rates & CPI/GDP/unemployment (`https://aoe-gv-engine.fly.dev/pods/macro-fx/openapi.json`).
 - Global CVE & Supply-Chain Security Intel API (OSV.dev): Normalized advisories & fixed versions across PyPI, npm, Go, crates.io, Maven (`https://aoe-gv-engine.fly.dev/pods/vuln-intel/openapi.json`).
 
+## Technical Guides
+
+- [EU AI Act Article 50 & Annex III Compliance Checklist (2026)](https://globalvisions.it/guides/eu-ai-act-article-50-checklist/)
+- [How to Add llms.txt, AI robots.txt & /.well-known/agent-card.json](https://globalvisions.it/guides/llms-txt-agent-card-guide/)
+- [Polymarket Spread & Mispricing Scanner in Python](https://globalvisions.it/guides/polymarket-arbitrage-api-python/)
+
 ## Links
 
 - [EU TED Public Tenders API](https://globalvisions.it/eu-tenders-api/)

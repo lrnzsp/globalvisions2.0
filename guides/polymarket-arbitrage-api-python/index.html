@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polymarket Spread &amp; Mispricing Scanner in Python (YES+NO Edge in bps) | Global Visions</title>
+  <meta name="description" content="How to scan live Polymarket markets in Python for YES+NO probability-sum divergence (bps), 24h volume velocity, and liquidity anomalies without brittle Gamma API scraping." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://globalvisions.it/guides/polymarket-arbitrage-api-python/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Global Visions" />
+  <meta property="og:url" content="https://globalvisions.it/guides/polymarket-arbitrage-api-python/" />
+  <meta property="og:title" content="Polymarket Spread & Mispricing Scanner in Python (bps)" />
+  <meta property="og:description" content="Detect live YES+NO probability-sum edge (bps) and volume velocity spikes across Polymarket via REST, MCP, or HTTP 402 from €0.99." />
+  <meta property="og:image" content="https://globalvisions.it/og/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Polymarket Spread & Mispricing Scanner in Python" />
+  <meta name="twitter:description" content="Working Python code to pull ranked YES+NO spread anomalies (bps) and volume velocity signals across live Polymarket markets." />
+  <meta name="twitter:image" content="https://globalvisions.it/og/og-en.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Polymarket Spread & Mispricing Scanner in Python (YES+NO Edge in bps)",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "author": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it/" },
+    "publisher": { "@type": "Organization", "name": "Global Visions OÜ", "logo": { "@type": "ImageObject", "url": "https://globalvisions.it/assets/logo-512.png" } },
+    "mainEntityOfPage": "https://globalvisions.it/guides/polymarket-arbitrage-api-python/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Global Visions", "item": "https://globalvisions.it/" },
+      { "@type": "ListItem", "position": 2, "name": "Polymarket API", "item": "https://globalvisions.it/polymarket-api/" },
+      { "@type": "ListItem", "position": 3, "name": "Python Spread Scanner Guide", "item": "https://globalvisions.it/guides/polymarket-arbitrage-api-python/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --bg:#080808; --soft:#121212; --fg:#f5f3ee; --dim:#a8a49b; --border:rgba(245,243,238,0.14); --accent:#ff5d2e; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; }
+    header { max-width:960px; margin:0 auto; padding:1.3rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+    header a { color:var(--fg); }
+    nav { display:flex; gap:1rem; flex-wrap:wrap; font-size:0.9rem; }
+    nav a { color:var(--dim); }
+    article { max-width:820px; margin:0 auto; padding:3rem 1.5rem 5rem; display:grid; gap:1.5rem; }
+    h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; }
+    h2 { font-family:var(--serif); font-weight:400; font-size:1.75rem; margin-top:1rem; }
+    p, li { color:#dcd8ce; }
+    ul { padding-left:1.3rem; display:grid; gap:0.5rem; }
+    pre { background:#050505; border:1px solid var(--border); border-radius:10px; padding:1rem; overflow:auto; font-size:0.83rem; }
+    .cta { background:var(--soft); border:1px solid rgba(255,93,46,0.55); border-radius:16px; padding:1.5rem; display:grid; gap:0.8rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.78rem 1.35rem; border-radius:999px; background:var(--accent); color:#080808; font-weight:700; width:fit-content; }
+    footer { max-width:960px; margin:0 auto; padding:2rem 1.5rem 3rem; border-top:1px solid var(--border); color:var(--dim); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/polymarket-api/">Live Polymarket API</a>
+      <a href="/agent-data/">All 10 Quant &amp; Agent APIs</a>
+      <a href="https://github.com/lrnzsp/globalvisions-agent-data-mcp" target="_blank" rel="noopener">MCP Server</a>
+    </nav>
+  </header>
+
+  <article>
+    <p style="color:var(--dim);font-size:0.86rem;">Published Dec 5, 2026 · Quant &amp; Trading Engineering Guide · Global Visions OÜ</p>
+    <h1>Scanning Polymarket Spreads &amp; Mispricing Signals in Python (YES+NO Edge in bps)</h1>
+    <p>
+      In binary prediction markets, a frictionless contract satisfies <code>P(YES) + P(NO) = 1.00</code>. During breaking macro news, regulatory rulings, or thin orderbook transitions, Polymarket contracts frequently deviate from parity by 30 to 250+ basis points (bps) while 24-hour volume surges faster than resting liquidity.
+    </p>
+    <p>
+      Parsing raw Gamma endpoints manually requires normalizing string-encoded JSON arrays, filtering stale/closed contracts, and computing probability-sum divergence alongside liquidity depth. Below is how to pull pre-ranked signals in 8 lines of Python using Global Visions' live API or MCP server.
+    </p>
+
+    <h2>1. Live Python Example (Free Preview &amp; Paid Full Feed)</h2>
+    <pre>import httpx
+
+# Free 3-market live preview (no API key required)
+preview = httpx.get("https://aoe-gv-engine.fly.dev/pods/prediction-arb/v1/preview").json()
+for sig in preview["records"]:
+    print(sig["question"][:60], "| edge_bps:", sig["spread_edge_bps"], "| vol24h:", sig["volume_24h_usd"])
+
+# Production query (up to 50 ranked signals/call — Nano Pass starts at €0.99)
+prod = httpx.get(
+    "https://aoe-gv-engine.fly.dev/pods/prediction-arb/v1/signals",
+    params={"min_volume_24h": 10000, "limit": 25},
+    headers={"X-API-Key": "aoe_live_YOUR_KEY"},
+).json()</pre>
+
+    <h2>2. Combining Prediction Market Signals With Macro, SEC &amp; DeFi Feeds</h2>
+    <p>
+      Prediction market price moves often lag or lead official catalysts. With one wildcard Global Visions API key (from <strong>€0.99 for 15 calls</strong> up to <strong>€199 for 20,000 calls</strong>, or native <strong>HTTP 402</strong> per request), the same bot can cross-check:
+    </p>
+    <ul>
+      <li><strong>US SEC EDGAR 8-K &amp; Form 4</strong> (<code>/pods/sec-filings</code>) for corporate catalysts.</li>
+      <li><strong>DeFiLlama Risk-Adjusted Yields &amp; Exploits</strong> (<code>/pods/defi-intel</code>) for on-chain risk-off triggers.</li>
+      <li><strong>US Federal Register &amp; NIH ClinicalTrials</strong> (<code>/pods/us-regulations</code>, <code>/pods/clinical-trials</code>) for regulatory &amp; biotech resolution dates.</li>
+    </ul>
+
+    <div class="cta">
+      <strong>Test Live Polymarket Signals &amp; Grab a €0.99 Nano API Pass</strong>
+      <p>Try the live browser sandbox free or unlock all 10 international quant &amp; agent feeds starting at €0.99 (15 calls, repeatable top-ups).</p>
+      <a class="btn" href="/polymarket-api/">Open Live Polymarket Scanner API →</a>
+    </div>
+  </article>
+
+  <footer>
+    Global Visions OÜ · Tallinn, Estonia · Data intelligence API only — not financial advice. · <a href="/guides/eu-ai-act-article-50-checklist/">Guide: EU AI Act Checklist →</a>
+  </footer>
+</body>
+</html>
