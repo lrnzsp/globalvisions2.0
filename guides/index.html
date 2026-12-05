@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engineering, AI Compliance &amp; Agent Infrastructure Guides | Global Visions</title>
+  <meta name="description" content="Free 2026 engineering guides by Global Visions OÜ: EU AI Act Article 50, EU CRA CycloneDX 1.5 SBOM, llms.txt & A2A agent-card.json, MCP HTTP 402 + Stripe monetization, and Polymarket arbitrage APIs." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://globalvisions.it/guides/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Global Visions" />
+  <meta property="og:url" content="https://globalvisions.it/guides/" />
+  <meta property="og:title" content="Engineering & AI Compliance Guides | Global Visions" />
+  <meta property="og:description" content="Practical 2026 engineering guides on EU AI Act, EU CRA SBOM, llms.txt GEO, MCP HTTP 402 monetization, and Polymarket spreads." />
+  <meta property="og:image" content="https://globalvisions.it/og/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Engineering & AI Compliance Guides | Global Visions" />
+  <meta name="twitter:description" content="Practical 2026 engineering guides with live code, tables, and interactive tools." />
+  <meta name="twitter:image" content="https://globalvisions.it/og/og-en.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Global Visions Engineering & AI Compliance Guides",
+    "url": "https://globalvisions.it/guides/",
+    "publisher": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Global Visions", "item": "https://globalvisions.it/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://globalvisions.it/guides/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --bg:#080808; --soft:#121212; --fg:#f5f3ee; --dim:#a8a49b; --border:rgba(245,243,238,0.14); --accent:#ff5d2e; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    header { max-width:960px; margin:0 auto; padding:1.3rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+    nav { display:flex; gap:1rem; flex-wrap:wrap; font-size:0.9rem; color:var(--dim); }
+    main { max-width:960px; margin:0 auto; padding:3rem 1.5rem 5rem; display:grid; gap:2rem; }
+    h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.2rem); line-height:1.1; }
+    .grid { display:grid; gap:1.1rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+    .card { background:var(--soft); border:1px solid var(--border); border-radius:16px; padding:1.35rem; display:grid; gap:0.65rem; transition:border-color 0.2s; }
+    .card:hover { border-color:rgba(255,93,46,0.6); }
+    .tag { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); font-weight:600; }
+    .card h2 { font-family:var(--serif); font-weight:400; font-size:1.35rem; line-height:1.25; }
+    .card p { color:var(--dim); font-size:0.92rem; }
+    footer { max-width:960px; margin:0 auto; padding:2rem 1.5rem 3rem; border-top:1px solid var(--border); color:var(--dim); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/agent-data/">Agent Data APIs</a>
+      <a href="/apps/agent-readiness/">AI Readiness</a>
+      <a href="/apps/eu-ai-act-checker/">EU AI Act</a>
+      <a href="/apps/sbom-cve-auditor/">EU CRA SBOM</a>
+      <a href="/kits/mcp-monetization-kit/">MCP Kit</a>
+    </nav>
+  </header>
+  <main>
+    <div>
+      <h1>Engineering &amp; AI Compliance Guides (2026)</h1>
+      <p style="color:var(--dim);margin-top:0.6rem;max-width:65ch;">Practical blueprints written by Global Visions OÜ engineers—each paired with a live interactive checker, open-source MCP tool, or production starter kit.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="/guides/monetize-mcp-server-http-402-stripe/">
+        <span class="tag">MCP Infrastructure</span>
+        <h2>How to Monetize an MCP Server with HTTP 402 &amp; Stripe in Python</h2>
+        <p>Dual-rail HTTP 402 + Stripe Checkout API keys, SQLite WAL credit ledger, and Glama/Registry distribution.</p>
+      </a>
+      <a class="card" href="/guides/eu-ai-act-article-50-checklist/">
+        <span class="tag">EU AI Act · EN</span>
+        <h2>EU AI Act Article 50 &amp; Annex III Compliance Checklist</h2>
+        <p>Map SaaS &amp; chatbot features to Regulation (EU) 2024/1689 with ready HTML notices &amp; Art. 4 literacy logs.</p>
+      </a>
+      <a class="card" href="/it/guides/eu-ai-act-articolo-50-guida/">
+        <span class="tag">EU AI Act · IT</span>
+        <h2>EU AI Act Articolo 50 e Allegato III: Guida Pratica 2026</h2>
+        <p>Guida operativa in italiano per aziende e team SaaS su obblighi Art. 50, Art. 4 e sanzioni Art. 99.</p>
+      </a>
+      <a class="card" href="/guides/eu-cra-cyclonedx-sbom-guide/">
+        <span class="tag">EU CRA Security</span>
+        <h2>EU Cyber Resilience Act (CRA) SBOM Guide: CycloneDX 1.5</h2>
+        <p>Meet Regulation (EU) 2024/2847 SBOM &amp; 24-hour ENISA reporting rules with live OSV.dev CVE audits.</p>
+      </a>
+      <a class="card" href="/guides/llms-txt-agent-card-guide/">
+        <span class="tag">GEO &amp; AI Search</span>
+        <h2>llms.txt &amp; /.well-known/agent-card.json Complete Guide</h2>
+        <p>Make your website discoverable by ChatGPT Search, Claude, Perplexity, and autonomous A2A agents.</p>
+      </a>
+      <a class="card" href="/guides/polymarket-arbitrage-api-python/">
+        <span class="tag">Quant &amp; Prediction Markets</span>
+        <h2>Polymarket YES+NO Arbitrage Spread API in Python</h2>
+        <p>Detect real-time YES+NO mispricing spreads (bps) and 24h volume velocity with Python &amp; MCP.</p>
+      </a>
+    </div>
+  </main>
+  <footer>
+    Global Visions OÜ · Sepapaja tn 6, 15551 Tallinn, Estonia (VAT EE102615704) · <a href="/wall/" style="color:var(--accent);">€0.99 Global AI Wall</a> · <a href="/the-hundred/" style="color:var(--accent);">The Sovereign Hundred</a>
+  </footer>
+</body>
+</html>
