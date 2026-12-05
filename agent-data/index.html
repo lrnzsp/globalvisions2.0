@@ -124,7 +124,7 @@
       <div class="eyebrow"><span class="dot"></span> International Agent Data Suite · REST · MCP · HTTP 402 / x402 / MPP</div>
       <h1>Structured live intelligence,<br /><em>tailored for autonomous agents.</em></h1>
       <p class="lede">
-        Real-time normalized JSON across <strong>9 live international feeds</strong>: <strong>US SEC EDGAR Filings</strong>, <strong>Polymarket Spread &amp; Mispricing Scanner</strong>, <strong>DeFi Yield &amp; Exploit Risk Intel</strong>, <strong>US Federal Regulatory &amp; Executive Orders</strong>, <strong>Global Catastrophe &amp; Seismic Triggers</strong>, <strong>NIH Biotech Clinical Trials</strong>, <strong>EU Public Tenders (TED v3)</strong>, <strong>US FDA Recalls</strong>, and <strong>Global CVE/OSV Security Advisories</strong>.
+        Real-time normalized JSON across <strong>10 live international feeds</strong>: <strong>US SEC EDGAR Filings</strong>, <strong>Polymarket Spread &amp; Mispricing Scanner</strong>, <strong>DeFi Yield &amp; Exploit Risk Intel</strong>, <strong>ECB FX, US Treasury &amp; Sovereign Macro</strong>, <strong>US Federal Regulatory &amp; Executive Orders</strong>, <strong>Global Catastrophe &amp; Seismic Triggers</strong>, <strong>NIH Biotech Clinical Trials</strong>, <strong>EU Public Tenders (TED v3)</strong>, <strong>US FDA Recalls</strong>, and <strong>Global CVE/OSV Security Advisories</strong>.
         Start for <strong>€3 (50 All-Access calls)</strong>, reload credits anytime onto your existing key, or pay per request over <strong>HTTP 402</strong>.
       </p>
       <div class="actions">
@@ -138,7 +138,7 @@
     <section id="pricing" style="display:grid;gap:1.15rem;">
       <div>
         <h2 style="font-family:var(--serif);font-size:2.1rem;font-weight:400;">Repeatable All-Access Credit Packs</h2>
-        <p class="dim">Every pack unlocks <strong>all 9 live APIs</strong> with a single wildcard <code>X-API-Key</code> (up to 50 records per call). Buy once or top up anytime — no subscription lock-in.</p>
+        <p class="dim">Every pack unlocks <strong>all 10 live APIs</strong> with a single wildcard <code>X-API-Key</code> (up to 50 records per call). Buy once or top up anytime — no subscription lock-in.</p>
       </div>
 
       <div class="topup-bar">
@@ -252,6 +252,16 @@
       </article>
 
       <article class="card">
+        <span class="tag">Macro &amp; Treasury · ECB + US Treasury + World Bank</span>
+        <h2>Central Bank FX, Treasury &amp; Macro</h2>
+        <p class="dim">Official ECB reference FX rates with 30-day momentum (bps), US Treasury interest rate curve, and World Bank CPI/GDP/unemployment indicators.</p>
+        <div class="row">
+          <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/macro-fx/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
+          <button class="btn" type="button" onclick="preview('/pods/macro-fx/v1/preview?base=USD')">Preview Live</button>
+        </div>
+      </article>
+
+      <article class="card">
         <span class="tag">InsurTech &amp; Supply Chain · USGS + NASA EONET</span>
         <h2>Parametric Catastrophe &amp; Seismic Triggers</h2>
         <p class="dim">Geofenced USGS earthquake severity tiers, tsunami flags, and live NASA EONET global hazards (cyclones, wildfires, volcanoes) for reinsurance &amp; logistics agents.</p>
@@ -290,6 +300,7 @@
         <button class="btn" type="button" onclick="preview('/pods/defi-intel/v1/preview?stablecoin_only=true')">DeFi Yields</button>
         <button class="btn" type="button" onclick="preview('/pods/us-regulations/v1/preview?doc_type=rule')">US Regulations</button>
         <button class="btn" type="button" onclick="preview('/pods/catastrophe-triggers/v1/preview?feed=earthquakes')">Catastrophe Triggers</button>
+        <button class="btn" type="button" onclick="preview('/pods/macro-fx/v1/preview?base=USD')">ECB FX &amp; Treasury</button>
         <button class="btn" type="button" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI')">US SEC 8-K</button>
         <button class="btn" type="button" onclick="preview('/pods/clinical-trials/v1/preview?condition=oncology')">Biotech Trials</button>
         <button class="btn" type="button" onclick="preview('/pods/fda-recalls/v1/preview?domain=drug')">US FDA Recalls</button>
