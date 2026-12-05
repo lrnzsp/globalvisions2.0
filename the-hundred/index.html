@@ -81,6 +81,11 @@
     .btn:hover:not(:disabled) { background: var(--gold); color: #050505; }
     .btn-gold { background: var(--gold); color: #050505; border-color: var(--gold); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .preview-tabs { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .tab-pill { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: #050505; color: var(--fg-dim); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+    .tab-pill[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(212, 175, 55, 0.12); }
+    .seal-stage { background: #030303; border: 1px solid var(--gold-soft); border-radius: 14px; padding: 1.25rem; display: grid; place-items: center; }
+    .concierge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border-color: var(--gold-soft); background: linear-gradient(135deg, #0b0a08, #12100b); }
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     th, td { text-align: left; padding: 0.85rem 0.75rem; border-bottom: 1px solid rgba(212, 175, 55, 0.12); }
     th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); font-weight: 500; }
@@ -137,6 +142,30 @@
         </div>
       </div>
       <div id="sov-status" class="dim" style="color:var(--gold);" aria-live="polite"></div>
+
+      <div style="display:grid;gap:0.85rem;margin-top:0.35rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+          <p class="kicker">Live Provenance Certificate Preview</p>
+          <div class="preview-tabs" role="group" aria-label="Preview seat tier">
+            <button type="button" class="tab-pill" data-preview-tier="apex" aria-pressed="true">#001 Apex · €2,500</button>
+            <button type="button" class="tab-pill" data-preview-tier="founding" aria-pressed="false">#002 Founding · €999</button>
+            <button type="button" class="tab-pill" data-preview-tier="patron" aria-pressed="false">#011 Patron · €299</button>
+          </div>
+        </div>
+        <div class="seal-stage">
+          <svg id="live-seal-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" style="width:100%;max-width:680px;height:auto;" role="img" aria-label="Live preview of your Sovereign Hundred Provenance Certificate">
+            <rect width="680" height="250" rx="14" fill="#060606" />
+            <rect x="10" y="10" width="660" height="230" rx="10" fill="none" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.2" />
+            <rect x="17" y="17" width="646" height="216" rx="7" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="1" />
+            <text x="340" y="48" text-anchor="middle" fill="#d4af37" font-family="Inter,system-ui,sans-serif" font-size="11" letter-spacing="4">GLOBAL VISIONS OÜ · THE SOVEREIGN HUNDRED</text>
+            <text id="svg-seat-label" x="340" y="84" text-anchor="middle" fill="#f4f1ea" font-family="Fraunces,Georgia,serif" font-size="22">SEAT #001 / 100 · THE APEX</text>
+            <line x1="160" y1="98" x2="520" y2="98" stroke="#d4af37" stroke-opacity="0.35" />
+            <text id="svg-engraving" x="340" y="142" text-anchor="middle" fill="#d4af37" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="30">Your Name, House or Monogram</text>
+            <text id="svg-motto" x="340" y="176" text-anchor="middle" fill="#b5b0a5" font-family="Inter,system-ui,sans-serif" font-size="13">"Scarcity is the only durable signal."</text>
+            <text id="svg-hash" x="340" y="216" text-anchor="middle" fill="#8b8579" font-family="ui-monospace,monospace" font-size="11">PREVIEW SHA-256 PROVENANCE SEAL · IMMUTABLE UPON SETTLEMENT</text>
+          </svg>
+        </div>
+      </div>
     </section>
 
     <section class="grid" aria-label="Acquisition Tiers">
@@ -174,6 +203,14 @@
       </article>
     </section>
 
+    <section class="card concierge" aria-label="Private Family Office & Corporate Wire Concierge">
+      <div style="display:grid;gap:0.35rem;max-width:60ch;">
+        <p class="kicker">Private Concierge · Family Offices &amp; Corporate Patrons</p>
+        <p class="dim">Acquiring Seat <code>#001</code> (€2,500) or multiple Founding Ten seats via SEPA/SWIFT wire or Estonian EU VAT corporate invoice? Reserve your seat number directly with our Tallinn registry desk.</p>
+      </div>
+      <a class="btn" href="mailto:hello@globalvisions.it?subject=Private%20Acquisition%20%E2%80%94%20The%20Sovereign%20Hundred&amp;body=Preferred%20Tier%20(Apex%20%23001%20%E2%82%AC2%2C500%20%2F%20Founding%20Ten%20%E2%82%AC999%20%2F%20Patron%20%E2%82%AC299)%3A%0ADesired%20Engraving%3A%0AMotto%20(optional)%3A%0ACorporate%20Invoice%20Details%20(if%20applicable)%3A">Request Private Invoice / Wire →</a>
+    </section>
+
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
         <h2 style="font-family:var(--serif);font-weight:300;font-size:1.85rem;">The Permanent Ledger</h2>
@@ -200,6 +237,43 @@
   <script>
     const API_BASE = "https://aoe-gv-engine.fly.dev/sovereign-hundred";
     const statusEl = document.getElementById("sov-status");
+    const engravingInput = document.getElementById("engraving");
+    const mottoInput = document.getElementById("motto");
+    let previewTier = "apex";
+    const PREVIEW_META = {
+      apex: { seat: "#001 / 100", label: "THE APEX" },
+      founding: { seat: "#002 / 100", label: "THE FOUNDING TEN" },
+      patron: { seat: "#011 / 100", label: "PATRON SEAT" },
+    };
+
+    async function updateLiveSeal() {
+      const m = PREVIEW_META[previewTier] || PREVIEW_META.apex;
+      const name = engravingInput.value.trim() || "Your Name, House or Monogram";
+      const motto = mottoInput.value.trim() || "Scarcity is the only durable signal.";
+      document.getElementById("svg-seat-label").textContent = `SEAT ${m.seat} · ${m.label}`;
+      document.getElementById("svg-engraving").textContent = name;
+      document.getElementById("svg-motto").textContent = `"${motto}"`;
+      try {
+        if (window.crypto?.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`GV-SOVEREIGN-100|${m.seat}|${name}|${motto}`));
+          const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24).toUpperCase();
+          document.getElementById("svg-hash").textContent = `PREVIEW SHA-256: ${hex} · SEALED PERMANENTLY ON SETTLEMENT`;
+        }
+      } catch (_) {}
+    }
+
+    for (const tab of document.querySelectorAll("[data-preview-tier]")) {
+      tab.addEventListener("click", () => {
+        previewTier = tab.dataset.previewTier;
+        for (const t of document.querySelectorAll("[data-preview-tier]")) {
+          t.setAttribute("aria-pressed", t === tab ? "true" : "false");
+        }
+        updateLiveSeal();
+      });
+    }
+    engravingInput.addEventListener("input", updateLiveSeal);
+    mottoInput.addEventListener("input", updateLiveSeal);
+    updateLiveSeal();
 
     async function loadLedger() {
       try {
