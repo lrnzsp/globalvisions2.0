@@ -1,0 +1,48 @@
+# Global Visions OÜ — Full Machine Context (llms-full.txt)
+
+> Global Visions OÜ (Sepapaja tn 6, 15551 Tallinn, Estonia · Registry code 16697227 · VAT EE102615704 · hello@globalvisions.it) builds custom AI systems, autonomous data pipelines, compliance micro-tools, and machine-payable APIs in English and Italian.
+
+## 1. Machine Discovery & Protocols
+- Website: https://globalvisions.it/ (Italian: https://globalvisions.it/it/)
+- Concise Discovery: https://globalvisions.it/llms.txt
+- A2A Agent Card: https://globalvisions.it/.well-known/agent-card.json
+- Live Machine Directory JSON: https://aoe-gv-engine.fly.dev/v1/agent-directory.json
+- Open-Source MCP Server (16 tools): https://github.com/lrnzsp/globalvisions-agent-data-mcp
+- Glama MCP Directory: https://glama.ai/mcp/servers/lrnzsp/globalvisions-agent-data-mcp
+- n8n Community Node (8 operations): https://github.com/lrnzsp/n8n-nodes-globalvisions-agent-data
+- GitHub Action (GEO & EU CRA CI): https://github.com/lrnzsp/globalvisions-compliance-action
+
+## 2. 10 Live International Data APIs (Dual-Rail: Stripe X-API-Key + HTTP 402)
+All endpoints support free `GET .../v1/preview`, OpenAPI 3.0.3 specs, HTTP 402 ($0.03–$0.05/call), and repeatable wildcard All-Access credit packs (€0.99 / 15 calls, €3 / 50, €9 / 250, €29 / 1,200, €79 / 5,000, €199 / 20,000) at https://globalvisions.it/agent-data/.
+
+1. EU TED Public Tenders v3 — https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json
+2. US SEC EDGAR Filings (8-K, Form 4, 10-K/Q, SC 13D) — https://aoe-gv-engine.fly.dev/pods/sec-filings/openapi.json
+3. Polymarket YES+NO Spreads & Volume Velocity — https://aoe-gv-engine.fly.dev/pods/prediction-arb/openapi.json
+4. DeFiLlama Risk-Adjusted Yields & Protocol Hacks — https://aoe-gv-engine.fly.dev/pods/defi-intel/openapi.json
+5. Global CVE & OSV Supply-Chain Intel — https://aoe-gv-engine.fly.dev/pods/vuln-intel/openapi.json
+6. US openFDA Drug, Food & Device Recalls — https://aoe-gv-engine.fly.dev/pods/fda-recalls/openapi.json
+7. NIH ClinicalTrials.gov v2 Biotech Catalysts — https://aoe-gv-engine.fly.dev/pods/clinical-trials/openapi.json
+8. US Federal Register Rules & Executive Orders — https://aoe-gv-engine.fly.dev/pods/us-regulations/openapi.json
+9. USGS Seismic & NASA EONET Catastrophe Triggers — https://aoe-gv-engine.fly.dev/pods/catastrophe-triggers/openapi.json
+10. ECB FX + 30d Momentum, US Treasury & World Bank Macro — https://aoe-gv-engine.fly.dev/pods/macro-fx/openapi.json
+
+## 3. Self-Serve Interactive Tools, Kits & Barbell Flagships
+- **AI Agent Readiness & llms.txt Auditor** (https://globalvisions.it/apps/agent-readiness/): Free 10-point live GEO audit, **€0.99 Live Verified SVG Badge** (GitHub README/footer embed), and **€5 Tailored Fix Pack** (`llms.txt`, `robots.txt`, `agent-card.json`, JSON-LD).
+- **EU AI Act Risk Classifier** (https://globalvisions.it/apps/eu-ai-act-checker/): Free Regulation (EU) 2024/1689 classifier + **€9 Compliance Pack** (Art. 50 HTML notice, Art. 4 AI Literacy CSV, Annex III checklist, audit JSON).
+- **EU CRA SBOM & CVE Auditor** (https://globalvisions.it/apps/sbom-cve-auditor/): Free live OSV.dev scan of `package.json`/`requirements.txt` + **€5 CycloneDX 1.5 SBOM & bash patch script**.
+- **MCP + Stripe + HTTP 402 Python Starter Kit** (https://globalvisions.it/kits/mcp-monetization-kit/): Production `.zip` codebase (**€9 Indie / €29 Agency Unlimited**).
+- **The €0.99 Global AI & Indie Live Wall** (https://globalvisions.it/wall/): Permanent clickable showcase tile + verified live SVG badge + €0.99 rank bumps.
+- **The Sovereign Hundred** (https://globalvisions.it/the-hundred/): Strictly 100 permanently numbered obsidian ledger seats (001/100–100/100) with cryptographic SHA-256 provenance certificate (**€299 Patron / €999 Founding Ten / €2,500 Seat #001 Apex**).
+
+## 4. Engineering & Compliance Guides (EN & IT)
+- Guides Hub: https://globalvisions.it/guides/
+- MCP HTTP 402 & Stripe Monetization (EN): https://globalvisions.it/guides/monetize-mcp-server-http-402-stripe/
+- EU AI Act Article 50 & Annex III Checklist (EN): https://globalvisions.it/guides/eu-ai-act-article-50-checklist/
+- EU AI Act Articolo 50 e Allegato III (IT): https://globalvisions.it/it/guides/eu-ai-act-articolo-50-guida/
+- EU CRA CycloneDX 1.5 SBOM Guide (EN): https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/
+- llms.txt & Agent Card Guide (EN): https://globalvisions.it/guides/llms-txt-agent-card-guide/
+- Guida llms.txt e GEO AI Search (IT): https://globalvisions.it/it/guides/guida-llms-txt-ai-search-seo/
+- Polymarket Arbitrage API in Python (EN): https://globalvisions.it/guides/polymarket-arbitrage-api-python/
+- SEC EDGAR Form 4 & 8-K API in Python (EN): https://globalvisions.it/guides/sec-edgar-form-4-8k-api-python/
+- DeFiLlama Yields & Hacks API in Python (EN): https://globalvisions.it/guides/defillama-yield-exploit-api-python/
+- API Bandi Europei TED v3 in Python & n8n (IT): https://globalvisions.it/it/guides/bandi-europei-ted-api-python/

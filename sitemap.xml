@@ -157,6 +157,16 @@
   <url>
     <loc>https://globalvisions.it/guides/llms-txt-agent-card-guide/</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://globalvisions.it/guides/llms-txt-agent-card-guide/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://globalvisions.it/it/guides/guida-llms-txt-ai-search-seo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://globalvisions.it/guides/llms-txt-agent-card-guide/" />
+  </url>
+  <url>
+    <loc>https://globalvisions.it/it/guides/guida-llms-txt-ai-search-seo/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://globalvisions.it/guides/llms-txt-agent-card-guide/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://globalvisions.it/it/guides/guida-llms-txt-ai-search-seo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://globalvisions.it/guides/llms-txt-agent-card-guide/" />
   </url>
   <url>
     <loc>https://globalvisions.it/guides/polymarket-arbitrage-api-python/</loc>
