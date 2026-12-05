@@ -419,8 +419,16 @@
     });
 
     // Auto-unlock Fix Pack when returning from Stripe Checkout (?session_id=cs_live_...)
+    // or auto-prefill/run from Chrome Extension (?url=https://...)
     (async () => {
-      const sid = new URLSearchParams(window.location.search).get("session_id");
+      const qs = new URLSearchParams(window.location.search);
+      const prefillUrl = qs.get("url");
+      if (prefillUrl && !qs.get("session_id")) {
+        urlInput.value = prefillUrl;
+        form.requestSubmit();
+        return;
+      }
+      const sid = qs.get("session_id");
       if (!sid) return;
       scanStatus.textContent = "Verifying your Stripe payment and generating your custom Fix Pack...";
       try {

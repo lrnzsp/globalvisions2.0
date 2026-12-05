@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EU Cyber Resilience Act (CRA) SBOM Guide: CycloneDX 1.5 &amp; CVE Audit (2026) | Global Visions</title>
+  <meta name="description" content="Engineering guide to EU Cyber Resilience Act (Regulation (EU) 2024/2847) SBOM compliance: mandatory CycloneDX 1.5 format, 24-hour ENISA reporting rules, and live OSV.dev CVE auditing for npm & Python." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Global Visions" />
+  <meta property="og:url" content="https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/" />
+  <meta property="og:title" content="EU Cyber Resilience Act (CRA) SBOM & CycloneDX 1.5 Guide (2026)" />
+  <meta property="og:description" content="Meet Regulation (EU) 2024/2847 SBOM and vulnerability handling rules: CycloneDX 1.5 JSON structure, ENISA 24-hour reporting deadlines, and automated OSV.dev CVE scans." />
+  <meta property="og:image" content="https://globalvisions.it/og/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EU Cyber Resilience Act (CRA) SBOM & CycloneDX 1.5 Guide" />
+  <meta name="twitter:description" content="Practical engineering guide to EU CRA SBOM requirements, CycloneDX 1.5 generation, and live npm/Python CVE triage." />
+  <meta name="twitter:image" content="https://globalvisions.it/og/og-en.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "EU Cyber Resilience Act (CRA) SBOM Guide: CycloneDX 1.5 & CVE Audit (2026)",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "author": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it/" },
+    "publisher": { "@type": "Organization", "name": "Global Visions OÜ", "logo": { "@type": "ImageObject", "url": "https://globalvisions.it/assets/logo-512.png" } },
+    "mainEntityOfPage": "https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Global Visions", "item": "https://globalvisions.it/" },
+      { "@type": "ListItem", "position": 2, "name": "EU CRA SBOM & CVE Auditor", "item": "https://globalvisions.it/apps/sbom-cve-auditor/" },
+      { "@type": "ListItem", "position": 3, "name": "EU CRA CycloneDX 1.5 Guide", "item": "https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --bg:#080808; --soft:#121212; --fg:#f5f3ee; --dim:#a8a49b; --border:rgba(245,243,238,0.14); --accent:#ff5d2e; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; }
+    header { max-width:960px; margin:0 auto; padding:1.3rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+    header a { color:var(--fg); }
+    nav { display:flex; gap:1rem; flex-wrap:wrap; font-size:0.9rem; }
+    nav a { color:var(--dim); }
+    article { max-width:820px; margin:0 auto; padding:3rem 1.5rem 5rem; display:grid; gap:1.5rem; }
+    h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; }
+    h2 { font-family:var(--serif); font-weight:400; font-size:1.75rem; margin-top:1rem; }
+    p, li { color:#dcd8ce; }
+    ul, ol { padding-left:1.3rem; display:grid; gap:0.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.5rem 0; }
+    th, td { text-align:left; padding:0.75rem; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; }
+    pre { background:#050505; border:1px solid var(--border); border-radius:10px; padding:1rem; overflow:auto; font-size:0.83rem; }
+    .cta { background:var(--soft); border:1px solid rgba(255,93,46,0.55); border-radius:16px; padding:1.5rem; display:grid; gap:0.8rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.78rem 1.35rem; border-radius:999px; background:var(--accent); color:#080808; font-weight:700; width:fit-content; }
+    footer { max-width:960px; margin:0 auto; padding:2rem 1.5rem 3rem; border-top:1px solid var(--border); color:var(--dim); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/apps/sbom-cve-auditor/">Free SBOM &amp; CVE Auditor</a>
+      <a href="/apps/eu-ai-act-checker/">EU AI Act Checker</a>
+      <a href="/agent-data/">Agent Data APIs</a>
+    </nav>
+  </header>
+
+  <article>
+    <p style="color:var(--dim);font-size:0.86rem;">Published Dec 5, 2026 · Engineering Supply-Chain Guide · Global Visions OÜ (Tallinn, Estonia)</p>
+    <h1>EU Cyber Resilience Act (CRA) SBOM Guide: CycloneDX 1.5 &amp; OSV CVE Auditing (2026)</h1>
+    <p>
+      Under <strong>Regulation (EU) 2024/2847 (the EU Cyber Resilience Act, CRA)</strong>, any commercial software or connected product placed on the European Union market must maintain a machine-readable <strong>Software Bill of Materials (SBOM)</strong> covering at least top-level dependencies (Annex I, Part II) and implement structured vulnerability handling—including a <strong>24-hour early warning to ENISA and national CSIRTs</strong> for actively exploited vulnerabilities starting September 2026.
+    </p>
+
+    <div class="cta">
+      <strong>Scan Your <code>package.json</code> or <code>requirements.txt</code> Live Against OSV.dev</strong>
+      <p>Paste any npm or Python manifest to check live known CVEs for free, and optionally export a valid <strong>CycloneDX 1.5 SBOM JSON</strong> + prioritized bash remediation script + EU CRA compliance summary for €5 one-time.</p>
+      <a class="btn" href="/apps/sbom-cve-auditor/">Run Free SBOM &amp; CVE Scan →</a>
+    </div>
+
+    <h2>1. EU CRA Key Enforcement Milestones &amp; Statutory Penalties</h2>
+    <table>
+      <thead>
+        <tr><th>Milestone</th><th>Requirement</th><th>Maximum Penalty (Art. 64)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Sept 2026 (Active)</strong></td><td>24h Early Warning &amp; 72h Vulnerability Notification to ENISA/CSIRT for actively exploited CVEs and severe incidents</td><td>€10M or 2% global turnover</td></tr>
+        <tr><td><strong>Dec 2027 (Full)</strong></td><td>Essential cybersecurity requirements (Annex I), CE marking, CycloneDX/SPDX SBOM, and 5-year minimum security support</td><td>€15M or 2.5% global turnover</td></tr>
+        <tr><td><strong>Enterprise Procurement</strong></td><td>EU B2B buyers already require machine-readable CycloneDX 1.5 SBOMs and zero critical unpatched CVEs in vendor questionnaires</td><td>Lost enterprise deals / failed audits</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Minimal Compliant CycloneDX 1.5 SBOM Structure (JSON)</h2>
+    <p>
+      Annex I Part II(1) specifies that the SBOM must be drawn up in a commonly used and machine-readable format. <strong>CycloneDX 1.5</strong> (OWASP standard, ECMA-424) is the most compact format for JavaScript and Python stacks because it maps cleanly to Package URLs (<code>purl</code>) and attaches VEX/CVE advisories directly:
+    </p>
+    <pre>{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T19:00:00Z",
+    "component": { "type": "application", "name": "acme-saas-api" }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.115.6",
+      "purl": "pkg:pypi/fastapi@0.115.6"
+    },
+    {
+      "type": "library",
+      "name": "axios",
+      "version": "1.7.9",
+      "purl": "pkg:npm/axios@1.7.9"
+    }
+  ]
+}</pre>
+
+    <h2>3. Why Live OSV.dev Batch Queries Beat Static Advisory Lists</h2>
+    <p>
+      Traditional vulnerability spreadsheets go stale within hours. Querying Google's open-source <strong>OSV.dev</strong> vulnerability database aggregates GitHub Security Advisories (GHSA), PyPI Advisory Database, RustSec, Go Vulnerability Database, and NVD CVEs in a single schema keyed by exact ecosystem and semver version.
+    </p>
+    <p>
+      For automated CI/CD agents and security pipelines, Global Visions also provides a normalized REST &amp; MCP feed at <a href="/agent-data/"><code>/pods/vuln-intel</code></a> (available from €0.99 / 15 calls or HTTP 402 pay-per-request).
+    </p>
+
+    <h2>4. 5-Step EU CRA Engineering Readiness Checklist</h2>
+    <ol>
+      <li><strong>Pin exact dependency versions</strong> in lockfiles (<code>package-lock.json</code>, <code>uv.lock</code>, <code>poetry.lock</code>) so SBOM versions are deterministic.</li>
+      <li><strong>Generate CycloneDX 1.5 JSON on every release tag</strong> and store it alongside build artifacts for 10 years (Art. 13(13) technical documentation retention).</li>
+      <li><strong>Automate daily CVE triage</strong> against OSV.dev and flag any critical CVSS ≥ 9.0 or CISA KEV match immediately.</li>
+      <li><strong>Publish a <code>/.well-known/security.txt</code></strong> coordinated vulnerability disclosure contact (Annex I Part II(5)).</li>
+      <li><strong>Pair with EU AI Act checks</strong> if your software includes AI features—use our <a href="/guides/eu-ai-act-article-50-checklist/">EU AI Act Article 50 &amp; Annex III Checklist</a>.</li>
+    </ol>
+
+    <div class="cta">
+      <strong>Generate Your EU CRA CycloneDX 1.5 SBOM + Fix Script (€5 One-Time)</strong>
+      <p>No account, no CLI setup: paste your <code>package.json</code> or <code>requirements.txt</code>, inspect live OSV CVEs free, and download your ready-to-attach CycloneDX 1.5 JSON + bash patch script.</p>
+      <a class="btn" href="/apps/sbom-cve-auditor/">Open EU CRA SBOM &amp; CVE Auditor →</a>
+    </div>
+  </article>
+
+  <footer>
+    Global Visions OÜ · Sepapaja tn 6, 15551 Tallinn, Estonia (VAT EE102615704) · Technical engineering guidance, not legal advice. · <a href="/guides/eu-ai-act-article-50-checklist/">Next Guide: EU AI Act Article 50 Checklist →</a>
+  </footer>
+</body>
+</html>
