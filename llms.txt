@@ -33,9 +33,10 @@
 - Downloadable tracks for Assetto Corsa with Custom Shaders Patch features, licensed to the buyer's Steam account, at https://globalvisions.it/store/ (Italian: https://globalvisions.it/it/store/).
 - Commercial licences for sim centres and karting venues: https://globalvisions.it/store/commercial/
 
-## Interactive Tools
+## Interactive Tools & Digital Kits
 
 - [AI Agent Readiness & llms.txt / GEO Auditor](https://globalvisions.it/apps/agent-readiness/): Free instant 10-point technical audit of any website for AI search crawlers & autonomous agents (`llms.txt`, `robots.txt`, JSON-LD, `/.well-known/agent-card.json`, `sitemap.xml`) with €5 tailored Fix Pack via Stripe Checkout.
+- [Monetized MCP + Stripe + HTTP 402 Python Starter Kit](https://globalvisions.it/kits/mcp-monetization-kit/): Downloadable production starter kit (.zip) with zero-SDK Stripe Checkout, HMAC webhooks, repeatable API key top-ups, HTTP 402, MCP 2.x server & Fly.io config (€9 Indie / €29 Agency).
 
 ## Data APIs
 

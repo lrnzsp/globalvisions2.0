@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monetized MCP + Stripe + HTTP 402 Python Starter Kit (€9 / €29) | Global Visions</title>
+  <meta name="description" content="Ship a monetized MCP 2.x server & HTTP 402 paid API in 10 minutes. Zero-SDK Stripe Checkout, HMAC webhooks, SQLite repeatable credit top-ups, Fly.io Dockerfile, Official MCP Registry server.json & pytest suite. Instant .zip download." />
+  <link rel="canonical" href="https://globalvisions.it/kits/mcp-monetization-kit/" />
+  <meta property="og:title" content="Monetized MCP + Stripe + HTTP 402 Dual-Rail Starter Kit" />
+  <meta property="og:description" content="Production Python starter kit for paid MCP servers & HTTP 402 agent APIs. Instant download after Stripe Checkout (€9 Indie / €29 Agency)." />
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="https://globalvisions.it/kits/mcp-monetization-kit/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Monetized MCP + Stripe + HTTP 402 Dual-Rail Python Starter Kit",
+    "url": "https://globalvisions.it/kits/mcp-monetization-kit/",
+    "description": "Downloadable production Python starter kit (.zip) with zero-SDK Stripe Checkout, HMAC webhook verification, SQLite WAL APIKeyStore with repeatable credit top-ups, HTTP 402 challenge headers, MCP 2.x server, Fly.io Dockerfile, server.json & pytest suite.",
+    "brand": { "@type": "Organization", "name": "Global Visions OÜ" },
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "9.00",
+      "highPrice": "29.00",
+      "priceCurrency": "EUR"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808; --bg-soft: #121212; --fg: #f5f3ee; --fg-dim: #a8a49b;
+      --border: rgba(245, 243, 238, 0.14); --accent: #ff5d2e; --ok: #22c55e;
+      --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    header { max-width: 1120px; margin: 0 auto; padding: 1.35rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); }
+    nav { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.9rem; color: var(--fg-dim); }
+    nav a:hover { color: var(--fg); }
+    main { max-width: 1060px; margin: 0 auto; padding: 3rem 1.5rem 5rem; display: grid; gap: 2.2rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-dim); border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 999px; width: fit-content; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.07; margin-top: 0.8rem; }
+    h1 em { color: var(--accent); font-style: italic; }
+    .lede { max-width: 68ch; color: var(--fg-dim); font-size: 1.04rem; margin-top: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; display: grid; gap: 0.85rem; align-content: start; }
+    .card-featured { border-color: rgba(255, 93, 46, 0.6); box-shadow: 0 0 0 1px rgba(255, 93, 46, 0.2); }
+    .price { font-family: var(--serif); font-size: 2.5rem; line-height: 1; }
+    .unit { font-family: var(--sans); font-size: 0.84rem; color: var(--fg-dim); }
+    .dim { color: var(--fg-dim); font-size: 0.9rem; }
+    ul { padding-left: 1.2rem; display: grid; gap: 0.45rem; color: var(--fg-dim); font-size: 0.92rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: 0.94rem; cursor: pointer; border: 1px solid var(--border); background: #1c1c1c; color: var(--fg); }
+    .btn-primary { background: var(--accent); color: #0a0a0a; border-color: transparent; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    pre { background: #050505; color: #e8e6e1; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; overflow: auto; font-size: 0.83rem; }
+    .hidden { display: none !important; }
+    footer { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top: 1px solid var(--border); color: var(--fg-dim); font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/kits/mcp-monetization-kit/">MCP Starter Kit</a>
+      <a href="/apps/agent-readiness/">AI Readiness Auditor (€5)</a>
+      <a href="/agent-data/">10 Live Data APIs</a>
+      <a href="/polymarket-api/">Polymarket API</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="eyebrow"><span class="dot"></span> Downloadable Developer Starter Kit · Instant .ZIP After Stripe Checkout</div>
+      <h1>Monetized MCP + Stripe +<br /><em>HTTP 402 Python Starter Kit</em></h1>
+      <p class="lede">
+        Stop spending 2 weeks wiring up Stripe Checkout, HMAC webhook signatures, one-time API key delivery,
+        repeatable credit top-ups, HTTP <code>402 Payment Required</code> challenges, and MCP 2.x server wrappers.
+        Download the exact battle-tested Python architecture we run in production on Fly.io — ready to ship in 10 minutes.
+      </p>
+      <div id="kit-status" class="dim" style="color:var(--accent);margin-top:0.8rem;" aria-live="polite"></div>
+    </section>
+
+    <section id="download-box" class="card card-featured hidden" aria-label="Verified Download Ready">
+      <span class="eyebrow" style="border-color:rgba(34,197,94,0.45);color:var(--ok);">Stripe Payment Verified · Ready to Download</span>
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:1.8rem;">Your Starter Kit ZIP is ready</h2>
+      <p id="dl-meta" class="dim"></p>
+      <div>
+        <a id="dl-link" class="btn btn-primary" href="#">Download .ZIP Starter Kit</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="License Tiers">
+      <article class="card">
+        <span class="dim" style="color:var(--accent);text-transform:uppercase;font-size:0.74rem;font-weight:600;letter-spacing:0.08em;">Solo Builder</span>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:1.7rem;">Indie License</h2>
+        <div class="price">€9 <span class="unit">one-time · instant .zip</span></div>
+        <ul>
+          <li>Full Python 3.11+ source code (`uv` + Starlette + MCP 2.x)</li>
+          <li>Zero-SDK Stripe Checkout + HMAC-SHA256 webhook verifier</li>
+          <li>SQLite WAL `APIKeyStore` + one-time key delivery + repeatable top-ups</li>
+          <li>HTTP 402 (`x402` / Stripe MPP) + RapidAPI proxy auth gate</li>
+          <li>Production `Dockerfile`, `fly.toml`, `server.json` &amp; `pytest` suite</li>
+          <li>Single commercial project license</li>
+        </ul>
+        <button class="btn" type="button" onclick="buyKit('indie', this)">Buy Indie Starter Kit — €9</button>
+      </article>
+
+      <article class="card card-featured">
+        <span class="dim" style="color:var(--accent);text-transform:uppercase;font-size:0.74rem;font-weight:600;letter-spacing:0.08em;">Teams &amp; Agencies</span>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:1.7rem;">Agency Unlimited License</h2>
+        <div class="price">€29 <span class="unit">one-time · unlimited projects</span></div>
+        <ul>
+          <li>Everything in the Indie Starter Kit (.zip download)</li>
+          <li>Unlimited commercial projects &amp; client deployments</li>
+          <li>Multi-developer team usage rights included</li>
+          <li>Official MCP Registry `server.json` &amp; Fly.io edge TLS config</li>
+          <li>Commercial license file personalized with your buyer reference</li>
+        </ul>
+        <button class="btn btn-primary" type="button" onclick="buyKit('agency', this)">Buy Agency License — €29</button>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:1.55rem;">Exact File Tree Inside the .ZIP</h2>
+      <pre>globalvisions-mcp-monetization-kit-v1.0/
+├── README.md                  # 10-minute setup, Stripe Live &amp; Fly.io deploy guide
+├── pyproject.toml             # uv-ready deps (starlette, uvicorn, httpx, mcp, pytest)
+├── Dockerfile                 # Python 3.13 + uv + --proxy-headers for edge TLS
+├── fly.toml                   # Persistent SQLite volume &amp; HTTPS config
+├── server.json                # Official MCP Registry template (mcp-publisher)
+├── LICENSE_COMMERCIAL.txt     # Your personalized Indie or Agency license
+├── src/
+│   ├── billing.py             # Stripe Checkout REST + HMAC webhook + SQLite top-up store
+│   ├── http402_server.py      # Dual-Rail API (Free preview + X-API-Key + RapidAPI + HTTP 402)
+│   └── mcp_server.py          # MCP 2.x server wrapper with instant Stripe Checkout tool
+└── tests/
+    └── test_kit.py            # Verified pytest suite (HMAC, top-ups, one-time delivery, 402)</pre>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Global Visions OÜ — Tallinn, Estonia (VAT EE102615704)</span>
+    <span><a href="mailto:hello@globalvisions.it">hello@globalvisions.it</a> · <a href="/agent-data/">Agent Data APIs</a> · <a href="/apps/agent-readiness/">AI Readiness Auditor</a></span>
+  </footer>
+
+  <script>
+    const API_BASE = "https://aoe-gv-engine.fly.dev/kits/mcp-monetization";
+    const statusEl = document.getElementById("kit-status");
+
+    async function buyKit(tier, btn) {
+      btn.disabled = true;
+      statusEl.textContent = "Creating secure Stripe Checkout (" + tier + ")...";
+      try {
+        const res = await fetch(API_BASE + "/v1/checkout/" + tier, { method: "POST" });
+        const d = await res.json();
+        if (d.checkout_url) window.location.href = d.checkout_url;
+        else { statusEl.textContent = "Error: " + (d.error || "Checkout failed"); btn.disabled = false; }
+      } catch (e) {
+        statusEl.textContent = "Network error: " + e;
+        btn.disabled = false;
+      }
+    }
+
+    (async () => {
+      const sid = new URLSearchParams(window.location.search).get("session_id");
+      if (!sid) return;
+      statusEl.textContent = "Verifying Stripe payment and unlocking your .ZIP download...";
+      try {
+        const res = await fetch(API_BASE + "/v1/verify?session_id=" + encodeURIComponent(sid));
+        const d = await res.json();
+        if (res.ok && d.paid_verified) {
+          statusEl.textContent = "Payment verified! Click below to download your starter kit.";
+          document.getElementById("download-box").classList.remove("hidden");
+          document.getElementById("dl-meta").textContent =
+            `License: ${d.license_tier.toUpperCase()} · Reference: ${d.buyer_ref} · File: ${d.filename}`;
+          document.getElementById("dl-link").href = d.download_url;
+        } else {
+          statusEl.textContent = "Verification failed: " + (d.error || res.statusText);
+        }
+      } catch (e) {
+        statusEl.textContent = "Verification error: " + e;
+      }
+    })();
+  </script>
+</body>
+</html>
