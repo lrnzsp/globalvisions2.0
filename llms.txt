@@ -35,11 +35,15 @@
 
 ## Data APIs
 
-- [EU TED Public Tenders Intelligence API](https://globalvisions.it/eu-tenders-api/): Real-time normalized JSON feed of European Union public procurement notices (official TED API v3), filtered by CPV sector, country ISO3, and keyword.
-  - OpenAPI 3.1 Spec: https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json
-  - A2A Agent Card: https://aoe-gv-engine.fly.dev/pods/eu-ted/.well-known/agent-card.json
-  - Instant API Key Pack (€29 / 1,000 calls via Stripe): https://globalvisions.it/eu-tenders-api/
-  - Machine-to-machine HTTP 402 (Stripe MPP / x402 USDC): https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/tenders
+- [Agent-Ready International Data Hub](https://globalvisions.it/agent-data/): Machine-tailored real-time JSON APIs & MCP server for AI agents and B2B pipelines (All-Access Bundle €79 / 5,000 calls, or €29 / 1,000 calls per feed, or HTTP 402 via Stripe MPP / x402 USDC).
+  - Machine Directory JSON: https://aoe-gv-engine.fly.dev/v1/agent-directory.json
+  - Open-Source MCP Server: https://github.com/lrnzsp/globalvisions-agent-data-mcp
+- [EU TED Public Tenders Intelligence API](https://globalvisions.it/eu-tenders-api/): Official EU TED v3 notices normalized by CPV sector, country ISO3, and keyword.
+  - OpenAPI 3.1: https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json
+- US SEC EDGAR Corporate & Insider Filings API: Real-time 8-K, Form 4, 10-K/10-Q, SC 13D normalized JSON.
+  - OpenAPI 3.1: https://aoe-gv-engine.fly.dev/pods/sec-filings/openapi.json
+- Global CVE & Supply-Chain Security Intel API (OSV): Normalized advisories & fixed versions for PyPI, npm, Go, crates.io, Maven.
+  - OpenAPI 3.1: https://aoe-gv-engine.fly.dev/pods/vuln-intel/openapi.json
 
 ## Links
 

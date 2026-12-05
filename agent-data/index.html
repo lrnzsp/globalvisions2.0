@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Agent-Ready Data APIs &amp; MCP Feeds (EU TED, US SEC EDGAR, Global CVE) — Global Visions</title>
+  <meta name="description" content="Machine-tailored real-time JSON data feeds built for AI agents and B2B pipelines: EU Public Tenders (TED v3), US SEC EDGAR Filings (8-K / Form 4 / 10-K), and Global Supply-Chain CVE Intelligence (OSV). Instant Stripe API keys (€29 / €79 All-Access) or HTTP 402 / x402 / Stripe MPP." />
+  <link rel="canonical" href="https://globalvisions.it/agent-data/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DataCatalog",
+    "name": "Global Visions Agent-Ready Data APIs",
+    "url": "https://globalvisions.it/agent-data/",
+    "provider": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it" },
+    "dataset": [
+      { "@type": "Dataset", "name": "EU TED Public Tenders Intelligence API", "url": "https://globalvisions.it/eu-tenders-api/" },
+      { "@type": "Dataset", "name": "US SEC EDGAR Corporate & Insider Filings API", "url": "https://aoe-gv-engine.fly.dev/pods/sec-filings/openapi.json" },
+      { "@type": "Dataset", "name": "Global CVE & Supply-Chain Security Intel API (OSV)", "url": "https://aoe-gv-engine.fly.dev/pods/vuln-intel/openapi.json" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0a0a0a; --bg-soft: #111111; --fg: #f5f3ee; --fg-dim: #8a8780;
+      --accent: #ff5d2e; --ok: #4ade80; --border: rgba(245, 243, 238, 0.1);
+      --serif: "Instrument Serif", "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans); background: var(--bg); color: var(--fg); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(1200px 560px at 85% -10%, rgba(255, 93, 46, 0.12), transparent 60%),
+        radial-gradient(800px 460px at 0% 100%, rgba(255, 93, 46, 0.06), transparent 60%);
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      max-width: 1160px; margin: 0 auto; padding: 1.4rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);
+    }
+    .logo { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+    nav { display: flex; gap: 1.25rem; font-size: 0.9rem; color: var(--fg-dim); flex-wrap: wrap; }
+    nav a:hover { color: var(--fg); }
+    main { max-width: 1160px; margin: 0 auto; padding: 3.2rem 1.5rem 5rem; display: grid; gap: 2.6rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content;
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--fg-dim); border: 1px solid var(--border); padding: 0.3rem 0.75rem; border-radius: 999px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5.8vw, 4.4rem); line-height: 1.04; margin-top: 1rem; }
+    h1 em { color: var(--accent); font-style: italic; }
+    .lede { max-width: 68ch; color: var(--fg-dim); font-size: 1.06rem; margin-top: 1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.35rem;
+      border-radius: 999px; font-weight: 500; font-size: 0.93rem; cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--fg);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(245,243,238,0.3); }
+    .btn-primary { background: var(--accent); color: #0a0a0a; border-color: transparent; font-weight: 600; }
+    .btn-primary:hover { background: #ff7045; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 1.55rem; display: grid; gap: 0.8rem; align-content: start; }
+    .card-featured { border-color: rgba(255, 93, 46, 0.55); box-shadow: 0 0 0 1px rgba(255, 93, 46, 0.2); }
+    .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; }
+    .card h2 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.15; }
+    .dim { color: var(--fg-dim); font-size: 0.92rem; }
+    .price { font-family: var(--serif); font-size: 2.15rem; }
+    pre { background: #060606; color: #e8e6e1; border: 1px solid var(--border); border-radius: 12px; padding: 1rem; overflow: auto; font-size: 0.82rem; max-height: 390px; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .status { font-size: 0.9rem; color: var(--accent); min-height: 1.3rem; }
+    footer {
+      max-width: 1160px; margin: 0 auto; padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--border); color: var(--fg-dim); font-size: 0.86rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+      </svg>
+      <span>Global Visions</span>
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/eu-tenders-api/">EU Tenders</a>
+      <a href="https://github.com/lrnzsp/globalvisions-agent-data-mcp" target="_blank" rel="noopener">MCP Server (GitHub)</a>
+      <a href="https://aoe-gv-engine.fly.dev/v1/agent-directory.json" target="_blank" rel="noopener">Agent Directory JSON</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="eyebrow"><span class="dot"></span> International Agent-Ready Data Suite · REST · MCP · HTTP 402 / x402 / MPP</div>
+      <h1>Structured live intelligence,<br /><em>tailored for autonomous agents.</em></h1>
+      <p class="lede">
+        Three clean, verified real-time JSON APIs built specifically for AI agents, RAG pipelines, trading/procurement bots, and engineering teams worldwide.
+        Zero scraping maintenance. Pay once via Stripe for instant <code>aoe_live_...</code> keys, or let your agents pay per call over <strong>HTTP 402 (Stripe MPP / x402 USDC)</strong>.
+      </p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="buy('/v1/bundle-checkout', this)">
+          All-Access Bundle — €79 (5,000 calls across all 3 APIs)
+        </button>
+        <a class="btn" href="https://github.com/lrnzsp/globalvisions-agent-data-mcp" target="_blank" rel="noopener">Connect via MCP Server</a>
+        <a class="btn" href="#live-test">Test All 3 Live Free</a>
+      </div>
+      <div id="global-status" class="status" aria-live="polite"></div>
+    </section>
+
+    <section class="grid" aria-label="Live Data Feeds">
+      <article class="card card-featured">
+        <span class="tag">US / Global Finance · Official SEC EDGAR</span>
+        <h2>US SEC EDGAR Corporate &amp; Insider Filings</h2>
+        <div class="price">€29 <span class="dim">/ 1,000 calls · $0.05 via 402</span></div>
+        <p class="dim">Real-time normalized 8-K material events, Form 4 insider buys/sells, 10-K/10-Q earnings, and SC 13D activist stakes with direct SEC archive URLs.</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button" onclick="buy('/pods/sec-filings/v1/checkout', this)">Get Key (€29)</button>
+          <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/sec-filings/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">European Procurement · Official EU TED v3</span>
+        <h2>EU Public Tenders Intelligence</h2>
+        <div class="price">€29 <span class="dim">/ 1,000 calls · $0.05 via 402</span></div>
+        <p class="dim">Live European Union public contracts normalized by CPV sector, ISO3 country, buyer name, and document links — ready for B2B sales &amp; bid agents.</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button" onclick="buy('/pods/eu-ted/v1/checkout', this)">Get Key (€29)</button>
+          <a class="btn" href="/eu-tenders-api/">Details</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Global AppSec · Official OSV.dev</span>
+        <h2>Global CVE &amp; Supply-Chain Security Intel</h2>
+        <div class="price">€29 <span class="dim">/ 1,000 calls · $0.03 via 402</span></div>
+        <p class="dim">Normalized vulnerability advisories, CVEs, severity scores, and exact fixed versions across PyPI, npm, Go, crates.io, and Maven for security &amp; coding agents.</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button" onclick="buy('/pods/vuln-intel/v1/checkout', this)">Get Key (€29)</button>
+          <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/vuln-intel/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="card" id="live-test">
+      <h2>Live Multi-Feed Sandbox (Free, Real Data)</h2>
+      <p class="dim">Click any feed below to pull 3 real live records from our Fly.io production engine right now.</p>
+      <div class="row">
+        <button class="btn" type="button" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI')">Preview US SEC 8-K (AI)</button>
+        <button class="btn" type="button" onclick="preview('/pods/eu-ted/v1/preview?sector=it_software')">Preview EU TED Tenders</button>
+        <button class="btn" type="button" onclick="preview('/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain')">Preview PyPI CVEs (langchain)</button>
+        <button class="btn" type="button" onclick="preview('/v1/agent-directory.json')">Inspect Agent Directory JSON</button>
+      </div>
+      <pre id="sandbox-out">Select a live feed above to inspect real structured JSON output…</pre>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Global Visions OÜ — Tallinn, Estonia (VAT EE102615704)</span>
+    <span><a href="mailto:hello@globalvisions.it">hello@globalvisions.it</a> · <a href="/llms.txt">llms.txt</a> · <a href="/">globalvisions.it</a></span>
+  </footer>
+
+  <script>
+    const ROOT = "https://aoe-gv-engine.fly.dev";
+
+    async function preview(path) {
+      const out = document.getElementById("sandbox-out");
+      out.textContent = "Fetching live data from " + ROOT + path + " ...";
+      try {
+        const res = await fetch(ROOT + path);
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "Error: " + err;
+      }
+    }
+
+    async function buy(endpoint, btn) {
+      const status = document.getElementById("global-status");
+      btn.disabled = true;
+      status.textContent = "Creating secure Stripe Checkout session...";
+      try {
+        const res = await fetch(ROOT + endpoint, { method: "POST" });
+        const data = await res.json();
+        if (data.checkout_url) {
+          window.location.href = data.checkout_url;
+        } else {
+          status.textContent = "Checkout error: " + (data.error || "Unknown error");
+          btn.disabled = false;
+        }
+      } catch (err) {
+        status.textContent = "Network error: " + err;
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
