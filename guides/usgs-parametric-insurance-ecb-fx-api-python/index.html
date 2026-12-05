@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USGS Seismic Triggers &amp; ECB FX Momentum API in Python: InsurTech &amp; Macro Guide (2026) | Global Visions</title>
+  <meta name="description" content="Practical 2026 Python guide to geofenced USGS earthquake parametric insurance triggers, NASA EONET hazard alerts, ECB FX 30-day bps momentum, and US Treasury yields via clean JSON API & MCP." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://globalvisions.it/guides/usgs-parametric-insurance-ecb-fx-api-python/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Global Visions" />
+  <meta property="og:url" content="https://globalvisions.it/guides/usgs-parametric-insurance-ecb-fx-api-python/" />
+  <meta property="og:title" content="USGS Parametric Triggers & ECB FX API in Python (2026)" />
+  <meta property="og:description" content="Query geofenced USGS seismic triggers, NASA EONET hazards, ECB FX 30d momentum, and US Treasury rates in clean JSON & MCP." />
+  <meta property="og:image" content="https://globalvisions.it/og/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="USGS Seismic Triggers & ECB FX Momentum API in Python" />
+  <meta name="twitter:description" content="Parametric InsurTech catastrophe triggers & sovereign FX/Treasury macro feeds in Python, MCP & n8n." />
+  <meta name="twitter:image" content="https://globalvisions.it/og/og-en.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "USGS Seismic Triggers & ECB FX Momentum API in Python: InsurTech & Macro Guide (2026)",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "author": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it/" },
+    "publisher": { "@type": "Organization", "name": "Global Visions OÜ", "logo": { "@type": "ImageObject", "url": "https://globalvisions.it/assets/logo-512.png" } },
+    "mainEntityOfPage": "https://globalvisions.it/guides/usgs-parametric-insurance-ecb-fx-api-python/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Global Visions", "item": "https://globalvisions.it/" },
+      { "@type": "ListItem", "position": 2, "name": "Engineering Guides", "item": "https://globalvisions.it/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "USGS Parametric Triggers & ECB FX API", "item": "https://globalvisions.it/guides/usgs-parametric-insurance-ecb-fx-api-python/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --bg:#080808; --soft:#121212; --fg:#f5f3ee; --dim:#a8a49b; --border:rgba(245,243,238,0.14); --accent:#ff5d2e; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; }
+    header { max-width:960px; margin:0 auto; padding:1.3rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+    header a { color:var(--fg); }
+    nav { display:flex; gap:1rem; flex-wrap:wrap; font-size:0.9rem; }
+    nav a { color:var(--dim); }
+    article { max-width:820px; margin:0 auto; padding:3rem 1.5rem 5rem; display:grid; gap:1.5rem; }
+    h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; }
+    h2 { font-family:var(--serif); font-weight:400; font-size:1.75rem; margin-top:1rem; }
+    p, li { color:#dcd8ce; }
+    ul, ol { padding-left:1.3rem; display:grid; gap:0.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.5rem 0; }
+    th, td { text-align:left; padding:0.75rem; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; }
+    pre { background:#050505; border:1px solid var(--border); border-radius:10px; padding:1rem; overflow:auto; font-size:0.83rem; }
+    .cta { background:var(--soft); border:1px solid rgba(255,93,46,0.55); border-radius:16px; padding:1.5rem; display:grid; gap:0.8rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.78rem 1.35rem; border-radius:999px; background:var(--accent); color:#080808; font-weight:700; width:fit-content; }
+    footer { max-width:960px; margin:0 auto; padding:2rem 1.5rem 3rem; border-top:1px solid var(--border); color:var(--dim); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/agent-data/">Agent Data APIs</a>
+      <a href="/guides/">All Guides</a>
+      <a href="/polymarket-api/">Polymarket API</a>
+    </nav>
+  </header>
+
+  <article>
+    <p style="color:var(--dim);font-size:0.86rem;">Published Dec 6, 2026 · InsurTech &amp; Sovereign Macro Engineering · Global Visions OÜ</p>
+    <h1>USGS Seismic Triggers &amp; ECB FX Momentum API in Python: Parametric InsurTech &amp; Macro Signals (2026)</h1>
+    <p>
+      Parametric catastrophe insurance platforms, supply-chain disruption desks, and macro FX agents depend on deterministic, auditable event thresholds: <strong>geofenced USGS earthquake magnitude &amp; tsunami flags</strong>, <strong>NASA EONET active wildfires/cyclones</strong>, and <strong>European Central Bank FX rates with 30-day basis-point momentum</strong> paired with US Treasury yield curves.
+    </p>
+
+    <div class="cta">
+      <strong>Query Parametric Catastrophe &amp; ECB Macro Feeds Live (From €0.99)</strong>
+      <p>Free live previews + All-Access API keys starting at <strong>€0.99 (15 calls)</strong> or HTTP 402 pay-per-request—with OpenAPI 3.0.3 specs, MCP tools, and an official-spec n8n Community Node.</p>
+      <a class="btn" href="/agent-data/">Open Parametric &amp; Macro API Hub →</a>
+    </div>
+
+    <h2>1. Deterministic Parametric Trigger &amp; Macro Endpoint Reference</h2>
+    <table>
+      <thead>
+        <tr><th>Endpoint</th><th>Underlying Authority</th><th>Primary Automated Trigger Use Case</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>/pods/catastrophe-triggers/v1/earthquakes</code></td><td>US Geological Survey (USGS)</td><td>Geofenced <code>lat/lon/radius_km</code> + <code>min_magnitude</code> parametric payout alerts</td></tr>
+        <tr><td><code>/pods/catastrophe-triggers/v1/hazards</code></td><td>NASA EONET</td><td>Live cyclones, wildfires, volcanic eruptions &amp; port disruption monitoring</td></tr>
+        <tr><td><code>/pods/macro-fx/v1/fx</code></td><td>European Central Bank (ECB)</td><td>Live spot FX + 30-day bps momentum for treasury hedging &amp; FX carry models</td></tr>
+        <tr><td><code>/pods/macro-fx/v1/treasury</code></td><td>US Treasury Fiscal Data</td><td>Sovereign average interest rates &amp; debt yields for macro risk engines</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Working Python Example (Geofenced Seismic Trigger + ECB FX Momentum)</h2>
+    <pre>import httpx
+
+HEADERS = {"X-API-Key": "gv_live_YOUR_KEY"}  # €0.99 Nano Pack or €9 Starter
+
+# 1) Geofenced USGS seismic triggers within 250 km of Tokyo (M >= 5.0)
+quakes = httpx.get(
+    "https://aoe-gv-engine.fly.dev/pods/catastrophe-triggers/v1/earthquakes",
+    params={"min_magnitude": 5.0, "lat": 35.68, "lon": 139.69, "radius_km": 250},
+    headers=HEADERS,
+    timeout=20,
+).json()
+print("Matched seismic events:", quakes.get("items", [])[:3])
+
+# 2) ECB EUR FX rates with 30-day bps momentum
+fx = httpx.get(
+    "https://aoe-gv-engine.fly.dev/pods/macro-fx/v1/fx",
+    params={"base": "EUR", "symbols": "USD,GBP,JPY,CHF"},
+    headers=HEADERS,
+    timeout=20,
+).json()
+print("ECB FX + 30d momentum:", fx)</pre>
+
+    <h2>3. Connect to n8n or AI Agents via MCP</h2>
+    <p>
+      Both feeds are available natively in our <a href="https://github.com/lrnzsp/n8n-nodes-globalvisions-agent-data">n8n Community Node</a> and our <a href="https://glama.ai/mcp/servers/lrnzsp/globalvisions-agent-data-mcp">Glama-listed MCP Server (16 tools)</a>—so automated workflows can monitor geofenced hazards and macro FX shifts without maintaining custom parsers.
+    </p>
+
+    <div class="cta">
+      <strong>Unlock All 10 Global Visions Data Feeds With One Key (From €0.99)</strong>
+      <p>Zero monthly lock-in: €0.99 (15 calls), €3 (50), €9 (250), €29 (1,200), €79 (5,000), or €199 (20,000).</p>
+      <a class="btn" href="/agent-data/">Get Instant API Key (from €0.99) →</a>
+    </div>
+  </article>
+
+  <footer>
+    Global Visions OÜ · Tallinn, Estonia · Data intelligence API only — not insurance underwriting or financial advice. · <a href="/guides/">Browse All 12 Engineering Guides →</a>
+  </footer>
+</body>
+</html>
