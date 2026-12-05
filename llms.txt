@@ -35,15 +35,16 @@
 
 ## Data APIs
 
-- [Agent-Ready International Data Hub](https://globalvisions.it/agent-data/): 7 live machine-tailored JSON APIs & MCP server for AI agents and B2B pipelines. Repeatable All-Access packs from €3 (50 calls), €9 (250), €29 (1,200), €79 (5,000), €199 (20,000), or HTTP 402 (Stripe MPP / x402 USDC).
+- [Agent-Ready International Data Hub](https://globalvisions.it/agent-data/): 8 live machine-tailored JSON APIs & MCP server for AI agents and B2B pipelines. Repeatable All-Access packs from €3 (50 calls), €9 (250), €29 (1,200), €79 (5,000), €199 (20,000), or HTTP 402 (Stripe MPP / x402 USDC).
   - Machine Directory JSON: https://aoe-gv-engine.fly.dev/v1/agent-directory.json
-  - Open-Source MCP Server (9 live tools): https://github.com/lrnzsp/globalvisions-agent-data-mcp
+  - Open-Source MCP Server (10 live tools): https://github.com/lrnzsp/globalvisions-agent-data-mcp
 - [EU TED Public Tenders Intelligence API](https://globalvisions.it/eu-tenders-api/): Official EU TED v3 notices normalized by CPV sector, country ISO3, and keyword (`https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json`).
 - US SEC EDGAR Corporate & Insider Filings API: Real-time 8-K, Form 4, 10-K/10-Q, SC 13D normalized JSON (`https://aoe-gv-engine.fly.dev/pods/sec-filings/openapi.json`).
 - Prediction Market Spread & Mispricing Scanner API (Polymarket): Live YES+NO probability-sum divergence (bps) & 24h volume velocity (`https://aoe-gv-engine.fly.dev/pods/prediction-arb/openapi.json`).
 - DeFi Risk-Adjusted Yield & Exploit Intelligence API: Organic vs incentive APY, IL risk, TVL depth & live protocol hack alerts (`https://aoe-gv-engine.fly.dev/pods/defi-intel/openapi.json`).
 - Global Clinical Trials & Biotech Catalyst Pipeline API (NIH v2): Phase 2/3 studies, sponsors & completion dates (`https://aoe-gv-engine.fly.dev/pods/clinical-trials/openapi.json`).
 - US FDA Drug, Food & Device Recalls API (openFDA): Real-time enforcement recalls & risk classification (`https://aoe-gv-engine.fly.dev/pods/fda-recalls/openapi.json`).
+- US Federal Regulatory, Executive Orders & Rulemaking Alerts API (Federal Register): Real-time rules, proposed rules & agency notices (`https://aoe-gv-engine.fly.dev/pods/us-regulations/openapi.json`).
 - Global CVE & Supply-Chain Security Intel API (OSV.dev): Normalized advisories & fixed versions across PyPI, npm, Go, crates.io, Maven (`https://aoe-gv-engine.fly.dev/pods/vuln-intel/openapi.json`).
 
 ## Links
