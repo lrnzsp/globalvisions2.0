@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API Bandi Europei TED v3 in Python: Automazione Appalti UE (Guida 2026) | Global Visions</title>
+  <meta name="description" content="Guida pratica 2026 per interrogare i bandi europei TED (Tenders Electronic Daily) in Python, MCP e n8n: filtri CPV, paesi UE, JSON normalizzato e automazione gare d'appalto." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://globalvisions.it/it/guides/bandi-europei-ted-api-python/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Global Visions" />
+  <meta property="og:url" content="https://globalvisions.it/it/guides/bandi-europei-ted-api-python/" />
+  <meta property="og:title" content="API Bandi Europei TED v3 in Python — Guida Automazione 2026" />
+  <meta property="og:description" content="Monitora automaticamente i bandi pubblici dell'Unione Europea (TED v3) con Python, n8n o MCP: codici CPV, paesi e feed JSON pulito." />
+  <meta property="og:image" content="https://globalvisions.it/og/og-it.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="API Bandi Europei TED v3 in Python — Guida 2026" />
+  <meta name="twitter:description" content="Come automatizzare il monitoraggio delle gare d'appalto europee TED v3 in Python, n8n e agenti AI MCP." />
+  <meta name="twitter:image" content="https://globalvisions.it/og/og-it.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "inLanguage": "it",
+    "headline": "API Bandi Europei TED v3 in Python: Automazione Appalti UE (Guida 2026)",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "author": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it/it/" },
+    "publisher": { "@type": "Organization", "name": "Global Visions OÜ", "logo": { "@type": "ImageObject", "url": "https://globalvisions.it/assets/logo-512.png" } },
+    "mainEntityOfPage": "https://globalvisions.it/it/guides/bandi-europei-ted-api-python/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Global Visions Italia", "item": "https://globalvisions.it/it/" },
+      { "@type": "ListItem", "position": 2, "name": "EU Tenders API", "item": "https://globalvisions.it/eu-tenders-api/" },
+      { "@type": "ListItem", "position": 3, "name": "API Bandi Europei TED v3", "item": "https://globalvisions.it/it/guides/bandi-europei-ted-api-python/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --bg:#080808; --soft:#121212; --fg:#f5f3ee; --dim:#a8a49b; --border:rgba(245,243,238,0.14); --accent:#ff5d2e; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; }
+    header { max-width:960px; margin:0 auto; padding:1.3rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+    header a { color:var(--fg); }
+    nav { display:flex; gap:1rem; flex-wrap:wrap; font-size:0.9rem; }
+    nav a { color:var(--dim); }
+    article { max-width:820px; margin:0 auto; padding:3rem 1.5rem 5rem; display:grid; gap:1.5rem; }
+    h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; }
+    h2 { font-family:var(--serif); font-weight:400; font-size:1.75rem; margin-top:1rem; }
+    p, li { color:#dcd8ce; }
+    ul, ol { padding-left:1.3rem; display:grid; gap:0.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.5rem 0; }
+    th, td { text-align:left; padding:0.75rem; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; }
+    pre { background:#050505; border:1px solid var(--border); border-radius:10px; padding:1rem; overflow:auto; font-size:0.83rem; }
+    .cta { background:var(--soft); border:1px solid rgba(255,93,46,0.55); border-radius:16px; padding:1.5rem; display:grid; gap:0.8rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.78rem 1.35rem; border-radius:999px; background:var(--accent); color:#080808; font-weight:700; width:fit-content; }
+    footer { max-width:960px; margin:0 auto; padding:2rem 1.5rem 3rem; border-top:1px solid var(--border); color:var(--dim); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/it/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/eu-tenders-api/">EU Tenders API</a>
+      <a href="/agent-data/">Agent Data APIs</a>
+      <a href="/guides/">Tutte le Guide</a>
+    </nav>
+  </header>
+
+  <article>
+    <p style="color:var(--dim);font-size:0.86rem;">Pubblicato il 5 Dicembre 2026 · Guida Automazione B2B · Global Visions OÜ</p>
+    <h1>API Bandi Europei TED v3 in Python: Come Automatizzare il Monitoraggio degli Appalti UE (2026)</h1>
+    <p>
+      Ogni anno sulla piattaforma ufficiale <strong>TED (Tenders Electronic Daily)</strong> dell'Unione Europea vengono pubblicati oltre <strong>700.000 bandi pubblici</strong> per un valore superiore a 670 miliardi di euro. Società di consulenza, software house, imprese edili e uffici gare perdono ore ogni settimana filtrando manualmente i codici CPV. Con le API <strong>TED v3</strong> normalizzate in JSON, Python, n8n o un server MCP, puoi ricevere in tempo reale solo le gare compatibili con la tua azienda.
+    </p>
+
+    <div class="cta">
+      <strong>Testa subito il Feed Live EU TED JSON (Preview Gratuita · Chiave da €0,99)</strong>
+      <p>Zero parser XML/eForms complessi: interroga i bandi pubblici europei già puliti e filtrabili per parola chiave, paese (es. <code>ITA</code>, <code>DEU</code>, <code>FRA</code>) e codice CPV. Pacchetti ricaricabili senza abbonamento da <strong>€0,99 (15 chiamate)</strong> o €9 (250 chiamate).</p>
+      <a class="btn" href="/eu-tenders-api/">Apri la EU TED Tenders API →</a>
+    </div>
+
+    <h2>1. Confronto tra i Metodi di Monitoraggio Bandi TED nel 2026</h2>
+    <table>
+      <thead>
+        <tr><th>Approccio</th><th>Formato Dati</th><th>Tempo di Setup</th><th>Ideale Per</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Portale Web TED Manuale</strong></td><td>HTML / PDF</td><td>0 min (ma ore/settimana)</td><td>Ricerche occasionali una tantum</td></tr>
+        <tr><td><strong>API Grezza TED eForms</strong></td><td>XML complesso + query DSL</td><td>2–5 giorni di sviluppo</td><td>Team data engineering dedicati</td></tr>
+        <tr><td><strong>Global Visions EU TED API / MCP / n8n</strong></td><td>JSON normalizzato pronto all'uso</td><td>2 minuti (preview gratis, da €0,99)</td><td>Agenti AI, automazioni n8n, CRM e alert Slack/Telegram</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Esempio Reale in Python (Preview Gratuita &amp; Query Live con Chiave)</h2>
+    <p>
+      Ecco uno script Python pronto da eseguire per verificare subito la preview gratuita oppure filtrare le gare attive per l'Italia (<code>ITA</code>) o per codice CPV IT/software (<code>72000000</code>):
+    </p>
+    <pre>import httpx
+
+# 1) Preview gratuita (nessuna API key richiesta)
+preview = httpx.get("https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/preview").json()
+print("Preview live:", preview)
+
+# 2) Query completa filtrata (con X-API-Key All-Access da €0.99)
+resp = httpx.get(
+    "https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/tenders",
+    params={"query": "software OR AI", "country": "ITA", "limit": 10},
+    headers={"X-API-Key": "gv_live_LA_TUA_CHIAVE"},
+    timeout=20,
+)
+for tender in resp.json().get("items", []):
+    print(tender.get("publication_number"), "—", tender.get("title"))</pre>
+
+    <h2>3. Integrazione Senza Codice in n8n e Agenti AI (Claude / Cursor)</h2>
+    <ul>
+      <li><strong>Workflow n8n:</strong> installa il nostro nodo community open-source <a href="https://github.com/lrnzsp/n8n-nodes-globalvisions-agent-data"><code>n8n-nodes-globalvisions-agent-data</code></a>, seleziona <em>EU TED Public Tenders</em> e invia ogni mattina le nuove gare italiane su Slack, WhatsApp o email.</li>
+      <li><strong>Agenti AI MCP:</strong> collega <a href="https://glama.ai/mcp/servers/lrnzsp/globalvisions-agent-data-mcp">GlobalVisions MCP Server</a> su Claude Code o Cursor per chiedere direttamente all'agente: <em>"Trova i bandi UE pubblicati questa settimana in Italia sul cloud/AI e riassumi i requisiti"</em>.</li>
+      <li><strong>Compliance Europea abbinata:</strong> se partecipi a gare pubbliche software/AI in UE, verifica subito la tua conformità con la nostra <a href="/it/guides/eu-ai-act-articolo-50-guida/">Guida EU AI Act Articolo 50</a> e il <a href="/apps/sbom-cve-auditor/">generatore SBOM CycloneDX 1.5 (EU CRA)</a>.</li>
+    </ul>
+
+    <div class="cta">
+      <strong>Attiva la tua Chiave API EU TED in 10 Secondi (da €0,99)</strong>
+      <p>Una sola chiave All-Access sblocca tutti i 10 feed Global Visions (EU TED, SEC EDGAR, Polymarket, DeFiLlama, CVE/OSV, ECB FX) senza abbonamenti mensili obbligatori.</p>
+      <a class="btn" href="/agent-data/">Scegli il Pacchetto Crediti (€0,99 → €29) →</a>
+    </div>
+  </article>
+
+  <footer>
+    Global Visions OÜ · Sepapaja tn 6, 15551 Tallinn, Estonia (P.IVA EE102615704) · <a href="/it/guides/eu-ai-act-articolo-50-guida/">Altra Guida IT: EU AI Act Articolo 50 →</a>
+  </footer>
+</body>
+</html>
