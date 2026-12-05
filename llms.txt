@@ -35,7 +35,7 @@
 
 ## Interactive Tools
 
-- [AI Agent Readiness & llms.txt / GEO Auditor](https://globalvisions.it/tools/agent-readiness/): Free instant 10-point technical audit of any website for AI search crawlers & autonomous agents (`llms.txt`, `robots.txt`, JSON-LD, `/.well-known/agent-card.json`, `sitemap.xml`) with €5 tailored Fix Pack via Stripe Checkout.
+- [AI Agent Readiness & llms.txt / GEO Auditor](https://globalvisions.it/apps/agent-readiness/): Free instant 10-point technical audit of any website for AI search crawlers & autonomous agents (`llms.txt`, `robots.txt`, JSON-LD, `/.well-known/agent-card.json`, `sitemap.xml`) with €5 tailored Fix Pack via Stripe Checkout.
 
 ## Data APIs
 
