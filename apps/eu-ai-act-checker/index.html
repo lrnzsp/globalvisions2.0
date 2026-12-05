@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EU AI Act Risk Tier Classifier &amp; Article 50 Compliance Pack (€9) | Global Visions</title>
+  <meta name="description" content="Free instant EU AI Act (Regulation (EU) 2024/1689) risk classifier for SaaS & AI teams. Identify Prohibited, High-Risk (Annex III), GPAI, or Article 50 Transparency obligations in 30 seconds and unlock a tailored €9 Compliance Pack." />
+  <link rel="canonical" href="https://globalvisions.it/apps/eu-ai-act-checker/" />
+  <meta property="og:title" content="EU AI Act Risk Tier Classifier & Article 50 Compliance Pack" />
+  <meta property="og:description" content="Classify your AI system under Regulation (EU) 2024/1689 in 30 seconds. Unlock a tailored Article 50 disclosure, Article 4 AI literacy log & Annex III checklist for €9." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://globalvisions.it/apps/eu-ai-act-checker/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EU AI Act Risk Tier Classifier & Compliance Pack",
+    "url": "https://globalvisions.it/apps/eu-ai-act-checker/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "9.00",
+      "priceCurrency": "EUR",
+      "description": "Tailored EU AI Act Compliance Pack (Article 50 Notice, Article 4 AI Literacy CSV, Checklist & Audit JSON)"
+    },
+    "provider": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808; --bg-soft: #121212; --fg: #f5f3ee; --fg-dim: #a8a49b;
+      --border: rgba(245, 243, 238, 0.14); --accent: #ff5d2e; --ok: #22c55e; --err: #ef4444;
+      --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    header { max-width: 1120px; margin: 0 auto; padding: 1.35rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); }
+    nav { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.9rem; color: var(--fg-dim); }
+    nav a:hover { color: var(--fg); }
+    main { max-width: 1020px; margin: 0 auto; padding: 3rem 1.5rem 5rem; display: grid; gap: 2rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-dim); border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 999px; width: fit-content; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.07; margin-top: 0.8rem; }
+    h1 em { color: var(--accent); font-style: italic; }
+    .lede { max-width: 68ch; color: var(--fg-dim); font-size: 1.02rem; margin-top: 0.9rem; }
+    .card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; display: grid; gap: 1rem; }
+    .card-featured { border-color: rgba(255, 93, 46, 0.6); box-shadow: 0 0 0 1px rgba(255, 93, 46, 0.18); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .field { display: grid; gap: 0.35rem; align-content: start; }
+    label { font-weight: 600; font-size: 0.9rem; }
+    .hint { font-size: 0.82rem; color: var(--fg-dim); }
+    input[type="text"], select {
+      background: #060606; color: var(--fg); border: 1px solid var(--border);
+      padding: 0.72rem 0.9rem; border-radius: 10px; font-size: 0.94rem; width: 100%;
+    }
+    :is(input:user-invalid, .user-invalid-fallback) { border-color: var(--err); background: rgba(239, 68, 68, 0.08); }
+    .error-msg { display: none; color: #fca5a5; font-size: 0.85rem; }
+    :is(input:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
+    .checks-row { display: flex; flex-wrap: wrap; gap: 1.2rem; padding-top: 0.4rem; }
+    .checks-row label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 500; cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: 0.94rem; cursor: pointer; border: 1px solid var(--border); background: #1c1c1c; color: var(--fg); }
+    .btn-primary { background: var(--accent); color: #0a0a0a; border-color: transparent; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .dim { color: var(--fg-dim); font-size: 0.89rem; }
+    ul { padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+    pre { background: #050505; color: #e8e6e1; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; overflow: auto; font-size: 0.82rem; max-height: 290px; }
+    .code-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    footer { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top: 1px solid var(--border); color: var(--fg-dim); font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/apps/eu-ai-act-checker/">EU AI Act Checker</a>
+      <a href="/apps/agent-readiness/">AI Readiness Auditor (€5)</a>
+      <a href="/kits/mcp-monetization-kit/">MCP Starter Kit (€9)</a>
+      <a href="/agent-data/">10 Live Data APIs</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="eyebrow"><span class="dot"></span> Regulation (EU) 2024/1689 · Instant Free Risk Classifier</div>
+      <h1>EU AI Act Risk Classifier &amp;<br /><em>Article 50 Compliance Pack</em></h1>
+      <p class="lede">
+        Selling SaaS or deploying AI in the European Union? Classify your system under <strong>Regulation (EU) 2024/1689</strong>
+        (Article 5 Prohibited, Annex III High-Risk, Chapter V GPAI, Article 50 Transparency, Article 4 AI Literacy) in 30 seconds —
+        then unlock a <strong>tailored Compliance Pack (HTML disclosure, AI literacy log CSV, checklist &amp; audit JSON) for €9</strong>.
+      </p>
+    </section>
+
+    <section class="card">
+      <form id="eu-form" novalidate style="display:grid;gap:1.1rem;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="sys-name">AI System or Product Name</label>
+            <span id="name-hint" class="hint">e.g. Acme Support Copilot or TalentRanker AI</span>
+            <input id="sys-name" type="text" required minlength="2" maxlength="90" placeholder="Acme AI Assistant" aria-describedby="name-hint" data-error="name-err" />
+            <div id="name-err" class="error-msg"><span role="img" aria-label="Error">❌</span> Enter your AI system name (at least 2 characters).</div>
+          </div>
+
+          <div class="field">
+            <label for="sys-role">Your Organization's Role</label>
+            <span class="hint">Provider builds/markets the AI; Deployer uses it internally.</span>
+            <select id="sys-role">
+              <option value="provider">Provider (building or selling AI product/SaaS)</option>
+              <option value="deployer">Deployer (using third-party AI in operations)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sys-domain">Primary Use-Case Domain</label>
+            <span class="hint">Mapped directly to EU AI Act Art. 5 &amp; Annex III.</span>
+            <select id="sys-domain">
+              <option value="customer_support_chatbot">Customer Support Chatbot / Copilot</option>
+              <option value="marketing_content_generation">Marketing / Synthetic Content Generation</option>
+              <option value="developer_coding_assistant">Developer / Coding Assistant</option>
+              <option value="ecommerce_recommendations">E-Commerce Search &amp; Recommendations</option>
+              <option value="internal_analytics_ops">Internal Analytics / Workflow Automation</option>
+              <option value="hr_recruitment_screening">HR Recruiting, CV Screening or Employee Evaluation (Annex III)</option>
+              <option value="credit_scoring_insurance">Credit Scoring, Risk Pricing or Insurance (Annex III)</option>
+              <option value="healthcare_medical_device">Healthcare Diagnostics / Medical Device (Annex III)</option>
+              <option value="education_admissions_grading">Education Admissions or Exam Grading (Annex III)</option>
+              <option value="critical_infrastructure">Critical Infrastructure (Energy, Water, Transport — Annex III)</option>
+              <option value="biometric_identification">Remote Biometric Identification / Categorization (Annex III)</option>
+              <option value="workplace_emotion_recognition">Workplace / School Emotion Recognition (Art. 5)</option>
+              <option value="social_scoring">Social Scoring of Natural Persons (Art. 5)</option>
+              <option value="untargeted_facial_scraping">Untargeted Scraping of Facial Images (Art. 5)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checks-row">
+          <label><input id="serves-eu" type="checkbox" checked /> Serves EU users or outputs used in the EU</label>
+          <label><input id="is-gen" type="checkbox" checked /> Interacts with humans or generates synthetic text/audio/image/video</label>
+          <label><input id="is-gpai" type="checkbox" /> Distributes a foundation / GPAI model</label>
+        </div>
+
+        <div>
+          <button id="classify-btn" class="btn btn-primary" type="submit">Classify Risk Tier Free</button>
+        </div>
+      </form>
+      <div id="status" class="dim" style="color:var(--accent);" aria-live="polite"></div>
+    </section>
+
+    <section id="result-card" class="card hidden" aria-label="Classification Result">
+      <div class="code-head">
+        <div>
+          <span id="tier-badge" class="eyebrow" style="color:var(--accent);border-color:rgba(255,93,46,0.5);"></span>
+          <h2 id="tier-title" style="font-family:var(--serif);font-weight:400;font-size:1.95rem;margin-top:0.5rem;"></h2>
+          <p id="penalty-line" class="dim" style="margin-top:0.25rem;"></p>
+        </div>
+        <div id="paywall-box" class="card card-featured" style="padding:1.1rem 1.25rem;max-width:350px;">
+          <strong>Unlock Tailored Compliance Pack — €9</strong>
+          <p class="dim">Ready-to-paste Article 50 HTML Notice, Article 4 AI Literacy CSV Log, Annex III Checklist &amp; Audit JSON for your system.</p>
+          <button id="buy-pack-btn" class="btn btn-primary" type="button">Get Compliance Pack (€9 via Stripe)</button>
+        </div>
+      </div>
+
+      <div>
+        <strong style="font-size:0.95rem;">Applicable Articles</strong>
+        <p id="articles-line" class="dim" style="margin-top:0.25rem;"></p>
+      </div>
+      <div>
+        <strong style="font-size:0.95rem;">Mandatory Compliance Obligations</strong>
+        <ul id="obligations-list" style="margin-top:0.5rem;"></ul>
+      </div>
+      <p class="dim" style="font-size:0.8rem;">Technical readiness guidance based on Regulation (EU) 2024/1689 — not formal legal counsel.</p>
+    </section>
+
+    <section id="pack-card" class="card card-featured hidden" aria-label="Unlocked Compliance Pack">
+      <div class="code-head">
+        <div>
+          <span class="eyebrow" style="color:var(--ok);border-color:rgba(34,197,94,0.45);">Stripe Payment Verified · Compliance Pack Unlocked</span>
+          <h2 style="font-family:var(--serif);font-weight:400;font-size:1.85rem;margin-top:0.5rem;">Tailored Compliance Deliverables</h2>
+        </div>
+        <button id="dl-json-btn" class="btn" type="button">Download Full Audit JSON</button>
+      </div>
+      <div id="pack-files" style="display:grid;gap:1.1rem;"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Global Visions OÜ — Tallinn, Estonia (VAT EE102615704)</span>
+    <span><a href="/apps/agent-readiness/">AI Readiness Auditor</a> · <a href="/kits/mcp-monetization-kit/">MCP Starter Kit</a> · <a href="/agent-data/">Agent Data APIs</a></span>
+  </footer>
+
+  <script>
+    const API_BASE = "https://aoe-gv-engine.fly.dev/tools/eu-ai-act";
+    const form = document.getElementById("eu-form");
+    const nameInput = document.getElementById("sys-name");
+    const statusEl = document.getElementById("status");
+    let lastPayload = null;
+    let lastReport = null;
+
+    function getPayload() {
+      return {
+        system_name: nameInput.value.trim(),
+        role: document.getElementById("sys-role").value,
+        domain: document.getElementById("sys-domain").value,
+        serves_eu: document.getElementById("serves-eu").checked,
+        is_generative_or_chatbot: document.getElementById("is-gen").checked,
+        is_gpai_model: document.getElementById("is-gpai").checked,
+      };
+    }
+
+    function renderReport(data) {
+      lastReport = data;
+      document.getElementById("result-card").classList.remove("hidden");
+      document.getElementById("tier-badge").textContent = data.risk_tier.toUpperCase();
+      document.getElementById("tier-title").textContent = data.risk_tier_label;
+      document.getElementById("penalty-line").textContent = "Statutory Penalty Ceiling: " + data.max_statutory_penalty;
+      document.getElementById("articles-line").textContent = (data.applicable_articles || []).join(" · ");
+      const ul = document.getElementById("obligations-list");
+      ul.innerHTML = "";
+      for (const ob of data.mandatory_obligations || []) {
+        const li = document.createElement("li");
+        li.textContent = ob;
+        ul.append(li);
+      }
+
+      if (data.compliance_pack) {
+        document.getElementById("paywall-box").classList.add("hidden");
+        document.getElementById("pack-card").classList.remove("hidden");
+        const wrap = document.getElementById("pack-files");
+        wrap.innerHTML = "";
+        const items = [
+          ["Article 50 Transparency Notice (HTML snippet)", data.compliance_pack.article_50_disclosure_html],
+          ["Article 4 Staff AI Literacy Training Log (CSV)", data.compliance_pack.article_4_ai_literacy_log_csv],
+          ["Tailored Compliance Checklist (Markdown)", data.compliance_pack.compliance_checklist_md],
+          ["Audit Classification Record (JSON)", data.compliance_pack.audit_record_json],
+        ];
+        for (const [title, content] of items) {
+          const box = document.createElement("div");
+          box.style.display = "grid";
+          box.style.gap = "0.45rem";
+          const head = document.createElement("div");
+          head.className = "code-head";
+          const st = document.createElement("strong");
+          st.textContent = title;
+          const btn = document.createElement("button");
+          btn.className = "btn";
+          btn.type = "button";
+          btn.textContent = "Copy";
+          btn.onclick = async () => {
+            await navigator.clipboard.writeText(content);
+            btn.textContent = "Copied!";
+            setTimeout(() => (btn.textContent = "Copy"), 1800);
+          };
+          head.append(st, btn);
+          const pre = document.createElement("pre");
+          pre.textContent = content;
+          box.append(head, pre);
+          wrap.append(box);
+        }
+      }
+    }
+
+    document.getElementById("dl-json-btn").addEventListener("click", () => {
+      if (!lastReport) return;
+      const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "eu-ai-act-compliance-audit.json";
+      a.click();
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!nameInput.checkValidity()) {
+        nameInput.classList.add("user-invalid-fallback");
+        nameInput.setAttribute("aria-invalid", "true");
+        nameInput.focus();
+        return;
+      }
+      nameInput.classList.remove("user-invalid-fallback");
+      nameInput.setAttribute("aria-invalid", "false");
+      lastPayload = getPayload();
+      statusEl.textContent = "Classifying under Regulation (EU) 2024/1689...";
+      try {
+        const res = await fetch(API_BASE + "/v1/classify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(lastPayload),
+        });
+        const data = await res.json();
+        statusEl.textContent = "Classification complete.";
+        renderReport(data);
+      } catch (err) {
+        statusEl.textContent = "Error: " + err;
+      }
+    });
+
+    document.getElementById("buy-pack-btn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      statusEl.textContent = "Creating secure €9 Stripe Checkout...";
+      try {
+        const res = await fetch(API_BASE + "/v1/checkout-pack", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(lastPayload || getPayload()),
+        });
+        const d = await res.json();
+        if (d.checkout_url) window.location.href = d.checkout_url;
+        else { statusEl.textContent = d.error || "Checkout error"; btn.disabled = false; }
+      } catch (err) {
+        statusEl.textContent = "Checkout error: " + err;
+        btn.disabled = false;
+      }
+    });
+
+    (async () => {
+      const sid = new URLSearchParams(window.location.search).get("session_id");
+      if (!sid) return;
+      statusEl.textContent = "Verifying Stripe payment and generating your EU AI Act Compliance Pack...";
+      try {
+        const res = await fetch(API_BASE + "/v1/compliance-pack?session_id=" + encodeURIComponent(sid));
+        const d = await res.json();
+        if (res.ok && d.paid_verified) {
+          statusEl.textContent = "Payment verified! Your Compliance Pack is unlocked below.";
+          nameInput.value = d.system_name || "";
+          renderReport(d);
+        } else {
+          statusEl.textContent = "Verification failed: " + (d.error || res.statusText);
+        }
+      } catch (err) {
+        statusEl.textContent = "Verification error: " + err;
+      }
+    })();
+  </script>
+</body>
+</html>
