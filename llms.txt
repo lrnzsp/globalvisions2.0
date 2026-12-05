@@ -71,6 +71,7 @@
 - [How to Add llms.txt, AI robots.txt & /.well-known/agent-card.json](https://globalvisions.it/guides/llms-txt-agent-card-guide/)
 - [Polymarket Spread & Mispricing Scanner in Python](https://globalvisions.it/guides/polymarket-arbitrage-api-python/)
 - [SEC EDGAR Form 4 & 8-K Filings API in Python](https://globalvisions.it/guides/sec-edgar-form-4-8k-api-python/)
+- [DeFiLlama Risk-Adjusted Yields & Protocol Hacks API in Python](https://globalvisions.it/guides/defillama-yield-exploit-api-python/)
 - [API Bandi Europei TED v3 in Python & n8n (Italiano)](https://globalvisions.it/it/guides/bandi-europei-ted-api-python/)
 
 ## Links
