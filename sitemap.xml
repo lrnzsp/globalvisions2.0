@@ -143,6 +143,16 @@
   <url>
     <loc>https://globalvisions.it/guides/eu-ai-act-article-50-checklist/</loc>
     <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://globalvisions.it/guides/eu-ai-act-article-50-checklist/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://globalvisions.it/it/guides/eu-ai-act-articolo-50-guida/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://globalvisions.it/guides/eu-ai-act-article-50-checklist/" />
+  </url>
+  <url>
+    <loc>https://globalvisions.it/it/guides/eu-ai-act-articolo-50-guida/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://globalvisions.it/guides/eu-ai-act-article-50-checklist/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://globalvisions.it/it/guides/eu-ai-act-articolo-50-guida/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://globalvisions.it/guides/eu-ai-act-article-50-checklist/" />
   </url>
   <url>
     <loc>https://globalvisions.it/guides/llms-txt-agent-card-guide/</loc>
