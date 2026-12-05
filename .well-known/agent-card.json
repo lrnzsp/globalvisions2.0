@@ -1,0 +1,64 @@
+{
+  "name": "Global Visions OÜ — Agent Data, Compliance & AI Infrastructure",
+  "description": "10 live international data APIs (EU TED tenders, SEC EDGAR, Polymarket spreads, DeFiLlama yields/hacks, openFDA, NIH ClinicalTrials, Federal Register, USGS/NASA triggers, ECB FX/Macro, CVE/OSV), EU AI Act & EU CRA SBOM tools, and MCP/n8n integrations.",
+  "url": "https://globalvisions.it",
+  "provider": {
+    "organization": "Global Visions OÜ",
+    "url": "https://globalvisions.it",
+    "location": "Tallinn, Estonia",
+    "email": "hello@globalvisions.it"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://globalvisions.it/guides/",
+  "llmsTxt": "https://globalvisions.it/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": ["apiKey", "http402"],
+    "apiKeyHeader": "X-API-Key",
+    "selfServeCheckout": "https://globalvisions.it/agent-data/"
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "endpoints": {
+    "agentDirectory": "https://aoe-gv-engine.fly.dev/v1/agent-directory.json",
+    "mcpServer": "https://github.com/lrnzsp/globalvisions-agent-data-mcp",
+    "glamaDirectory": "https://glama.ai/mcp/servers/lrnzsp/globalvisions-agent-data-mcp",
+    "n8nCommunityNode": "https://github.com/lrnzsp/n8n-nodes-globalvisions-agent-data"
+  },
+  "skills": [
+    {
+      "id": "polymarket_arbitrage_spreads",
+      "name": "Polymarket Arbitrage & Spread Scanner",
+      "description": "Live YES+NO mispricing spreads (bps) and 24h volume velocity",
+      "tags": ["polymarket", "prediction-markets", "arbitrage"]
+    },
+    {
+      "id": "eu_ted_tenders",
+      "name": "EU TED Public Procurement Tenders",
+      "description": "Normalized European Union TED v3 tenders by CPV, country, and keyword",
+      "tags": ["eu-ted", "procurement", "b2b"]
+    },
+    {
+      "id": "sec_edgar_filings",
+      "name": "US SEC EDGAR Form 4 & 8-K Filings",
+      "description": "Real-time corporate event and insider trading filings normalized to JSON",
+      "tags": ["sec-edgar", "finance", "form-4", "8-k"]
+    },
+    {
+      "id": "eu_ai_act_classifier",
+      "name": "EU AI Act Risk Tier Classifier",
+      "description": "Regulation (EU) 2024/1689 risk classification and Article 50/Annex III compliance pack",
+      "tags": ["eu-ai-act", "compliance", "governance"]
+    },
+    {
+      "id": "agent_readiness_audit",
+      "name": "AI Agent Readiness & llms.txt Auditor",
+      "description": "10-point GEO audit for llms.txt, AI bots robots.txt, JSON-LD, and agent-card.json",
+      "tags": ["geo", "llms-txt", "seo"]
+    }
+  ]
+}

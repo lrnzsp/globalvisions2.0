@@ -37,16 +37,19 @@
 
 - [The Sovereign Hundred](https://globalvisions.it/the-hundred/): Strictly 100 permanently serialized patronage seats (001/100 to 100/100) with museum-grade engraving & cryptographic SHA-256 provenance certificate (€299 Patron, €999 Founding Ten, €2,500 Seat #001).
 - [The €0.99 Global AI & Indie Live Wall](https://globalvisions.it/wall/): Sub-€1 permanent live showcase wall with clickable cards, verified SVG badges, machine JSON feed & €0.99 rank bumps.
-- [AI Agent Readiness & llms.txt / GEO Auditor](https://globalvisions.it/apps/agent-readiness/): Free instant 10-point technical audit of any website for AI search crawlers & autonomous agents (`llms.txt`, `robots.txt`, JSON-LD, `/.well-known/agent-card.json`, `sitemap.xml`) with €5 tailored Fix Pack via Stripe Checkout.
+- [AI Agent Readiness & llms.txt / GEO Auditor](https://globalvisions.it/apps/agent-readiness/): Free instant 10-point technical audit of any website for AI search crawlers & autonomous agents (`llms.txt`, `robots.txt`, JSON-LD, `/.well-known/agent-card.json`, `sitemap.xml`) with €0.99 Live Verified SVG Badge & €5 tailored Fix Pack via Stripe Checkout.
 - [EU AI Act Risk Tier Classifier & Article 50 Compliance Pack](https://globalvisions.it/apps/eu-ai-act-checker/): Free instant Regulation (EU) 2024/1689 risk classifier (Prohibited, Annex III High-Risk, GPAI, Article 50 Transparency) with €9 tailored Compliance Pack via Stripe Checkout.
 - [EU CRA Dependency CVE Scanner & CycloneDX 1.5 SBOM Generator](https://globalvisions.it/apps/sbom-cve-auditor/): Instant live OSV.dev scan of `package.json` or `requirements.txt` with €5 CycloneDX 1.5 SBOM & remediation script export.
 - [Monetized MCP + Stripe + HTTP 402 Python Starter Kit](https://globalvisions.it/kits/mcp-monetization-kit/): Downloadable production starter kit (.zip) with zero-SDK Stripe Checkout, HMAC webhooks, repeatable API key top-ups, HTTP 402, MCP 2.x server & Fly.io config (€9 Indie / €29 Agency).
 
 ## Data APIs
 
-- [Agent-Ready International Data Hub](https://globalvisions.it/agent-data/): 10 live machine-tailored JSON APIs & MCP server for AI agents and B2B pipelines. Repeatable All-Access packs from €3 (50 calls), €9 (250), €29 (1,200), €79 (5,000), €199 (20,000), or HTTP 402 (Stripe MPP / x402 USDC).
+- [Agent-Ready International Data Hub](https://globalvisions.it/agent-data/): 10 live machine-tailored JSON APIs & MCP server for AI agents and B2B pipelines. Repeatable All-Access packs from €0.99 (15 calls), €3 (50), €9 (250), €29 (1,200), €79 (5,000), €199 (20,000), or HTTP 402 (Stripe MPP / x402 USDC).
   - Machine Directory JSON: https://aoe-gv-engine.fly.dev/v1/agent-directory.json
-  - Open-Source MCP Server (15 live tools): https://github.com/lrnzsp/globalvisions-agent-data-mcp
+  - A2A Agent Card: https://globalvisions.it/.well-known/agent-card.json
+  - Open-Source MCP Server (16 live tools): https://github.com/lrnzsp/globalvisions-agent-data-mcp
+  - Glama MCP Directory: https://glama.ai/mcp/servers/lrnzsp/globalvisions-agent-data-mcp
+  - Official-Spec n8n Community Node: https://github.com/lrnzsp/n8n-nodes-globalvisions-agent-data
 - [EU TED Public Tenders Intelligence API](https://globalvisions.it/eu-tenders-api/): Official EU TED v3 notices normalized by CPV sector, country ISO3, and keyword (`https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json`).
 - US SEC EDGAR Corporate & Insider Filings API: Real-time 8-K, Form 4, 10-K/10-Q, SC 13D normalized JSON (`https://aoe-gv-engine.fly.dev/pods/sec-filings/openapi.json`).
 - Prediction Market Spread & Mispricing Scanner API (Polymarket): Live YES+NO probability-sum divergence (bps) & 24h volume velocity (`https://aoe-gv-engine.fly.dev/pods/prediction-arb/openapi.json`).
@@ -60,9 +63,15 @@
 
 ## Technical Guides
 
+- [All Engineering & AI Compliance Guides](https://globalvisions.it/guides/)
+- [How to Monetize an MCP Server with HTTP 402 & Stripe in Python](https://globalvisions.it/guides/monetize-mcp-server-http-402-stripe/)
 - [EU AI Act Article 50 & Annex III Compliance Checklist (2026)](https://globalvisions.it/guides/eu-ai-act-article-50-checklist/)
+- [EU AI Act Articolo 50 e Allegato III — Guida Pratica Italiana (2026)](https://globalvisions.it/it/guides/eu-ai-act-articolo-50-guida/)
+- [EU Cyber Resilience Act (CRA) CycloneDX 1.5 SBOM Guide](https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/)
 - [How to Add llms.txt, AI robots.txt & /.well-known/agent-card.json](https://globalvisions.it/guides/llms-txt-agent-card-guide/)
 - [Polymarket Spread & Mispricing Scanner in Python](https://globalvisions.it/guides/polymarket-arbitrage-api-python/)
+- [SEC EDGAR Form 4 & 8-K Filings API in Python](https://globalvisions.it/guides/sec-edgar-form-4-8k-api-python/)
+- [API Bandi Europei TED v3 in Python & n8n (Italiano)](https://globalvisions.it/it/guides/bandi-europei-ted-api-python/)
 
 ## Links
 
