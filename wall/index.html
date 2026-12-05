@@ -115,6 +115,11 @@
       <div><img id="confirm-badge-img" alt="Verified AI Wall Badge" /></div>
       <p class="dim">Paste this live verified badge in your GitHub README or site footer:</p>
       <pre id="confirm-embed"></pre>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+        <button id="copy-wall-badge-btn" class="btn btn-primary" type="button">Copy Markdown Badge</button>
+        <a id="share-x-btn" class="btn" href="https://twitter.com/intent/tweet?text=Just%20claimed%20a%20permanent%20spot%20on%20The%20%E2%82%AC0.99%20Global%20AI%20%26%20Indie%20Live%20Wall%20%E2%80%94%20live%20verified%20SVG%20badge%20%2B%20AI%20JSON%20feed%3A%20https%3A%2F%2Fglobalvisions.it%2Fwall%2F" target="_blank" rel="noopener">Share on X ↗</a>
+        <a id="share-li-btn" class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fglobalvisions.it%2Fwall%2F" target="_blank" rel="noopener">Share on LinkedIn ↗</a>
+      </div>
     </section>
 
     <section class="card card-featured">
@@ -155,6 +160,31 @@
           <label for="w-tagline">One-Line Pitch (max 110 chars)</label>
           <input id="w-tagline" type="text" required minlength="6" maxlength="110" placeholder="Autonomous code reviewer that catches supply-chain bugs in 5 seconds." />
         </div>
+
+        <div style="display:grid;gap:0.55rem;padding:1rem;background:#080808;border:1px solid var(--border);border-radius:12px;">
+          <span class="dim" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Live Card &amp; README Badge Preview</span>
+          <article id="live-tile-preview" class="tile" style="max-width:420px;border-color:#ff5d2e88;">
+            <div class="tile-top">
+              <span id="prev-cat" class="pill" style="color:#ff5d2e;">#1 · AI Agent</span>
+              <span class="dim">1x boost</span>
+            </div>
+            <h3 id="prev-title" style="font-family:var(--serif);font-size:1.35rem;font-weight:400;">Acme AI Agent ↗</h3>
+            <p id="prev-tagline" class="dim">Autonomous code reviewer that catches supply-chain bugs in 5 seconds.</p>
+          </article>
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="290" height="26" role="img" aria-label="Featured on GlobalVisions AI Wall Badge Preview">
+              <rect width="290" height="26" rx="6" fill="#0d0d0f" />
+              <rect id="prev-badge-fill" x="128" width="162" height="26" rx="6" fill="#ff5d2e" fill-opacity="0.2" />
+              <rect id="prev-badge-stroke" x="0.5" y="0.5" width="289" height="25" rx="5.5" fill="none" stroke="#ff5d2e" stroke-opacity="0.6" />
+              <circle id="prev-badge-dot" cx="14" cy="13" r="4" fill="#ff5d2e" />
+              <g font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">
+                <text x="24" y="17" fill="#f5f3ee">€0.99 AI WALL</text>
+                <text id="prev-badge-text" x="138" y="17" fill="#ff5d2e">VERIFIED · Acme AI Agent</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
         <div style="display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center;">
           <button id="claim-btn" class="btn btn-primary" type="submit">Claim Permanent Tile — €0.99 (Stripe)</button>
           <span id="wall-status" class="dim" style="color:var(--accent);" aria-live="polite"></span>
@@ -181,6 +211,30 @@
   <script>
     const API_BASE = "https://aoe-gv-engine.fly.dev/wall";
     const statusEl = document.getElementById("wall-status");
+
+    function updateWallPreview() {
+      const title = document.getElementById("w-title").value.trim() || "Acme AI Agent";
+      const cat = document.getElementById("w-cat").value || "AI Agent";
+      const accent = document.getElementById("w-accent").value || "#ff5d2e";
+      const tagline = document.getElementById("w-tagline").value.trim() || "Autonomous code reviewer that catches supply-chain bugs in 5 seconds.";
+      document.getElementById("live-tile-preview").style.borderColor = accent + "88";
+      const catEl = document.getElementById("prev-cat");
+      catEl.textContent = `#1 · ${cat}`;
+      catEl.style.color = accent;
+      document.getElementById("prev-title").textContent = `${title} ↗`;
+      document.getElementById("prev-tagline").textContent = tagline;
+      document.getElementById("prev-badge-fill").setAttribute("fill", accent);
+      document.getElementById("prev-badge-stroke").setAttribute("stroke", accent);
+      document.getElementById("prev-badge-dot").setAttribute("fill", accent);
+      const bText = document.getElementById("prev-badge-text");
+      bText.setAttribute("fill", accent);
+      bText.textContent = `VERIFIED · ${title.slice(0, 16)}`;
+    }
+    for (const id of ["w-title", "w-cat", "w-accent", "w-tagline"]) {
+      document.getElementById(id).addEventListener("input", updateWallPreview);
+      document.getElementById(id).addEventListener("change", updateWallPreview);
+    }
+    updateWallPreview();
 
     async function loadWall() {
       const grid = document.getElementById("wall-grid");
@@ -306,8 +360,15 @@
             document.getElementById("confirm-box").classList.remove("hidden");
             document.getElementById("confirm-title").textContent = `${d.tile.title} (${d.action})`;
             document.getElementById("confirm-badge-img").src = d.badge_svg_url;
-            document.getElementById("confirm-embed").textContent =
-              `[![Featured on GlobalVisions AI Wall](${d.badge_svg_url})](https://globalvisions.it/wall/)`;
+            const mdSnippet = `[![Featured on GlobalVisions AI Wall](${d.badge_svg_url})](https://globalvisions.it/wall/)`;
+            document.getElementById("confirm-embed").textContent = mdSnippet;
+            document.getElementById("copy-wall-badge-btn").onclick = async (ev) => {
+              await navigator.clipboard.writeText(mdSnippet);
+              ev.target.textContent = "Copied!";
+              setTimeout(() => (ev.target.textContent = "Copy Markdown Badge"), 1800);
+            };
+            const tweetText = encodeURIComponent(`Just claimed a permanent spot for ${d.tile.title} on The €0.99 Global AI & Indie Live Wall (+ verified live SVG badge): https://globalvisions.it/wall/`);
+            document.getElementById("share-x-btn").href = `https://twitter.com/intent/tweet?text=${tweetText}`;
           }
         } catch (_) {}
       }
