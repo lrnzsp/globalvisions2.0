@@ -33,8 +33,17 @@
 - Downloadable tracks for Assetto Corsa with Custom Shaders Patch features, licensed to the buyer's Steam account, at https://globalvisions.it/store/ (Italian: https://globalvisions.it/it/store/).
 - Commercial licences for sim centres and karting venues: https://globalvisions.it/store/commercial/
 
+## Data APIs
+
+- [EU TED Public Tenders Intelligence API](https://globalvisions.it/eu-tenders-api/): Real-time normalized JSON feed of European Union public procurement notices (official TED API v3), filtered by CPV sector, country ISO3, and keyword.
+  - OpenAPI 3.1 Spec: https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json
+  - A2A Agent Card: https://aoe-gv-engine.fly.dev/pods/eu-ted/.well-known/agent-card.json
+  - Instant API Key Pack (€29 / 1,000 calls via Stripe): https://globalvisions.it/eu-tenders-api/
+  - Machine-to-machine HTTP 402 (Stripe MPP / x402 USDC): https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/tenders
+
 ## Links
 
+- [EU TED Public Tenders API](https://globalvisions.it/eu-tenders-api/)
 - [Home (English)](https://globalvisions.it/)
 - [Home (Italiano)](https://globalvisions.it/it/)
 - [Track store](https://globalvisions.it/store/)
