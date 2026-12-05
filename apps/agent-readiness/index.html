@@ -224,14 +224,40 @@
           </div>
           <p class="dim" id="score-summary"></p>
         </div>
-        <div id="paywall-cta" class="card card-featured" style="padding:1.1rem 1.25rem;max-width:360px;">
-          <strong>Unlock Your Tailored Fix Pack — €5</strong>
-          <p class="dim">Instant ready-to-deploy <code>llms.txt</code>, AI-friendly <code>robots.txt</code>, <code>/.well-known/agent-card.json</code> &amp; <code>JSON-LD</code> built from your live site.</p>
-          <button id="buy-fixpack-btn" class="btn btn-primary" type="button">Get Custom Fix Pack (€5 via Stripe)</button>
+        <div style="display:grid;gap:0.85rem;max-width:400px;width:100%;">
+          <div id="badge-cta" class="card" style="padding:1rem 1.15rem;border-color:rgba(34,197,94,0.45);background:#0c110e;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <strong>Live Verified SVG Badge</strong>
+              <span style="color:var(--ok);font-weight:700;font-size:0.95rem;">€0.99</span>
+            </div>
+            <p class="dim">Permanent hosted SVG badge for your GitHub README or site footer proving your live AI-Readiness score.</p>
+            <img id="badge-preview-img" alt="Verified AI-Readiness SVG Badge preview" height="28" style="max-width:100%;height:28px;width:auto;object-fit:contain;" />
+            <button id="buy-badge-btn" class="btn" style="border-color:rgba(34,197,94,0.6);color:#dcfce7;background:rgba(34,197,94,0.14);" type="button">Mint Verified SVG Badge (€0.99 via Stripe)</button>
+          </div>
+
+          <div id="paywall-cta" class="card card-featured" style="padding:1.1rem 1.25rem;">
+            <strong>Unlock Your Tailored Fix Pack — €5</strong>
+            <p class="dim">Instant ready-to-deploy <code>llms.txt</code>, AI-friendly <code>robots.txt</code>, <code>/.well-known/agent-card.json</code> &amp; <code>JSON-LD</code> built from your live site.</p>
+            <button id="buy-fixpack-btn" class="btn btn-primary" type="button">Get Custom Fix Pack (€5 via Stripe)</button>
+          </div>
         </div>
       </div>
 
       <ul id="checks-list" class="checks-list"></ul>
+    </section>
+
+    <section id="badge-unlocked-card" class="card hidden" style="border-color:rgba(34,197,94,0.65);" aria-label="Unlocked Verified Badge">
+      <span class="eyebrow"><span class="dot" style="background:var(--ok);"></span> Stripe Payment Verified · Live SVG Badge Minted</span>
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:1.85rem;">Embed Your Verified AI-Readiness Badge</h2>
+      <div style="padding:0.75rem;background:#050505;border:1px solid var(--border);border-radius:10px;width:fit-content;">
+        <img id="badge-live-img" alt="Your Live Verified AI-Readiness SVG Badge" height="28" />
+      </div>
+      <div style="display:grid;gap:0.65rem;">
+        <div class="code-head"><strong>GitHub README Markdown</strong><button id="copy-md-btn" class="btn" type="button">Copy Markdown</button></div>
+        <pre id="badge-md-pre"></pre>
+        <div class="code-head"><strong>Website Footer HTML</strong><button id="copy-html-btn" class="btn" type="button">Copy HTML</button></div>
+        <pre id="badge-html-pre"></pre>
+      </div>
     </section>
 
     <section id="fixpack-card" class="card card-featured hidden" aria-label="Unlocked Tailored Fix Pack">
@@ -261,7 +287,10 @@
     const scanStatus = document.getElementById("scan-status");
     const resultsCard = document.getElementById("results-card");
     const fixpackCard = document.getElementById("fixpack-card");
+    const badgeUnlockedCard = document.getElementById("badge-unlocked-card");
     const buyBtn = document.getElementById("buy-fixpack-btn");
+    const buyBadgeBtn = document.getElementById("buy-badge-btn");
+    const badgePreviewImg = document.getElementById("badge-preview-img");
     const announcer = document.getElementById("aria-announcer");
     let lastReport = null;
 
@@ -289,6 +318,12 @@
       document.getElementById("score-grade").textContent = data.grade;
       document.getElementById("score-summary").textContent =
         `${data.passed_count} of ${data.total_checks} checks passed · Audited live at ${new Date(data.audited_at).toLocaleTimeString()}`;
+
+      try {
+        const host = new URL(data.audited_origin).hostname;
+        badgePreviewImg.src =
+          `${API_BASE}/v1/badge-preview.svg?score=${encodeURIComponent(data.score)}&grade=${encodeURIComponent(data.grade)}&host=${encodeURIComponent(host)}`;
+      } catch (_) {}
 
       const list = document.getElementById("checks-list");
       list.innerHTML = "";
@@ -418,7 +453,30 @@
       }
     });
 
-    // Auto-unlock Fix Pack when returning from Stripe Checkout (?session_id=cs_live_...)
+    buyBadgeBtn.addEventListener("click", async () => {
+      if (!lastReport?.audited_origin) return;
+      buyBadgeBtn.disabled = true;
+      scanStatus.textContent = "Creating secure €0.99 Stripe Checkout for Verified SVG Badge...";
+      try {
+        const res = await fetch(API_BASE + "/v1/checkout-badge", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: lastReport.audited_origin }),
+        });
+        const data = await res.json();
+        if (data.checkout_url) {
+          window.location.href = data.checkout_url;
+        } else {
+          scanStatus.textContent = "Badge checkout error: " + (data.error || "Unknown error");
+          buyBadgeBtn.disabled = false;
+        }
+      } catch (err) {
+        scanStatus.textContent = "Badge checkout error: " + err;
+        buyBadgeBtn.disabled = false;
+      }
+    });
+
+    // Auto-unlock Fix Pack or Verified SVG Badge when returning from Stripe Checkout
     // or auto-prefill/run from Chrome Extension (?url=https://...)
     (async () => {
       const qs = new URLSearchParams(window.location.search);
@@ -430,6 +488,35 @@
       }
       const sid = qs.get("session_id");
       if (!sid) return;
+      if (qs.get("product") === "badge") {
+        scanStatus.textContent = "Verifying your €0.99 Stripe payment and minting your Live Verified SVG Badge...";
+        try {
+          const res = await fetch(API_BASE + "/v1/claim-badge?session_id=" + encodeURIComponent(sid));
+          const data = await res.json();
+          if (res.ok && data.paid_verified) {
+            scanStatus.textContent = "Badge minted! Copy your Markdown or HTML embed snippet below.";
+            badgeUnlockedCard.classList.remove("hidden");
+            document.getElementById("badge-live-img").src = data.badge_svg_url;
+            document.getElementById("badge-md-pre").textContent = data.embed_markdown;
+            document.getElementById("badge-html-pre").textContent = data.embed_html;
+            document.getElementById("copy-md-btn").onclick = async (e) => {
+              await navigator.clipboard.writeText(data.embed_markdown);
+              e.target.textContent = "Copied!";
+              setTimeout(() => (e.target.textContent = "Copy Markdown"), 1800);
+            };
+            document.getElementById("copy-html-btn").onclick = async (e) => {
+              await navigator.clipboard.writeText(data.embed_html);
+              e.target.textContent = "Copied!";
+              setTimeout(() => (e.target.textContent = "Copy HTML"), 1800);
+            };
+          } else {
+            scanStatus.textContent = "Could not verify badge session: " + (data.error || res.statusText);
+          }
+        } catch (err) {
+          scanStatus.textContent = "Badge verification network error: " + err;
+        }
+        return;
+      }
       scanStatus.textContent = "Verifying your Stripe payment and generating your custom Fix Pack...";
       try {
         const res = await fetch(API_BASE + "/v1/fix-pack?session_id=" + encodeURIComponent(sid));
