@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>EU TED Public Tenders Intelligence API — GlobalVisions</title>
+  <meta name="description" content="Real-time normalized JSON API for European Union public procurement tenders (official TED API v3). Filter by CPV sector, country, and keyword. Instant Stripe API key (€29 / 1,000 calls) or HTTP 402 / x402 / Stripe MPP." />
+  <link rel="canonical" href="https://globalvisions.it/eu-tenders-api/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebAPI",
+    "name": "EU TED Public Tenders Intelligence API",
+    "provider": { "@type": "Organization", "name": "GlobalVisions", "url": "https://globalvisions.it" },
+    "documentation": "https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json",
+    "description": "Normalized real-time European Union public procurement notices from official TED API v3 filtered by CPV sector, country ISO3, and keyword.",
+    "offers": {
+      "@type": "Offer",
+      "price": "29.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "url": "https://globalvisions.it/eu-tenders-api/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #111111;
+      --fg: #f5f3ee;
+      --fg-dim: #8a8780;
+      --accent: #ff5d2e;
+      --ok: #4ade80;
+      --border: rgba(245, 243, 238, 0.1);
+      --serif: "Instrument Serif", "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(1100px 520px at 85% -10%, rgba(255, 93, 46, 0.11), transparent 60%),
+        radial-gradient(800px 460px at 0% 100%, rgba(255, 93, 46, 0.06), transparent 60%);
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 500; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 1.4rem; font-size: 0.9rem; color: var(--fg-dim); align-items: center; }
+    .nav-links a:hover { color: var(--fg); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; display: grid; gap: 2.75rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--fg-dim); border: 1px solid var(--border); padding: 0.3rem 0.75rem;
+      border-radius: 999px; width: fit-content;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-top: 1rem;
+    }
+    h1 em { color: var(--accent); font-style: italic; }
+    .lede { max-width: 64ch; color: var(--fg-dim); font-size: 1.08rem; margin-top: 1.1rem; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.75rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.85rem 1.45rem; border-radius: 999px; font-weight: 500; font-size: 0.95rem;
+      cursor: pointer; border: 1px solid var(--border); background: var(--bg-soft); color: var(--fg);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(245,243,238,0.28); }
+    .btn-primary { background: var(--accent); color: #0a0a0a; border-color: transparent; font-weight: 600; }
+    .btn-primary:hover { background: #ff7045; border-color: transparent; }
+
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem;
+    }
+    .card h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.85rem;
+      margin-bottom: 0.35rem;
+    }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.45rem; }
+    .dim { color: var(--fg-dim); font-size: 0.93rem; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1.15rem 0; }
+    select, input {
+      background: #090909; color: var(--fg); border: 1px solid var(--border);
+      padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.92rem; font-family: inherit;
+    }
+    pre {
+      background: #060606; color: #e8e6e1; border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem; overflow: auto; font-size: 0.83rem;
+      max-height: 430px; line-height: 1.5;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
+    .price { font-family: var(--serif); font-size: 2.3rem; color: var(--fg); margin: 0.25rem 0; }
+    .status { font-size: 0.9rem; color: var(--accent); min-height: 1.4rem; margin-top: 0.5rem; }
+
+    footer {
+      max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--border); color: var(--fg-dim); font-size: 0.86rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+      </svg>
+      <span>GlobalVisions</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a>
+      <a href="https://aoe-gv-engine.fly.dev/pods/eu-ted/.well-known/agent-card.json" target="_blank" rel="noopener">Agent Card</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="eyebrow"><span class="dot"></span> Live Data Refinery API · Official EU TED v3</div>
+      <h1>European public tenders,<br /><em>ready for your pipeline.</em></h1>
+      <p class="lede">
+        Query live European Union procurement notices normalized into clean JSON — filtered by CPV sector,
+        country ISO3, and full-text keyword. Built for B2B sales teams, procurement intelligence, and autonomous AI agents.
+      </p>
+      <div class="actions">
+        <button id="buy-btn" class="btn btn-primary" type="button" onclick="startCheckout()">
+          Get Instant API Key — €29 (1,000 calls)
+        </button>
+        <a class="btn" href="#sandbox">Try Live Preview Free</a>
+        <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json" target="_blank" rel="noopener">Import OpenAPI</a>
+      </div>
+      <div id="checkout-status" class="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="sandbox" aria-labelledby="sandbox-heading">
+      <h2 id="sandbox-heading">Live Sandbox (3 real EU notices, free)</h2>
+      <p class="dim">Hits the official European Union TED API v3 live right now. No signup required.</p>
+      <div class="controls">
+        <select id="sector" aria-label="Sector">
+          <option value="it_software">IT &amp; Software (CPV 72 / 48)</option>
+          <option value="business_consulting">Business &amp; Consulting (CPV 79)</option>
+          <option value="engineering_energy">Engineering &amp; Energy (CPV 71 / 09)</option>
+          <option value="all">All High-Value Sectors</option>
+        </select>
+        <input id="country" type="text" maxlength="3" placeholder="Country ISO3 (e.g. ITA, DEU, FRA)" aria-label="Country ISO3" />
+        <input id="kw" type="text" placeholder="Keyword (optional)" aria-label="Keyword" />
+        <button class="btn" type="button" onclick="runPreview()">Run Live Query</button>
+      </div>
+      <pre id="preview-out">Click "Run Live Query" to fetch real European public procurement notices…</pre>
+    </section>
+
+    <section class="grid" aria-label="Pricing and Integration Options">
+      <div class="card">
+        <h3>B2B API Key Pack</h3>
+        <div class="price">€29</div>
+        <p class="dim">One-time via Stripe Checkout. Includes <strong>1,000 verified live calls</strong> (up to 50 tenders/call = up to 50,000 notices). Your <code>aoe_live_...</code> key is displayed instantly after payment.</p>
+      </div>
+      <div class="card">
+        <h3>Machine-to-Machine (HTTP 402)</h3>
+        <div class="price">$0.05 <span class="dim">/ call</span></div>
+        <p class="dim">Autonomous AI agents can call <code>GET /pods/eu-ted/v1/tenders</code> directly and settle per request via <strong>Stripe MPP</strong> or <strong>x402 (USDC on Base)</strong> without human checkout.</p>
+      </div>
+      <div class="card">
+        <h3>Guaranteed Clean Schema</h3>
+        <div class="price">9 fields</div>
+        <p class="dim">Every notice returns <code>publication_number</code>, <code>title</code>, <code>buyer_name</code>, <code>country</code>, <code>cpv_codes</code>, <code>publication_date</code>, <code>source_url</code>, <code>document_links</code>, and <code>verified_at</code>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quickstart</h2>
+      <p class="dim" style="margin-bottom:0.85rem;">Drop directly into n8n, Make, Python, or any AI agent toolset.</p>
+      <pre>curl -H "X-API-Key: YOUR_AOE_LIVE_KEY" \
+  "https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/tenders?sector=it_software&amp;country=ITA&amp;limit=20"</pre>
+    </section>
+  </main>
+
+  <footer>
+    <span>© GlobalVisions — Autonomous Data Infrastructure</span>
+    <span><a href="mailto:hello@globalvisions.it">hello@globalvisions.it</a> · <a href="/">globalvisions.it</a></span>
+  </footer>
+
+  <script>
+    const API_BASE = "https://aoe-gv-engine.fly.dev/pods/eu-ted";
+
+    async function runPreview() {
+      const out = document.getElementById("preview-out");
+      out.textContent = "Querying official EU TED API v3 live...";
+      const sector = document.getElementById("sector").value;
+      const country = document.getElementById("country").value.trim().toUpperCase();
+      const kw = document.getElementById("kw").value.trim();
+      const qs = new URLSearchParams({ sector });
+      if (country) qs.set("country", country);
+      if (kw) qs.set("q", kw);
+      try {
+        const res = await fetch(API_BASE + "/v1/preview?" + qs.toString());
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "Error: " + err;
+      }
+    }
+
+    async function startCheckout() {
+      const btn = document.getElementById("buy-btn");
+      const status = document.getElementById("checkout-status");
+      btn.disabled = true;
+      status.textContent = "Creating secure Stripe Checkout session...";
+      try {
+        const res = await fetch(API_BASE + "/v1/checkout", { method: "POST" });
+        const data = await res.json();
+        if (data.checkout_url) {
+          window.location.href = data.checkout_url;
+        } else {
+          status.textContent = "Unable to start checkout: " + (data.error || "Unknown error");
+          btn.disabled = false;
+        }
+      } catch (err) {
+        status.textContent = "Network error: " + err;
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

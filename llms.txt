@@ -1,0 +1,12 @@
+# GlobalVisions — AI Automation & Live Data APIs
+
+> Intelligent systems and machine-ready data products operated by GlobalVisions (https://globalvisions.it).
+
+## Live APIs & Products
+
+- [EU TED Public Tenders Intelligence API](https://globalvisions.it/eu-tenders-api/): Real-time normalized JSON feed of European Union public procurement tenders from the official TED API v3, filtered by CPV sector, country ISO3, and keyword.
+  - OpenAPI 3.1 Spec: https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json
+  - A2A Discovery Card: https://aoe-gv-engine.fly.dev/pods/eu-ted/.well-known/agent-card.json
+  - Free 3-record live preview: https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/preview?sector=it_software
+  - Instant API Key Pack (€29 / 1,000 calls): POST https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/checkout
+  - Agentic Pay-Per-Call (HTTP 402 / Stripe MPP / x402 USDC): GET https://aoe-gv-engine.fly.dev/pods/eu-ted/v1/tenders
