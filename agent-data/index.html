@@ -124,7 +124,7 @@
       <div class="eyebrow"><span class="dot"></span> International Agent Data Suite · REST · MCP · HTTP 402 / x402 / MPP</div>
       <h1>Structured live intelligence,<br /><em>tailored for autonomous agents.</em></h1>
       <p class="lede">
-        Real-time normalized JSON across <strong>US SEC EDGAR Filings</strong>, <strong>EU Public Tenders (TED v3)</strong>, and <strong>Global CVE/OSV Security Advisories</strong>.
+        Real-time normalized JSON across <strong>6 live international feeds</strong>: <strong>US SEC EDGAR Filings</strong>, <strong>Polymarket Spread &amp; Mispricing Scanner</strong>, <strong>NIH Biotech Clinical Trials</strong>, <strong>EU Public Tenders (TED v3)</strong>, <strong>US FDA Recalls</strong>, and <strong>Global CVE/OSV Security Advisories</strong>.
         Start for <strong>€3 (50 All-Access calls)</strong>, reload credits anytime onto your existing key, or pay per request over <strong>HTTP 402</strong>.
       </p>
       <div class="actions">
@@ -138,7 +138,7 @@
     <section id="pricing" style="display:grid;gap:1.15rem;">
       <div>
         <h2 style="font-family:var(--serif);font-size:2.1rem;font-weight:400;">Repeatable All-Access Credit Packs</h2>
-        <p class="dim">Every pack unlocks <strong>all 3 live APIs</strong> with a single wildcard <code>X-API-Key</code> (up to 50 records per call). Buy once or top up anytime — no subscription lock-in.</p>
+        <p class="dim">Every pack unlocks <strong>all 6 live APIs</strong> with a single wildcard <code>X-API-Key</code> (up to 50 records per call). Buy once or top up anytime — no subscription lock-in.</p>
       </div>
 
       <div class="topup-bar">
@@ -211,6 +211,36 @@
         </div>
       </article>
 
+      <article class="card card-featured">
+        <span class="tag">Quant &amp; Trading Bots · Live Polymarket Gamma</span>
+        <h2>Prediction Market Mispricing Scanner</h2>
+        <p class="dim">Real-time YES+NO probability-sum divergence (bps), 24h volume velocity, and liquidity anomalies ranked for autonomous trading agents.</p>
+        <div class="row">
+          <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/prediction-arb/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
+          <button class="btn" type="button" onclick="preview('/pods/prediction-arb/v1/preview')">Preview Live</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Biotech VC &amp; Pharma · Official NIH ClinicalTrials v2</span>
+        <h2>Clinical Trials &amp; Catalyst Pipeline</h2>
+        <p class="dim">Normalized Phase 2/3 trials with sponsor, enrollment count, conditions, and primary completion catalyst dates.</p>
+        <div class="row">
+          <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/clinical-trials/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
+          <button class="btn" type="button" onclick="preview('/pods/clinical-trials/v1/preview?condition=oncology')">Preview Live</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">US Compliance · Official openFDA</span>
+        <h2>US FDA Drug, Food &amp; Device Recalls</h2>
+        <p class="dim">Real-time enforcement recalls, risk classification, recalling firms, and distribution patterns for compliance &amp; supply-chain agents.</p>
+        <div class="row">
+          <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/fda-recalls/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
+          <button class="btn" type="button" onclick="preview('/pods/fda-recalls/v1/preview?domain=drug')">Preview Live</button>
+        </div>
+      </article>
+
       <article class="card">
         <span class="tag">Global AppSec · Official OSV.dev</span>
         <h2>Global CVE &amp; Supply-Chain Intel</h2>
@@ -226,10 +256,12 @@
       <h2>Live Multi-Feed Sandbox (Free, Real Data)</h2>
       <p class="dim">Click any button to pull 3 real live records from our Fly.io production engine right now.</p>
       <div class="row">
-        <button class="btn" type="button" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI')">US SEC 8-K (AI)</button>
+        <button class="btn" type="button" onclick="preview('/pods/prediction-arb/v1/preview')">Polymarket Signals</button>
+        <button class="btn" type="button" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI')">US SEC 8-K</button>
+        <button class="btn" type="button" onclick="preview('/pods/clinical-trials/v1/preview?condition=oncology')">Biotech Trials</button>
+        <button class="btn" type="button" onclick="preview('/pods/fda-recalls/v1/preview?domain=drug')">US FDA Recalls</button>
         <button class="btn" type="button" onclick="preview('/pods/eu-ted/v1/preview?sector=it_software')">EU TED Tenders</button>
-        <button class="btn" type="button" onclick="preview('/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain')">PyPI CVEs (langchain)</button>
-        <button class="btn" type="button" onclick="preview('/v1/agent-directory.json')">Agent Directory JSON</button>
+        <button class="btn" type="button" onclick="preview('/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain')">PyPI CVEs</button>
       </div>
       <pre id="sandbox-out">Select a live feed above to inspect real structured JSON output…</pre>
     </section>
