@@ -188,10 +188,21 @@
           <h2 id="tier-title" style="font-family:var(--serif);font-weight:400;font-size:1.95rem;margin-top:0.5rem;"></h2>
           <p id="penalty-line" class="dim" style="margin-top:0.25rem;"></p>
         </div>
-        <div id="paywall-box" class="card card-featured" style="padding:1.1rem 1.25rem;max-width:350px;">
-          <strong>Unlock Tailored Compliance Pack — €9</strong>
-          <p class="dim">Ready-to-paste Article 50 HTML Notice, Article 4 AI Literacy CSV Log, Annex III Checklist &amp; Audit JSON for your system.</p>
-          <button id="buy-pack-btn" class="btn btn-primary" type="button">Get Compliance Pack (€9 via Stripe)</button>
+        <div style="display:grid;gap:0.85rem;max-width:390px;width:100%;">
+          <div id="seal-cta-box" class="card" style="padding:1rem 1.15rem;border-color:rgba(56,189,248,0.45);background:#090e12;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Live EU AI Act Trust Seal SVG</strong>
+              <span style="color:#38bdf8;font-weight:700;">€0.99</span>
+            </div>
+            <p class="dim">Permanent hosted SVG badge for your SaaS footer, Trust Center, or GitHub README showing your assessed EU AI Act tier.</p>
+            <img id="seal-preview-img" alt="EU AI Act Trust Seal preview" height="28" style="max-width:100%;height:28px;width:auto;object-fit:contain;" />
+            <button id="buy-seal-btn" class="btn" style="border-color:rgba(56,189,248,0.55);color:#e0f2fe;background:rgba(56,189,248,0.14);" type="button">Mint Live Trust Seal (€0.99 via Stripe)</button>
+          </div>
+          <div id="paywall-box" class="card card-featured" style="padding:1.1rem 1.25rem;">
+            <strong>Unlock Tailored Compliance Pack — €9</strong>
+            <p class="dim">Ready-to-paste Article 50 HTML Notice, Article 4 AI Literacy CSV Log, Annex III Checklist &amp; Audit JSON for your system.</p>
+            <button id="buy-pack-btn" class="btn btn-primary" type="button">Get Compliance Pack (€9 via Stripe)</button>
+          </div>
         </div>
       </div>
 
@@ -204,6 +215,20 @@
         <ul id="obligations-list" style="margin-top:0.5rem;"></ul>
       </div>
       <p class="dim" style="font-size:0.8rem;">Technical readiness guidance based on Regulation (EU) 2024/1689 — not formal legal counsel.</p>
+    </section>
+
+    <section id="seal-unlocked-card" class="card hidden" style="border-color:rgba(56,189,248,0.6);" aria-label="Unlocked Trust Seal">
+      <span class="eyebrow" style="color:#38bdf8;border-color:rgba(56,189,248,0.45);">Stripe €0.99 Verified · Live Trust Seal Minted</span>
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:1.85rem;">Embed Your EU AI Act Trust Seal</h2>
+      <div style="padding:0.75rem;background:#050505;border:1px solid var(--border);border-radius:10px;width:fit-content;">
+        <img id="seal-live-img" alt="Verified EU AI Act Trust Seal SVG" height="28" />
+      </div>
+      <div style="display:grid;gap:0.65rem;">
+        <div class="code-head"><strong>GitHub README Markdown</strong><button id="copy-seal-md" class="btn" type="button">Copy Markdown</button></div>
+        <pre id="seal-md-pre"></pre>
+        <div class="code-head"><strong>SaaS Footer / Trust Center HTML</strong><button id="copy-seal-html" class="btn" type="button">Copy HTML</button></div>
+        <pre id="seal-html-pre"></pre>
+      </div>
     </section>
 
     <section id="pack-card" class="card card-featured hidden" aria-label="Unlocked Compliance Pack">
@@ -248,6 +273,8 @@
       document.getElementById("tier-badge").textContent = data.risk_tier.toUpperCase();
       document.getElementById("tier-title").textContent = data.risk_tier_label;
       document.getElementById("penalty-line").textContent = "Statutory Penalty Ceiling: " + data.max_statutory_penalty;
+      document.getElementById("seal-preview-img").src =
+        `${API_BASE}/v1/seal-preview.svg?name=${encodeURIComponent(data.system_name || "AI System")}&tier=${encodeURIComponent(data.risk_tier || "limited_risk_transparency")}`;
       document.getElementById("articles-line").textContent = (data.applicable_articles || []).join(" · ");
       const ul = document.getElementById("obligations-list");
       ul.innerHTML = "";
@@ -348,9 +375,58 @@
       }
     });
 
+    document.getElementById("buy-seal-btn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      statusEl.textContent = "Creating secure €0.99 Stripe Checkout for your Live Trust Seal SVG...";
+      try {
+        const res = await fetch(API_BASE + "/v1/checkout-seal", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(lastPayload || getPayload()),
+        });
+        const d = await res.json();
+        if (d.checkout_url) window.location.href = d.checkout_url;
+        else { statusEl.textContent = d.error || "Seal checkout error"; btn.disabled = false; }
+      } catch (err) {
+        statusEl.textContent = "Seal checkout error: " + err;
+        btn.disabled = false;
+      }
+    });
+
     (async () => {
-      const sid = new URLSearchParams(window.location.search).get("session_id");
+      const qs = new URLSearchParams(window.location.search);
+      const sid = qs.get("session_id");
       if (!sid) return;
+      if (qs.get("product") === "seal") {
+        statusEl.textContent = "Verifying your €0.99 Stripe payment and minting your Live EU AI Act Trust Seal...";
+        try {
+          const res = await fetch(API_BASE + "/v1/claim-seal?session_id=" + encodeURIComponent(sid));
+          const d = await res.json();
+          if (res.ok && d.paid_verified) {
+            statusEl.textContent = "Trust Seal minted! Embed your SVG badge below.";
+            document.getElementById("seal-unlocked-card").classList.remove("hidden");
+            document.getElementById("seal-live-img").src = d.seal_svg_url;
+            document.getElementById("seal-md-pre").textContent = d.embed_markdown;
+            document.getElementById("seal-html-pre").textContent = d.embed_html;
+            document.getElementById("copy-seal-md").onclick = async (ev) => {
+              await navigator.clipboard.writeText(d.embed_markdown);
+              ev.target.textContent = "Copied!";
+              setTimeout(() => (ev.target.textContent = "Copy Markdown"), 1800);
+            };
+            document.getElementById("copy-seal-html").onclick = async (ev) => {
+              await navigator.clipboard.writeText(d.embed_html);
+              ev.target.textContent = "Copied!";
+              setTimeout(() => (ev.target.textContent = "Copy HTML"), 1800);
+            };
+          } else {
+            statusEl.textContent = "Seal verification failed: " + (d.error || res.statusText);
+          }
+        } catch (err) {
+          statusEl.textContent = "Seal verification error: " + err;
+        }
+        return;
+      }
       statusEl.textContent = "Verifying Stripe payment and generating your EU AI Act Compliance Pack...";
       try {
         const res = await fetch(API_BASE + "/v1/compliance-pack?session_id=" + encodeURIComponent(sid));
