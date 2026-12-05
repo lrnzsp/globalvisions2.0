@@ -124,7 +124,7 @@
       <div class="eyebrow"><span class="dot"></span> International Agent Data Suite · REST · MCP · HTTP 402 / x402 / MPP</div>
       <h1>Structured live intelligence,<br /><em>tailored for autonomous agents.</em></h1>
       <p class="lede">
-        Real-time normalized JSON across <strong>6 live international feeds</strong>: <strong>US SEC EDGAR Filings</strong>, <strong>Polymarket Spread &amp; Mispricing Scanner</strong>, <strong>NIH Biotech Clinical Trials</strong>, <strong>EU Public Tenders (TED v3)</strong>, <strong>US FDA Recalls</strong>, and <strong>Global CVE/OSV Security Advisories</strong>.
+        Real-time normalized JSON across <strong>7 live international feeds</strong>: <strong>US SEC EDGAR Filings</strong>, <strong>Polymarket Spread &amp; Mispricing Scanner</strong>, <strong>DeFi Yield &amp; Exploit Risk Intel</strong>, <strong>NIH Biotech Clinical Trials</strong>, <strong>EU Public Tenders (TED v3)</strong>, <strong>US FDA Recalls</strong>, and <strong>Global CVE/OSV Security Advisories</strong>.
         Start for <strong>€3 (50 All-Access calls)</strong>, reload credits anytime onto your existing key, or pay per request over <strong>HTTP 402</strong>.
       </p>
       <div class="actions">
@@ -138,7 +138,7 @@
     <section id="pricing" style="display:grid;gap:1.15rem;">
       <div>
         <h2 style="font-family:var(--serif);font-size:2.1rem;font-weight:400;">Repeatable All-Access Credit Packs</h2>
-        <p class="dim">Every pack unlocks <strong>all 6 live APIs</strong> with a single wildcard <code>X-API-Key</code> (up to 50 records per call). Buy once or top up anytime — no subscription lock-in.</p>
+        <p class="dim">Every pack unlocks <strong>all 7 live APIs</strong> with a single wildcard <code>X-API-Key</code> (up to 50 records per call). Buy once or top up anytime — no subscription lock-in.</p>
       </div>
 
       <div class="topup-bar">
@@ -221,6 +221,16 @@
         </div>
       </article>
 
+      <article class="card card-featured">
+        <span class="tag">Crypto Treasury &amp; Quant · Live DeFiLlama</span>
+        <h2>DeFi Yield &amp; Exploit Risk Intel</h2>
+        <p class="dim">Risk-adjusted DeFi yield pools (organic vs incentive APY, IL risk, TVL depth) plus live protocol hack &amp; exploit alerts across all chains.</p>
+        <div class="row">
+          <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/defi-intel/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
+          <button class="btn" type="button" onclick="preview('/pods/defi-intel/v1/preview?stablecoin_only=true')">Preview Live</button>
+        </div>
+      </article>
+
       <article class="card">
         <span class="tag">Biotech VC &amp; Pharma · Official NIH ClinicalTrials v2</span>
         <h2>Clinical Trials &amp; Catalyst Pipeline</h2>
@@ -257,6 +267,7 @@
       <p class="dim">Click any button to pull 3 real live records from our Fly.io production engine right now.</p>
       <div class="row">
         <button class="btn" type="button" onclick="preview('/pods/prediction-arb/v1/preview')">Polymarket Signals</button>
+        <button class="btn" type="button" onclick="preview('/pods/defi-intel/v1/preview?stablecoin_only=true')">DeFi Yields</button>
         <button class="btn" type="button" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI')">US SEC 8-K</button>
         <button class="btn" type="button" onclick="preview('/pods/clinical-trials/v1/preview?condition=oncology')">Biotech Trials</button>
         <button class="btn" type="button" onclick="preview('/pods/fda-recalls/v1/preview?domain=drug')">US FDA Recalls</button>
