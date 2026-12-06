@@ -65,6 +65,7 @@
 ## Technical Guides
 
 - [All Engineering & AI Compliance Guides](https://globalvisions.it/guides/)
+- [Automate EU CRA SBOM & AI Readiness (llms.txt) in GitHub Actions & VS Code](https://globalvisions.it/guides/github-actions-cicd-eu-cra-sbom-geo-audit/)
 - [How to Monetize an MCP Server with HTTP 402 & Stripe in Python](https://globalvisions.it/guides/monetize-mcp-server-http-402-stripe/)
 - [EU AI Act Article 50 & Annex III Compliance Checklist (2026)](https://globalvisions.it/guides/eu-ai-act-article-50-checklist/)
 - [EU AI Act Articolo 50 e Allegato III — Guida Pratica Italiana (2026)](https://globalvisions.it/it/guides/eu-ai-act-articolo-50-guida/)

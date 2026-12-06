@@ -37,6 +37,7 @@ All endpoints support free `GET .../v1/preview`, OpenAPI 3.0.3 specs, HTTP 402 (
 
 ## 4. Engineering & Compliance Guides (EN & IT)
 - Guides Hub: https://globalvisions.it/guides/
+- Automate EU CRA SBOM & GEO in GitHub Actions & VS Code (EN): https://globalvisions.it/guides/github-actions-cicd-eu-cra-sbom-geo-audit/
 - MCP HTTP 402 & Stripe Monetization (EN): https://globalvisions.it/guides/monetize-mcp-server-http-402-stripe/
 - EU AI Act Article 50 & Annex III Checklist (EN): https://globalvisions.it/guides/eu-ai-act-article-50-checklist/
 - EU AI Act Articolo 50 e Allegato III (IT): https://globalvisions.it/it/guides/eu-ai-act-articolo-50-guida/

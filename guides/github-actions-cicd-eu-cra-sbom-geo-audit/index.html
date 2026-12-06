@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automate EU CRA SBOM &amp; AI Readiness (llms.txt) Checks in GitHub Actions &amp; VS Code (2026) | Global Visions</title>
+  <meta name="description" content="Complete CI/CD engineering blueprint: fail pull requests on critical EU CRA OSV CVEs or broken llms.txt / GEO signals using GitHub Actions, VS Code / Cursor, and Python CLI." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://globalvisions.it/guides/github-actions-cicd-eu-cra-sbom-geo-audit/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Global Visions" />
+  <meta property="og:url" content="https://globalvisions.it/guides/github-actions-cicd-eu-cra-sbom-geo-audit/" />
+  <meta property="og:title" content="Automate EU CRA SBOM & AI Readiness Checks in GitHub Actions & VS Code (2026)" />
+  <meta property="og:description" content="Drop-in GitHub Actions YAML, VS Code/Cursor extension commands, and zero-dependency Python CLI for continuous EU CRA CVE auditing and llms.txt GEO gating." />
+  <meta property="og:image" content="https://globalvisions.it/og/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Automate EU CRA SBOM & AI Readiness Checks in GitHub Actions & VS Code" />
+  <meta name="twitter:description" content="Drop-in CI/CD workflow YAML and IDE automation for EU CRA vulnerability gating and llms.txt GEO scores." />
+  <meta name="twitter:image" content="https://globalvisions.it/og/og-en.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Automate EU CRA SBOM & AI Readiness (llms.txt) Checks in GitHub Actions & VS Code (2026)",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "author": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it/" },
+    "publisher": { "@type": "Organization", "name": "Global Visions OÜ", "logo": { "@type": "ImageObject", "url": "https://globalvisions.it/assets/logo-512.png" } },
+    "mainEntityOfPage": "https://globalvisions.it/guides/github-actions-cicd-eu-cra-sbom-geo-audit/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Global Visions", "item": "https://globalvisions.it/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://globalvisions.it/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "GitHub Actions CI/CD EU CRA & GEO Audit", "item": "https://globalvisions.it/guides/github-actions-cicd-eu-cra-sbom-geo-audit/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --bg:#080808; --soft:#121212; --fg:#f5f3ee; --dim:#a8a49b; --border:rgba(245,243,238,0.14); --accent:#ff5d2e; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; }
+    header { max-width:960px; margin:0 auto; padding:1.3rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+    header a { color:var(--fg); }
+    nav { display:flex; gap:1rem; flex-wrap:wrap; font-size:0.9rem; }
+    nav a { color:var(--dim); }
+    article { max-width:820px; margin:0 auto; padding:3rem 1.5rem 5rem; display:grid; gap:1.5rem; }
+    h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; }
+    h2 { font-family:var(--serif); font-weight:400; font-size:1.75rem; margin-top:1rem; }
+    p, li { color:#dcd8ce; }
+    ul, ol { padding-left:1.3rem; display:grid; gap:0.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.5rem 0; }
+    th, td { text-align:left; padding:0.75rem; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; }
+    pre { background:#050505; border:1px solid var(--border); border-radius:10px; padding:1rem; overflow:auto; font-size:0.83rem; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.88em; }
+    .cta { background:var(--soft); border:1px solid rgba(255,93,46,0.55); border-radius:16px; padding:1.5rem; display:grid; gap:0.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.7rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.78rem 1.35rem; border-radius:999px; background:var(--accent); color:#080808; font-weight:700; width:fit-content; }
+    .btn.sec { background:transparent; color:var(--fg); border:1px solid var(--border); }
+    footer { max-width:960px; margin:0 auto; padding:2rem 1.5rem 3rem; border-top:1px solid var(--border); color:var(--dim); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/guides/">All Guides</a>
+      <a href="/apps/sbom-cve-auditor/">EU CRA SBOM</a>
+      <a href="/apps/agent-readiness/">AI Readiness</a>
+      <a href="/apps/eu-ai-act-checker/">EU AI Act</a>
+      <a href="/agent-data/">Agent Data APIs</a>
+    </nav>
+  </header>
+
+  <article>
+    <p style="color:var(--dim);font-size:0.86rem;">Published Dec 6, 2026 · DevSecOps &amp; GEO CI/CD Blueprint · Global Visions OÜ (Tallinn, Estonia)</p>
+    <h1>Automate EU CRA SBOM, CVE &amp; AI Readiness (<code>llms.txt</code>) Checks in GitHub Actions &amp; VS Code (2026)</h1>
+    <p>
+      Manual compliance checklists fail the moment your team merges its next dependency bump or ships a marketing redeploy that accidentally breaks <code>robots.txt</code> or <code>llms.txt</code>. In 2026, two continuous checks belong directly inside your CI/CD pipeline and IDE:
+    </p>
+    <ul>
+      <li><strong>EU Cyber Resilience Act (Regulation (EU) 2024/2847) CVE Gating:</strong> scan every PR's <code>package.json</code> or <code>requirements.txt</code> against live OSV.dev advisories before vulnerable code hits production (and maintain CycloneDX 1.5 SBOM readiness for 24-hour CSIRT reporting).</li>
+      <li><strong>AI Agent Readiness &amp; GEO Regression Testing:</strong> verify after every deploy that your production domain keeps <code>llms.txt</code>, <code>llms-full.txt</code>, AI crawler permissions (<code>GPTBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>), JSON-LD, and <code>/.well-known/agent-card.json</code> intact.</li>
+    </ul>
+
+    <div class="cta">
+      <strong>Try Both Auditors Free in Browser — Or Mint a Live €0.99 Verified SVG Badge for Your README</strong>
+      <p>Run instant browser checks with zero sign-up, or embed a live hosted SVG trust badge on your GitHub README / Trust Center for <strong>€0.99 one-time</strong> (plus €5 tailored CycloneDX 1.5 SBOM &amp; GEO Fix Packs).</p>
+      <div class="btn-row">
+        <a class="btn" href="/apps/sbom-cve-auditor/">Free EU CRA SBOM Auditor →</a>
+        <a class="btn sec" href="/apps/agent-readiness/">Free AI Readiness / llms.txt Auditor →</a>
+      </div>
+    </div>
+
+    <h2>1. Drop-In GitHub Actions Workflow (Zero Secrets Required)</h2>
+    <p>
+      Using our open-source GitHub Action (<a href="https://github.com/lrnzsp/globalvisions-compliance-action" target="_blank" rel="noopener"><code>lrnzsp/globalvisions-compliance-action@v1</code></a>), you can enforce both an EU CRA dependency CVE threshold on pull requests and a post-deploy AI Readiness GEO score in a single workflow file:
+    </p>
+    <pre># .github/workflows/compliance-and-geo.yml
+name: EU CRA SBOM & AI Readiness CI
+
+on:
+  pull_request:
+    paths: ['package.json', 'requirements.txt']
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1' # Weekly Monday morning regression check
+
+jobs:
+  eu-cra-cve-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan dependencies against live OSV.dev (EU CRA)
+        uses: lrnzsp/globalvisions-compliance-action@v1
+        with:
+          mode: sbom-cve
+          manifest-path: package.json # or requirements.txt
+          ecosystem: npm              # or PyPI
+          fail-on-cves: 'true'
+
+  ai-readiness-geo-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify llms.txt, robots.txt AI bots &amp; agent-card.json
+        uses: lrnzsp/globalvisions-compliance-action@v1
+        with:
+          mode: agent-readiness
+          target-url: https://your-domain.com
+          min-score: '80'</pre>
+
+    <h2>2. Shift Left Inside VS Code &amp; Cursor (Before Pushing Code)</h2>
+    <p>
+      Developers catch compliance regressions fastest before opening a PR. Our zero-dependency <a href="https://github.com/lrnzsp/vscode-globalvisions-compliance" target="_blank" rel="noopener"><strong>Global Visions Compliance Extension for VS Code &amp; Cursor</strong></a> adds three live commands to your Command Palette (<code>Cmd+Shift+P</code> / <code>Ctrl+Shift+P</code>):
+    </p>
+    <ul>
+      <li><code>Global Visions: Audit Website AI Readiness (GEO / llms.txt)</code> — returns live 0–100 score and failed discovery checks.</li>
+      <li><code>Global Visions: Scan Workspace Dependencies (EU CRA CVEs)</code> — auto-detects <code>package.json</code> or <code>requirements.txt</code> in your open workspace and highlights live OSV advisories with fixed versions.</li>
+      <li><code>Global Visions: Classify EU AI Act Risk Tier</code> — maps your product use case to Regulation (EU) 2024/1689 risk tiers (Prohibited, Annex III High-Risk, Article 50 Transparency, Minimal Risk).</li>
+    </ul>
+
+    <h2>3. Local Terminal &amp; Pre-Commit Automation with <code>gv-data</code> (Python CLI)</h2>
+    <p>
+      If you prefer shell scripts, pre-commit hooks, or Makefile targets, our zero-dependency Python CLI (<a href="https://github.com/lrnzsp/globalvisions-data-cli" target="_blank" rel="noopener"><code>lrnzsp/globalvisions-data-cli</code></a>) runs on Python 3.10+ with no external pip packages required:
+    </p>
+    <pre># Install directly from GitHub release
+pip install git+https://github.com/lrnzsp/globalvisions-data-cli.git
+
+# 1. Check live AI Readiness / GEO score (10-point audit)
+gv-data audit https://globalvisions.it
+
+# 2. Classify an AI feature under EU AI Act (Reg. 2024/1689)
+gv-data eu-ai-act --system-name "Support Copilot" --chatbot --eu-users
+
+# 3. Preview live OSV CVEs or Polymarket / SEC EDGAR / EU TED feeds
+gv-data pod vuln-intel --preview --params "ecosystem=PyPI&amp;package=langchain"</pre>
+
+    <h2>4. Which Integration Channel Fits Your Workflow?</h2>
+    <table>
+      <thead>
+        <tr><th>Channel</th><th>Best For</th><th>Free Tier</th><th>Paid Upgrade</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>GitHub Action (<code>@v1</code>)</strong></td><td>Automated PR CVE gating &amp; weekly GEO checks</td><td>Unlimited live scans</td><td>€0.99 SVG Badges · €5 SBOM / GEO Fix Packs</td></tr>
+        <tr><td><strong>VS Code / Cursor Ext.</strong></td><td>Pre-commit developer checks inside IDE</td><td>All 3 commands free</td><td>€0.99 Trust Seals · €9 EU AI Act Pack</td></tr>
+        <tr><td><strong>Python CLI (<code>gv-data</code>)</strong></td><td>Makefiles, cron jobs &amp; terminal scripts</td><td>Free audits &amp; API previews</td><td>All-Access API Keys from <strong>€0.99</strong> (15 calls)</td></tr>
+        <tr><td><strong>Glama MCP Server (16 tools)</strong></td><td>Claude Desktop, Cursor Agent &amp; n8n workflows</td><td>Free previews + compliance tools</td><td>Stripe X-API-Key (€0.99–€199) or HTTP 402</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Turning Compliance Into Public Trust (The €0.99 Live SVG Badge Loop)</h2>
+    <p>
+      Once your CI pipeline passes, surface that proof directly in your <code>README.md</code>, documentation footer, or enterprise Trust Center. Every €0.99 verified SVG badge hosted by Global Visions updates dynamically and links back to your live audit verification:
+    </p>
+    <pre>&lt;!-- Embed in GitHub README.md --&gt;
+[![EU CRA Audited](https://aoe-gv-engine.fly.dev/tools/sbom-cve/v1/badge-preview.svg)](https://globalvisions.it/apps/sbom-cve-auditor/)
+[![AI Agent Ready](https://aoe-gv-engine.fly.dev/tools/agent-readiness/v1/badge-preview.svg)](https://globalvisions.it/apps/agent-readiness/)</pre>
+
+    <div class="cta">
+      <strong>Need the Full Source Code to Build &amp; Monetize Your Own MCP + Stripe + HTTP 402 Server?</strong>
+      <p>Grab our production Python Starter Kit (.zip with zero-SDK Stripe Checkout, HMAC webhooks, SQLite WAL credits, HTTP 402, MCP 2.x server &amp; Fly.io config) for <strong>€9 Indie / €29 Agency</strong>—or explore our <a href="/agent-data/">10 live International Data APIs</a> starting at <strong>€0.99</strong>.</p>
+      <div class="btn-row">
+        <a class="btn" href="/kits/mcp-monetization-kit/">Get MCP Monetization Kit (€9) →</a>
+        <a class="btn sec" href="/apps/eu-ai-act-checker/">EU AI Act Classifier (€0.99 Seal) →</a>
+      </div>
+    </div>
+
+    <h2>Related Engineering Guides</h2>
+    <ul>
+      <li><a href="/guides/eu-cra-cyclonedx-sbom-guide/">EU Cyber Resilience Act (CRA) SBOM Guide: CycloneDX 1.5 &amp; OSV CVE Auditing</a></li>
+      <li><a href="/guides/llms-txt-agent-card-guide/">How to Add llms.txt, AI robots.txt &amp; /.well-known/agent-card.json</a></li>
+      <li><a href="/guides/eu-ai-act-article-50-checklist/">EU AI Act Article 50 &amp; Annex III Compliance Checklist (2026)</a></li>
+      <li><a href="/guides/monetize-mcp-server-http-402-stripe/">How to Monetize an MCP Server with HTTP 402 &amp; Stripe in Python</a></li>
+    </ul>
+  </article>
+
+  <footer>
+    Global Visions OÜ · Sepapaja tn 6, 15551 Tallinn, Estonia (VAT EE102615704) · <a href="/guides/">All Guides</a> · <a href="/capsule/">€0.99 Time Capsule</a> · <a href="/wall/">€0.99 AI Wall</a> · <a href="/the-hundred/">The Sovereign Hundred</a>
+  </footer>
+</body>
+</html>
