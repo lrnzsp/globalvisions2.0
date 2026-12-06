@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>US Federal Register &amp; Executive Orders API in Python, MCP &amp; n8n (2026) | Global Visions</title>
+  <meta name="description" content="Practical 2026 Python & AI agent guide to monitoring US Federal Register final rules, proposed rulemaking, Presidential Executive Orders, and agency notices via normalized JSON, MCP & HTTP 402." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://globalvisions.it/guides/us-federal-register-executive-orders-api-python/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Global Visions" />
+  <meta property="og:url" content="https://globalvisions.it/guides/us-federal-register-executive-orders-api-python/" />
+  <meta property="og:title" content="US Federal Register & Executive Orders API in Python & MCP (2026)" />
+  <meta property="og:description" content="Stream real-time US Federal Register rules, proposed rules, and Presidential Executive Orders into RegTech, Legal AI, and compliance pipelines." />
+  <meta property="og:image" content="https://globalvisions.it/og/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="US Federal Register & Executive Orders API in Python & MCP" />
+  <meta name="twitter:description" content="Normalized US regulatory alerts, agency rulemaking, and Executive Orders in Python, MCP & n8n." />
+  <meta name="twitter:image" content="https://globalvisions.it/og/og-en.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "US Federal Register & Executive Orders API in Python, MCP & n8n (2026)",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "author": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it/" },
+    "publisher": { "@type": "Organization", "name": "Global Visions OÜ", "logo": { "@type": "ImageObject", "url": "https://globalvisions.it/assets/logo-512.png" } },
+    "mainEntityOfPage": "https://globalvisions.it/guides/us-federal-register-executive-orders-api-python/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Global Visions", "item": "https://globalvisions.it/" },
+      { "@type": "ListItem", "position": 2, "name": "Engineering Guides", "item": "https://globalvisions.it/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "US Federal Register & Executive Orders API", "item": "https://globalvisions.it/guides/us-federal-register-executive-orders-api-python/" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; --bg:#080808; --soft:#121212; --fg:#f5f3ee; --dim:#a8a49b; --border:rgba(245,243,238,0.14); --accent:#ff5d2e; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.68; }
+    a { color:var(--accent); text-decoration:none; }
+    header { max-width:960px; margin:0 auto; padding:1.3rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }
+    header a { color:var(--fg); }
+    nav { display:flex; gap:1rem; flex-wrap:wrap; font-size:0.9rem; }
+    nav a { color:var(--dim); }
+    article { max-width:820px; margin:0 auto; padding:3rem 1.5rem 5rem; display:grid; gap:1.5rem; }
+    h1 { font-family:var(--serif); font-weight:400; font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.1; }
+    h2 { font-family:var(--serif); font-weight:400; font-size:1.75rem; margin-top:1rem; }
+    p, li { color:#dcd8ce; }
+    ul, ol { padding-left:1.3rem; display:grid; gap:0.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.5rem 0; }
+    th, td { text-align:left; padding:0.75rem; border-bottom:1px solid var(--border); }
+    th { color:var(--accent); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; }
+    pre { background:#050505; border:1px solid var(--border); border-radius:10px; padding:1rem; overflow:auto; font-size:0.83rem; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.88em; }
+    .cta { background:var(--soft); border:1px solid rgba(255,93,46,0.55); border-radius:16px; padding:1.5rem; display:grid; gap:0.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.7rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.78rem 1.35rem; border-radius:999px; background:var(--accent); color:#080808; font-weight:700; width:fit-content; }
+    .btn.sec { background:transparent; color:var(--fg); border:1px solid var(--border); }
+    footer { max-width:960px; margin:0 auto; padding:2rem 1.5rem 3rem; border-top:1px solid var(--border); color:var(--dim); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav>
+      <a href="/agent-data/">Agent Data APIs</a>
+      <a href="/guides/">All Guides</a>
+      <a href="/apps/eu-ai-act-checker/">EU AI Act Checker</a>
+      <a href="/kits/mcp-monetization-kit/">MCP Kit</a>
+    </nav>
+  </header>
+
+  <article>
+    <p style="color:var(--dim);font-size:0.86rem;">Published Dec 6, 2026 · RegTech &amp; Legal AI Engineering · Global Visions OÜ</p>
+    <h1>US Federal Register &amp; Executive Orders API in Python, MCP &amp; n8n (2026)</h1>
+    <p>
+      Every business day, the U.S. Office of the Federal Register publishes final rules, proposed rulemaking notices, tariff and export-control amendments, SEC/FDA/DHS enforcement notices, and Presidential Executive Orders. Legal AI platforms, RegTech compliance pipelines, and event-driven macro funds need a <strong>compact, normalized JSON schema</strong>—not nested multi-megabyte XML payloads—to trigger alerts and comment-deadline workflows reliably.
+    </p>
+
+    <div class="cta">
+      <strong>Stream Live US Federal Register Alerts in Python, MCP &amp; n8n (From €0.99)</strong>
+      <p>Try free live previews immediately with zero sign-up, or unlock all 10 international regulatory &amp; market data feeds with a single repeatable All-Access API key starting at <strong>€0.99 (15 calls)</strong> or HTTP 402 pay-per-request.</p>
+      <div class="btn-row">
+        <a class="btn" href="/agent-data/">Open Agent Data API Hub (€0.99+) →</a>
+        <a class="btn sec" href="https://aoe-gv-engine.fly.dev/pods/us-regulations/openapi.json" target="_blank" rel="noopener">View OpenAPI 3.0.3 Spec →</a>
+      </div>
+    </div>
+
+    <h2>1. Normalized Document Types &amp; Query Filters</h2>
+    <table>
+      <thead>
+        <tr><th>Parameter / Value</th><th>Official Federal Register Category</th><th>High-Intent RegTech / Trading Use Case</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>doc_type=executive_order</code></td><td>Presidential Documents &amp; Executive Orders</td><td>Tariff changes, AI governance directives, sanctions &amp; national security orders</td></tr>
+        <tr><td><code>doc_type=rule</code></td><td>Final Rules</td><td>Binding compliance effective dates across SEC, FDA, EPA, DHS, Treasury</td></tr>
+        <tr><td><code>doc_type=proposed_rule</code></td><td>Proposed Rules</td><td>Public comment deadline monitoring for trade associations &amp; legal teams</td></tr>
+        <tr><td><code>doc_type=notice</code></td><td>Agency Notices (plus <code>agency</code> &amp; <code>significant_only=true</code>)</td><td>Grant announcements, advisory committee hearings &amp; enforcement actions</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Python Example: Free Live Preview &amp; Authenticated Alert Polling</h2>
+    <p>
+      Test the free preview endpoint directly from Python's standard library (zero third-party SDK required), then switch to <code>/v1/regulations</code> with your wildcard <code>X-API-Key</code> (from €0.99) for full pagination, keyword search, <code>significant_only=true</code>, and agency slug filtering:
+    </p>
+    <pre>import json, urllib.request
+
+# 1. Free live preview (max 3 normalized records, no API key required)
+preview_url = "https://aoe-gv-engine.fly.dev/pods/us-regulations/v1/preview?doc_type=rule"
+with urllib.request.urlopen(preview_url, timeout=15) as r:
+    data = json.loads(r.read().decode())
+
+for rec in data["records"]:
+    print(f"[{rec['publication_date']}] {rec['document_number']} — {rec['title']}")
+    print("  Agencies:", ", ".join(rec["agencies"]))
+
+# 2. Full query with All-Access X-API-Key (valid across all 10 Global Visions APIs)
+# req = urllib.request.Request(
+#     "https://aoe-gv-engine.fly.dev/pods/us-regulations/v1/regulations?doc_type=executive_order&amp;q=semiconductor&amp;limit=20",
+#     headers={"X-API-Key": "aoe_live_your_key_here"},
+# )
+# docs = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())</pre>
+
+    <h2>3. Connect Directly to Claude Desktop, Cursor, or n8n (Zero Glue Code)</h2>
+    <ul>
+      <li><strong>Glama MCP Server (16 live tools):</strong> connect <a href="https://glama.ai/mcp/servers/lrnzsp/globalvisions-agent-data-mcp" target="_blank" rel="noopener"><code>globalvisions-agent-data-mcp</code></a> so Claude or Cursor can search US Federal Register rules alongside SEC EDGAR Form 4/8-K filings, EU TED tenders, and openFDA recalls in a single prompt.</li>
+      <li><strong>n8n Community Node:</strong> install <a href="https://github.com/lrnzsp/n8n-nodes-globalvisions-agent-data" target="_blank" rel="noopener"><code>n8n-nodes-globalvisions-agent-data</code></a> to route new Executive Orders and agency rules directly into Slack, Notion, or Jira.</li>
+      <li><strong>Terminal CLI (<code>gv-data</code>):</strong> run <code>gv-data pod us-regulations --preview --params "doc_type=executive_order"</code> from cron or shell pipelines via <a href="https://github.com/lrnzsp/globalvisions-data-cli" target="_blank" rel="noopener"><code>lrnzsp/globalvisions-data-cli</code></a>.</li>
+    </ul>
+
+    <h2>4. Pair US Regulatory Monitoring with EU Compliance Tools</h2>
+    <p>
+      Shipping software into both the US and European Union? Combine US Federal Register tracking with our free interactive EU compliance checkers and <strong>€0.99 Live Verified SVG Trust Badges</strong>:
+    </p>
+    <ul>
+      <li><a href="/apps/eu-ai-act-checker/">EU AI Act Risk Tier Classifier</a> (Regulation (EU) 2024/1689 · €0.99 Trust Seal SVG · €9 Compliance Pack)</li>
+      <li><a href="/apps/sbom-cve-auditor/">EU CRA Dependency CVE &amp; CycloneDX 1.5 SBOM Auditor</a> (€0.99 Audited Badge · €5 SBOM Pack)</li>
+      <li><a href="/apps/agent-readiness/">AI Agent Readiness &amp; llms.txt / GEO Auditor</a> (€0.99 Verified Badge · €5 GEO Fix Pack)</li>
+    </ul>
+
+    <div class="cta">
+      <strong>Building a Paid Regulatory or Data MCP Server?</strong>
+      <p>Download our complete production Python codebase (<a href="/kits/mcp-monetization-kit/">Monetized MCP + Stripe + HTTP 402 Starter Kit</a>) for <strong>€9 Indie / €29 Agency</strong>—or explore all 10 live APIs from <strong>€0.99</strong>.</p>
+      <a class="btn" href="/agent-data/">Get All-Access API Key (€0.99+) →</a>
+    </div>
+
+    <h2>Related Engineering Guides</h2>
+    <ul>
+      <li><a href="/guides/sec-edgar-form-4-8k-api-python/">SEC EDGAR Form 4 &amp; 8-K Filings API in Python</a></li>
+      <li><a href="/guides/clinicaltrials-openfda-biotech-api-python/">ClinicalTrials.gov v2 &amp; openFDA Recalls API in Python</a></li>
+      <li><a href="/guides/usgs-parametric-insurance-ecb-fx-api-python/">USGS Seismic Triggers &amp; ECB FX Momentum API in Python</a></li>
+      <li><a href="/guides/github-actions-cicd-eu-cra-sbom-geo-audit/">Automate EU CRA SBOM &amp; AI Readiness in GitHub Actions &amp; VS Code</a></li>
+    </ul>
+  </article>
+
+  <footer>
+    Global Visions OÜ · Sepapaja tn 6, 15551 Tallinn, Estonia (VAT EE102615704) · <a href="/guides/">All Guides</a> · <a href="/capsule/">€0.99 Time Capsule</a> · <a href="/wall/">€0.99 AI Wall</a> · <a href="/the-hundred/">The Sovereign Hundred</a>
+  </footer>
+</body>
+</html>
