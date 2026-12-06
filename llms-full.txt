@@ -28,9 +28,10 @@ All endpoints support free `GET .../v1/preview`, OpenAPI 3.0.3 specs, HTTP 402 (
 
 ## 3. Self-Serve Interactive Tools, Kits & Barbell Flagships
 - **AI Agent Readiness & llms.txt Auditor** (https://globalvisions.it/apps/agent-readiness/): Free 10-point live GEO audit, **€0.99 Live Verified SVG Badge** (GitHub README/footer embed), and **€5 Tailored Fix Pack** (`llms.txt`, `robots.txt`, `agent-card.json`, JSON-LD).
-- **EU AI Act Risk Classifier** (https://globalvisions.it/apps/eu-ai-act-checker/): Free Regulation (EU) 2024/1689 classifier + **€9 Compliance Pack** (Art. 50 HTML notice, Art. 4 AI Literacy CSV, Annex III checklist, audit JSON).
-- **EU CRA SBOM & CVE Auditor** (https://globalvisions.it/apps/sbom-cve-auditor/): Free live OSV.dev scan of `package.json`/`requirements.txt` + **€5 CycloneDX 1.5 SBOM & bash patch script**.
+- **EU AI Act Risk Classifier** (https://globalvisions.it/apps/eu-ai-act-checker/): Free Regulation (EU) 2024/1689 classifier + **€0.99 Live Trust Seal SVG** + **€9 Compliance Pack** (Art. 50 HTML notice, Art. 4 AI Literacy CSV, Annex III checklist, audit JSON).
+- **EU CRA SBOM & CVE Auditor** (https://globalvisions.it/apps/sbom-cve-auditor/): Free live OSV.dev scan of `package.json`/`requirements.txt` + **€0.99 Live EU CRA Audited SVG Badge** + **€5 CycloneDX 1.5 SBOM & bash patch script**.
 - **MCP + Stripe + HTTP 402 Python Starter Kit** (https://globalvisions.it/kits/mcp-monetization-kit/): Production `.zip` codebase (**€9 Indie / €29 Agency Unlimited**).
+- **The €0.99 Cryptographic Prediction & Time Capsule (2026–2036)** (https://globalvisions.it/capsule/): Timestamped SHA-256 cryptographic prediction vault with shareable SVG certificate (**€0.99 Standard / €99 Golden Pillar**).
 - **The €0.99 Global AI & Indie Live Wall** (https://globalvisions.it/wall/): Permanent clickable showcase tile + verified live SVG badge + €0.99 rank bumps.
 - **The Sovereign Hundred** (https://globalvisions.it/the-hundred/): Strictly 100 permanently numbered obsidian ledger seats (001/100–100/100) with cryptographic SHA-256 provenance certificate (**€299 Patron / €999 Founding Ten / €2,500 Seat #001 Apex**).
 

@@ -36,10 +36,11 @@
 ## Interactive Tools, Digital Kits & Special Editions
 
 - [The Sovereign Hundred](https://globalvisions.it/the-hundred/): Strictly 100 permanently serialized patronage seats (001/100 to 100/100) with museum-grade engraving & cryptographic SHA-256 provenance certificate (€299 Patron, €999 Founding Ten, €2,500 Seat #001).
+- [The €0.99 Cryptographic Prediction & Time Capsule (2026–2036)](https://globalvisions.it/capsule/): Seal a timestamped SHA-256 prediction or time capsule with a shareable verified SVG certificate (€0.99 Standard / €99 Golden Pillar).
 - [The €0.99 Global AI & Indie Live Wall](https://globalvisions.it/wall/): Sub-€1 permanent live showcase wall with clickable cards, verified SVG badges, machine JSON feed & €0.99 rank bumps.
 - [AI Agent Readiness & llms.txt / GEO Auditor](https://globalvisions.it/apps/agent-readiness/): Free instant 10-point technical audit of any website for AI search crawlers & autonomous agents (`llms.txt`, `robots.txt`, JSON-LD, `/.well-known/agent-card.json`, `sitemap.xml`) with €0.99 Live Verified SVG Badge & €5 tailored Fix Pack via Stripe Checkout.
-- [EU AI Act Risk Tier Classifier & Article 50 Compliance Pack](https://globalvisions.it/apps/eu-ai-act-checker/): Free instant Regulation (EU) 2024/1689 risk classifier (Prohibited, Annex III High-Risk, GPAI, Article 50 Transparency) with €9 tailored Compliance Pack via Stripe Checkout.
-- [EU CRA Dependency CVE Scanner & CycloneDX 1.5 SBOM Generator](https://globalvisions.it/apps/sbom-cve-auditor/): Instant live OSV.dev scan of `package.json` or `requirements.txt` with €5 CycloneDX 1.5 SBOM & remediation script export.
+- [EU AI Act Risk Tier Classifier & Article 50 Compliance Pack](https://globalvisions.it/apps/eu-ai-act-checker/): Free instant Regulation (EU) 2024/1689 risk classifier (Prohibited, Annex III High-Risk, GPAI, Article 50 Transparency) with €0.99 Live Trust Seal SVG & €9 tailored Compliance Pack via Stripe Checkout.
+- [EU CRA Dependency CVE Scanner & CycloneDX 1.5 SBOM Generator](https://globalvisions.it/apps/sbom-cve-auditor/): Instant live OSV.dev scan of `package.json` or `requirements.txt` with €0.99 Live EU CRA Audited SVG Badge & €5 CycloneDX 1.5 SBOM & remediation script export.
 - [Monetized MCP + Stripe + HTTP 402 Python Starter Kit](https://globalvisions.it/kits/mcp-monetization-kit/): Downloadable production starter kit (.zip) with zero-SDK Stripe Checkout, HMAC webhooks, repeatable API key top-ups, HTTP 402, MCP 2.x server & Fly.io config (€9 Indie / €29 Agency).
 
 ## Data APIs
