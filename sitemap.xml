@@ -174,7 +174,17 @@
   </url>
   <url>
     <loc>https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://globalvisions.it/it/guides/guida-eu-cra-sbom-cyclonedx-italia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/" />
+  </url>
+  <url>
+    <loc>https://globalvisions.it/it/guides/guida-eu-cra-sbom-cyclonedx-italia/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://globalvisions.it/it/guides/guida-eu-cra-sbom-cyclonedx-italia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://globalvisions.it/guides/eu-cra-cyclonedx-sbom-guide/" />
   </url>
   <url>
     <loc>https://globalvisions.it/guides/</loc>
