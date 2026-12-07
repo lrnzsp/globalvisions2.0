@@ -105,6 +105,11 @@
   </url>
   <!-- store:end -->
   <url>
+    <loc>https://globalvisions.it/trackforge-pro/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://globalvisions.it/trackforge-pro/media/og-trackforge.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://globalvisions.it/eu-tenders-api/</loc>
     <lastmod>2026-12-05</lastmod>
   </url>

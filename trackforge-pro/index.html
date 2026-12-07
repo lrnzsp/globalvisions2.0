@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrackForge Pro v1.0 — Blender Racetrack Generator &amp; 3 Circuits (€14–€24) | Global Visions</title>
+  <meta name="description" content="Turn any Blender 4.2–5.2 LTS curve into a game-ready 3D racing circuit with centripetal banking, FIA kerbs, guardrails, 1K PBR maps &amp; Assetto Corsa ksEditor kits. Instant .zip download via Stripe (€14 / €19 / €24)." />
+  <link rel="canonical" href="https://globalvisions.it/trackforge-pro/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#080808" />
+  <meta property="og:site_name" content="Global Visions" />
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="https://globalvisions.it/trackforge-pro/" />
+  <meta property="og:title" content="TrackForge Pro v1.0 — Blender 4.2–5.2 LTS Racetrack Generator &amp; 3 Ready-to-Drive Circuits" />
+  <meta property="og:description" content="Procedural Blender racetrack extension + 3 complete 3D circuits (Monza GP, Alpine Touge, Shuto Neon Viaduct) in .blend, .glb, .fbx, 1K PBR &amp; Assetto Corsa ksEditor kits. Instant .zip after Stripe Checkout." />
+  <meta property="og:image" content="https://globalvisions.it/trackforge-pro/media/og-trackforge.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TrackForge Pro v1.0 — Blender Racetrack Generator &amp; 3 Circuits (€14–€24)" />
+  <meta name="twitter:description" content="Turn any Blender curve into a complete 3D racetrack with .glb, .fbx, 1K PBR &amp; Assetto Corsa ksEditor export." />
+  <meta name="twitter:image" content="https://globalvisions.it/trackforge-pro/media/og-trackforge.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "TrackForge Pro v1.0 — Procedural Racetrack Generator & 3D Circuit Pack",
+        "url": "https://globalvisions.it/trackforge-pro/",
+        "image": [
+          "https://globalvisions.it/trackforge-pro/media/og-trackforge.jpg",
+          "https://globalvisions.it/trackforge-pro/media/01_hero_monza_gp.webp",
+          "https://globalvisions.it/trackforge-pro/media/02_alpine_touge_golden.webp",
+          "https://globalvisions.it/trackforge-pro/media/03_tokyo_neon_drift.webp"
+        ],
+        "description": "Blender 4.2–5.2 LTS procedural racetrack extension and 3 ready-to-use 3D circuits (.blend, .glb, .fbx, 1K PBR textures, Assetto Corsa ksEditor naming & spawn kits). Instant verified .zip download.",
+        "brand": { "@type": "Organization", "name": "Global Visions OÜ" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "14.00",
+          "highPrice": "24.00",
+          "offerCount": "3",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Global Visions", "item": "https://globalvisions.it/" },
+          { "@type": "ListItem", "position": 2, "name": "Track Store", "item": "https://globalvisions.it/store/" },
+          { "@type": "ListItem", "position": 3, "name": "TrackForge Pro v1.0", "item": "https://globalvisions.it/trackforge-pro/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --bg-soft: #121212;
+      --fg: #f5f3ee;
+      --fg-dim: #a8a49b;
+      --border: rgba(245, 243, 238, 0.14);
+      --accent: #ff5d2e;
+      --ok: #22c55e;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 1.15rem; font-size: 0.9rem; color: var(--fg-dim); }
+    nav a:hover { color: var(--fg); }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 5rem;
+      display: grid;
+      gap: 2.75rem;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.15rem, 4.7vw, 3.55rem);
+      line-height: 1.06;
+      margin-top: 0.85rem;
+    }
+    h1 em { color: var(--accent); font-style: italic; }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.15;
+    }
+    .lede {
+      max-width: 58ch;
+      color: var(--fg-dim);
+      font-size: 1.02rem;
+      margin-top: 0.9rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.4rem;
+    }
+    .hero-frame {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .hero-caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: var(--fg-dim);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: grid;
+      gap: 0.9rem;
+      align-content: start;
+    }
+    .card-featured {
+      border-color: rgba(255, 93, 46, 0.65);
+      box-shadow: 0 0 0 1px rgba(255, 93, 46, 0.22);
+    }
+    .tier-kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .price { font-family: var(--serif); font-size: 2.55rem; line-height: 1; }
+    .unit { font-family: var(--sans); font-size: 0.84rem; color: var(--fg-dim); }
+    .dim { color: var(--fg-dim); font-size: 0.92rem; }
+    ul {
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.45rem;
+      color: var(--fg-dim);
+      font-size: 0.91rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.84rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #1c1c1c;
+      color: var(--fg);
+      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: rgba(245, 243, 238, 0.42); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #0a0a0a; border-color: transparent; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.93; border-color: transparent; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .thumb-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 0;
+      text-align: left;
+      color: var(--fg);
+      cursor: pointer;
+      display: grid;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .thumb-btn:hover { border-color: rgba(255, 93, 46, 0.6); transform: translateY(-2px); }
+    .thumb-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .thumb-label {
+      padding: 0.7rem 0.9rem;
+      font-size: 0.86rem;
+      color: var(--fg-dim);
+      border-top: 1px solid var(--border);
+    }
+    .split-2 {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(290px, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .split-2 { grid-template-columns: 1fr; }
+    }
+    .video-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem;
+      display: grid;
+      gap: 0.6rem;
+      justify-items: center;
+    }
+    .video-box video {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      background: #000;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--fg-dim); font-weight: 500; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    pre {
+      background: #050505;
+      color: #e8e6e1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      overflow: auto;
+      font-size: 0.82rem;
+    }
+    .hidden { display: none !important; }
+    dialog#lightbox {
+      margin: auto;
+      max-width: min(94vw, 1140px);
+      width: fit-content;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #0d0d0d;
+      color: var(--fg);
+      padding: 0.9rem;
+    }
+    dialog#lightbox::backdrop {
+      background-color: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+    }
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+    }
+    footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--fg-dim);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" style="font-weight:600;">Global Visions</a>
+    <nav aria-label="Primary">
+      <a href="/store/">Track Store</a>
+      <a href="/trackforge-pro/" aria-current="page" style="color:var(--fg);">TrackForge Pro</a>
+      <a href="/kits/mcp-monetization-kit/">MCP Starter Kit</a>
+      <a href="/agent-data/">10 Live Data APIs</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Blender 4.2–5.2 LTS Extension + 3 Game-Ready Circuits · Instant .ZIP</div>
+        <h1 id="hero-title">Turn any curve into<br /><em>3D circuits built to drive.</em></h1>
+        <p class="lede">
+          <strong>TrackForge Pro v1.0</strong> pairs a native procedural Blender racetrack generator with
+          <strong>3 complete, ready-to-export circuits</strong> (<em>Monza Technical GP</em>, <em>Passo Stelvio Alpine Touge</em>, and
+          <em>Shuto Neon Viaduct Loop</em>) — clean quad topology, 1K PBR asphalt/kerb maps, vertex-carved terrain, and one-click
+          <code>.glb</code>, <code>.fbx</code> &amp; Assetto Corsa <code>ksEditor</code> kits.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">Get TrackForge Pro — from €14</a>
+          <a class="btn" href="#gallery">Inspect Cycles Renders</a>
+        </div>
+        <div id="checkout-status" class="dim" style="color:var(--accent);margin-top:0.9rem;min-height:1.4em;" role="status" aria-live="polite"></div>
+      </div>
+
+      <figure class="hero-frame">
+        <img
+          src="/trackforge-pro/media/01_hero_monza_gp.webp"
+          alt="TrackForge Pro procedural Autodromo Monza Technical GP circuit rendered in Blender Cycles"
+          fetchpriority="high"
+          width="1600"
+          height="900"
+          decoding="sync"
+        />
+        <figcaption class="hero-caption">
+          <span>Cycles Metal GPU Render · Autodromo Monza GP (1.61 km)</span>
+          <span>.blend · .glb · .fbx · 1K PBR · AC ksEditor</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="download-box" class="card card-featured hidden" aria-label="Verified Download Ready">
+      <span class="eyebrow" style="border-color:rgba(34,197,94,0.45);color:var(--ok);">Stripe Payment Verified · Ready to Download</span>
+      <h2 id="dl-title">Your TrackForge Pro .ZIP archive is unlocked</h2>
+      <p id="dl-meta" class="dim"></p>
+      <div>
+        <a id="dl-link" class="btn btn-primary" href="#">Download .ZIP Archive</a>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title" style="display:grid;gap:1.15rem;">
+      <div>
+        <span class="tier-kicker">Instant Stripe Checkout · Verified Direct Download</span>
+        <h2 id="pricing-title">Choose your edition</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tier-kicker">Game Engines &amp; Sim Modders</span>
+          <h3 style="font-family:var(--serif);font-weight:400;font-size:1.65rem;">3-Track GameDev Pack</h3>
+          <div class="price">€14 <span class="unit">one-time · 77.9 MB .zip</span></div>
+          <ul>
+            <li>All 3 complete circuits in <code>.glb</code> (Godot 4 / Web / Three.js) and <code>.fbx</code> (Unity / UE5)</li>
+            <li>Seamless 1024px PBR Albedo, Normal &amp; Roughness PNG textures</li>
+            <li>Assetto Corsa <code>ksEditor</code> export kits (<code>AC_START</code>, <code>AC_PIT</code>, <code>surfaces.ini</code>, <code>ui_track.json</code>)</li>
+            <li>Commercial game &amp; sim-project licence included</li>
+          </ul>
+          <button class="btn" type="button" onclick="buyTier('pack', this)">Buy 3-Track Pack — €14</button>
+        </article>
+
+        <article class="card card-featured">
+          <span class="tier-kicker">Most Popular · Complete Kit</span>
+          <h3 style="font-family:var(--serif);font-weight:400;font-size:1.65rem;">Complete Pro Bundle</h3>
+          <div class="price">€24 <span class="unit">one-time · 143.8 MB .zip</span></div>
+          <ul>
+            <li>Native <strong>Blender 4.2–5.2 LTS Extension</strong> (<code>trackforge_pro</code> with <code>blender_manifest.toml</code>)</li>
+            <li>Generates unlimited tracks from 3 presets or <strong>any custom Bezier curve</strong></li>
+            <li>Source <code>.blend</code> files with packed textures + all <code>.glb</code>, <code>.fbx</code>, 1K PBR &amp; AC kits</li>
+            <li>6 studio 1920×1080 Cycles renders + full commercial licence</li>
+          </ul>
+          <button class="btn btn-primary" type="button" onclick="buyTier('bundle', this)">Buy Complete Pro Bundle — €24</button>
+        </article>
+
+        <article class="card">
+          <span class="tier-kicker">Blender Procedural Tool</span>
+          <h3 style="font-family:var(--serif);font-weight:400;font-size:1.65rem;">Blender Extension Only</h3>
+          <div class="price">€19 <span class="unit">one-time · 26.5 KB .zip</span></div>
+          <ul>
+            <li>Installable Blender 4.2–5.2 LTS extension via <em>Preferences &gt; Install from Disk</em></li>
+            <li>N-panel workflow (<code>View3D &gt; TrackForge</code>) with custom Bezier curve conversion</li>
+            <li>Centripetal banking, adaptive FIA kerbs, gravel traps, Armco/Jersey rails &amp; terrain carving</li>
+            <li>Built-in <code>.glb</code>, <code>.fbx</code> &amp; Assetto Corsa exporters</li>
+          </ul>
+          <button class="btn" type="button" onclick="buyTier('extension', this)">Buy Extension Only — €19</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-title" style="display:grid;gap:1.15rem;">
+      <div>
+        <span class="tier-kicker">Rendered Directly From Exported Assets</span>
+        <h2 id="gallery-title">Cycles Metal GPU Renders &amp; Topology Proof</h2>
+        <p class="dim">Click any render to inspect full-resolution detail.</p>
+      </div>
+      <div class="gallery">
+        <button class="thumb-btn" type="button" data-full="/trackforge-pro/media/01_hero_monza_gp.webp" data-caption="01 · Autodromo Monza Technical GP — FIA kerbs, gravel traps, gantry &amp; grandstands">
+          <img src="/trackforge-pro/media/01_hero_monza_gp.webp" alt="Autodromo Monza GP track render" loading="lazy" width="1600" height="900" decoding="async" />
+          <span class="thumb-label">01 · Autodromo Monza GP (Hero View)</span>
+        </button>
+        <button class="thumb-btn" type="button" data-full="/trackforge-pro/media/02_alpine_touge_golden.webp" data-caption="02 · Passo Stelvio Alpine Touge — 45m mountain switchback climb &amp; Armco barriers">
+          <img src="/trackforge-pro/media/02_alpine_touge_golden.webp" alt="Passo Stelvio Alpine Touge golden hour render" loading="lazy" width="1600" height="900" decoding="async" />
+          <span class="thumb-label">02 · Passo Stelvio Alpine Touge (Golden Hour)</span>
+        </button>
+        <button class="thumb-btn" type="button" data-full="/trackforge-pro/media/03_tokyo_neon_drift.webp" data-caption="03 · Shuto Neon Viaduct Loop — elevated piers, wet asphalt reflections &amp; night skyline">
+          <img src="/trackforge-pro/media/03_tokyo_neon_drift.webp" alt="Shuto Neon Viaduct highway drift circuit render" loading="lazy" width="1600" height="900" decoding="async" />
+          <span class="thumb-label">03 · Shuto Neon Viaduct (Night Wet Asphalt)</span>
+        </button>
+        <button class="thumb-btn" type="button" data-full="/trackforge-pro/media/04_closeup_pbr_kerbs_armco.webp" data-caption="04 · Close-up PBR Detail — procedural 1K asphalt grain, painted FIA sawtooth kerbs &amp; Armco rails">
+          <img src="/trackforge-pro/media/04_closeup_pbr_kerbs_armco.webp" alt="Close-up PBR asphalt kerb and Armco guardrail detail" loading="lazy" width="1600" height="900" decoding="async" />
+          <span class="thumb-label">04 · Close-Up 1K PBR Kerbs &amp; Armco</span>
+        </button>
+        <button class="thumb-btn" type="button" data-full="/trackforge-pro/media/05_wireframe_topology_proof.webp" data-caption="05 · Clean Quad Mesh Topology — even longitudinal spacing &amp; banked cross-sections">
+          <img src="/trackforge-pro/media/05_wireframe_topology_proof.webp" alt="Clean quad wireframe topology proof on banked track surface" loading="lazy" width="1600" height="900" decoding="async" />
+          <span class="thumb-label">05 · Quad Wireframe Topology Proof</span>
+        </button>
+        <button class="thumb-btn" type="button" data-full="/trackforge-pro/media/06_assetto_corsa_overview.webp" data-caption="06 · Assetto Corsa ksEditor Overview — obstacle-cleared infield, spawn empties &amp; terrain carving">
+          <img src="/trackforge-pro/media/06_assetto_corsa_overview.webp" alt="Full circuit overview showing Assetto Corsa ksEditor layout" loading="lazy" width="1600" height="900" decoding="async" />
+          <span class="thumb-label">06 · Full Circuit &amp; AC ksEditor Overview</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="split-2" aria-labelledby="specs-title">
+      <div class="video-box">
+        <video
+          controls
+          loading="lazy"
+          width="540"
+          height="960"
+          poster="/trackforge-pro/media/showcase-poster.webp"
+          preload="metadata"
+          playsinline
+        >
+          <source src="/trackforge-pro/media/showcase-9x16.mp4" type="video/mp4" />
+          Your browser does not support embedded MP4 playback.
+        </video>
+        <span class="dim" style="font-size:0.82rem;">9:16 Showcase Reel (Monza GP · Alpine Touge · Shuto Neon)</span>
+      </div>
+
+      <div style="display:grid;gap:1.35rem;">
+        <div class="card">
+          <span class="tier-kicker">Included Benchmarks &amp; Polycounts</span>
+          <h2 id="specs-title">3 Included Circuits + Engine Readiness</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Circuit</th>
+                <th>Length</th>
+                <th>Polygons</th>
+                <th>Key Features</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Autodromo Technical GP</strong><br /><span class="dim"><code>monza_gp</code></span></td>
+                <td>1,605.79 m</td>
+                <td>65,760</td>
+                <td>FIA kerbs, gravel runoff traps, pit boxes, grandstand, 5-light start gantry</td>
+              </tr>
+              <tr>
+                <td><strong>Passo Stelvio Alpine Touge</strong><br /><span class="dim"><code>alpine_touge</code></span></td>
+                <td>1,754.35 m</td>
+                <td>74,553</td>
+                <td>45 m vertical climb, mountain switchbacks, sculpted cliffs, Armco &amp; pine forest</td>
+              </tr>
+              <tr>
+                <td><strong>Shuto Neon Viaduct Loop</strong><br /><span class="dim"><code>tokyo_neon_drift</code></span></td>
+                <td>1,589.97 m</td>
+                <td>23,107</td>
+                <td>Elevated viaduct piers, Jersey barriers, cyan/amber neon signage, wet speculars</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 style="font-family:var(--serif);font-weight:400;font-size:1.45rem;">Assetto Corsa <code>ksEditor</code> Kit &amp; Engine Exports</h3>
+          <pre>trackforge_ac_kit/
+├── {preset}_kseditor.fbx    # Pre-tagged meshes: 1ROAD_*, 1KERB_*, 1SAND_*, 1WALL_*
+├── textures/                # Seamless 1024px Albedo, Normal &amp; Roughness PNGs
+├── ac_spawns/               # AC_START_0..15, AC_PIT_0..15, AC_HOTLAP_START_0
+├── data/surfaces.ini        # Asphalt, kerb &amp; gravel friction / vibration tuning
+├── ui/ui_track.json         # Track metadata, length &amp; pitbox count
+└── map.png                  # Auto-generated minimap outline</pre>
+          <p class="dim">
+            <strong>Commercial Licence:</strong> Royalty-free use inside commercial games, Godot/Unity/UE5 prototypes, sim-racing servers, films, and client renders. Redistribution or resale of raw unbundled mesh/extension archives is prohibited.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <strong id="lightbox-caption" style="font-size:0.92rem;font-weight:500;"></strong>
+      <button id="lightbox-close" class="btn" type="button" style="padding:0.4rem 0.9rem;font-size:0.84rem;">Close</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" width="1600" height="900" />
+  </dialog>
+
+  <footer>
+    <span>© Global Visions OÜ — Tallinn, Estonia (VAT EE102615704)</span>
+    <span><a href="mailto:hello@globalvisions.it">hello@globalvisions.it</a> · <a href="/store/">Assetto Corsa Store</a> · <a href="/kits/mcp-monetization-kit/">MCP Starter Kit</a> · <a href="/agent-data/">Agent Data APIs</a></span>
+  </footer>
+
+  <script>
+    const API_BASE = "https://aoe-gv-engine.fly.dev/products/trackforge-pro";
+    const statusEl = document.getElementById("checkout-status");
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes < 1024) return (bytes || 0) + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    async function buyTier(tier, btn) {
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Redirecting to Stripe...";
+      statusEl.textContent = "Creating secure Stripe Checkout session (" + tier + ")...";
+      try {
+        const res = await fetch(API_BASE + "/v1/checkout/" + encodeURIComponent(tier), { method: "POST" });
+        const d = await res.json();
+        if (d.checkout_url) {
+          window.location.href = d.checkout_url;
+          return;
+        }
+        statusEl.textContent = "Checkout error: " + (d.error || res.statusText);
+      } catch (err) {
+        statusEl.textContent = "Network error: " + err;
+      }
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+
+    (async () => {
+      const sid = new URLSearchParams(window.location.search).get("session_id");
+      if (!sid) return;
+      statusEl.textContent = "Verifying Stripe payment and unlocking your .ZIP download...";
+      try {
+        const res = await fetch(API_BASE + "/v1/verify?session_id=" + encodeURIComponent(sid));
+        const d = await res.json();
+        if (res.ok && d.paid_verified) {
+          statusEl.textContent = "Payment verified! Click below to download your TrackForge Pro .ZIP.";
+          document.getElementById("download-box").classList.remove("hidden");
+          document.getElementById("dl-title").textContent = d.product_name || "Your TrackForge Pro .ZIP is ready";
+          document.getElementById("dl-meta").textContent =
+            `Edition: ${String(d.tier || "").toUpperCase()} · Reference: ${d.buyer_ref} · File: ${d.filename} (${formatBytes(d.size_bytes)})`;
+          document.getElementById("dl-link").href = d.download_url;
+        } else {
+          statusEl.textContent = "Verification pending or failed: " + (d.error || res.statusText);
+        }
+      } catch (err) {
+        statusEl.textContent = "Verification error: " + err;
+      }
+    })();
+
+    // Accessible Lightbox Dialog with Safari closedby fallback
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    document.querySelectorAll(".thumb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lightboxImg.src = btn.dataset.full || "";
+        lightboxImg.alt = btn.dataset.caption || "TrackForge Pro studio render";
+        lightboxCaption.textContent = btn.dataset.caption || "";
+        lightbox.showModal();
+      });
+    });
+
+    lightboxClose.addEventListener("click", () => lightbox.close());
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      lightbox.addEventListener("click", (event) => {
+        if (event.target !== lightbox) return;
+        const rect = lightbox.getBoundingClientRect();
+        const isDialogContent = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (isDialogContent) return;
+        lightbox.close();
+      });
+    }
+
+    // Respect prefers-reduced-motion for any media
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function syncReducedMotion(prefersReduced) {
+      if (!prefersReduced) return;
+      for (const video of document.querySelectorAll("video[autoplay]")) {
+        video.removeAttribute("autoplay");
+        video.pause();
+      }
+    }
+    syncReducedMotion(reducedMotionQuery.matches);
+    reducedMotionQuery.addEventListener("change", (event) => syncReducedMotion(event.matches));
+  </script>
+</body>
+</html>

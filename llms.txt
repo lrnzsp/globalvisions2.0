@@ -30,6 +30,7 @@
 
 ## Track store
 
+- [TrackForge Pro v1.0 — Blender 4.2–5.2 LTS Procedural Racetrack Generator & 3 Circuits](https://globalvisions.it/trackforge-pro/): Native Blender procedural racetrack add-on + 3 complete circuits (Monza Technical GP, Passo Stelvio Alpine Touge, Shuto Neon Viaduct) exported to `.blend`, `.glb`, `.fbx`, 1K PBR & Assetto Corsa `ksEditor` kits (€14 Pack / €19 Extension / €24 Bundle via instant Stripe Checkout).
 - Downloadable tracks for Assetto Corsa with Custom Shaders Patch features, licensed to the buyer's Steam account, at https://globalvisions.it/store/ (Italian: https://globalvisions.it/it/store/).
 - Commercial licences for sim centres and karting venues: https://globalvisions.it/store/commercial/
 
