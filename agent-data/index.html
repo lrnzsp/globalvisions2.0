@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0a0a0a" />
-  <title>Agent-Ready Data APIs &amp; MCP Feeds (from €3) — Global Visions</title>
-  <meta name="description" content="Machine-tailored real-time JSON data feeds for AI agents and B2B pipelines: US SEC EDGAR Filings, EU Public Tenders (TED v3), and Global CVE/OSV Security Intel. Repeatable All-Access packs from €3 (50 calls) to €199 (20,000 calls), or pay-per-call via HTTP 402 / x402 / Stripe MPP." />
+  <title>Agent-Ready Data APIs &amp; MCP Feeds (from €0.99) — Global Visions</title>
+  <meta name="description" content="Machine-tailored real-time JSON data feeds for AI agents and B2B pipelines across 10 live international sources (US SEC EDGAR, Polymarket, DeFiLlama, ECB FX, US Treasury, Federal Register, USGS, ClinicalTrials, openFDA, EU TED, OSV). Repeatable All-Access packs from €0.99 (15 calls) to €199 (20,000 calls), or pay-per-call via HTTP 402 / x402 / Stripe MPP." />
   <link rel="canonical" href="https://globalvisions.it/agent-data/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,10 +21,10 @@
     "provider": { "@type": "Organization", "name": "Global Visions OÜ", "url": "https://globalvisions.it" },
     "offers": {
       "@type": "AggregateOffer",
-      "lowPrice": "3.00",
+      "lowPrice": "0.99",
       "highPrice": "199.00",
       "priceCurrency": "EUR",
-      "offerCount": "5"
+      "offerCount": "6"
     }
   }
   </script>
@@ -64,14 +64,46 @@
     .lede { max-width: 68ch; color: var(--fg-dim); font-size: 1.06rem; margin-top: 1rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; align-items: center; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.25rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-block-size: 44px; padding: 0.7rem 1.2rem;
       border-radius: 999px; font-weight: 500; font-size: 0.92rem; cursor: pointer;
       border: 1px solid var(--border); background: var(--bg-soft); color: var(--fg);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, scale 0.15s ease-out, translate 0.15s ease-out;
     }
-    .btn:hover { transform: translateY(-1px); border-color: rgba(245,243,238,0.32); }
+    .btn:hover { border-color: rgba(245,243,238,0.35); box-shadow: 0 2px 10px rgb(0 0 0 / 0.35); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(255, 93, 46, 0.12); }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn:hover:not(:disabled) { translate: 0 -1px; }
+      .btn:active:not(:disabled) { scale: 0.98; }
+    }
+    :where(a, button, input, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .btn-primary { background: var(--accent); color: #0a0a0a; border-color: transparent; font-weight: 600; }
-    .btn-primary:hover { background: #ff7045; }
+    .btn-primary:hover:not(:disabled) { background: #ff7045; }
+    .perk-strip { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-size: 0.85rem; color: var(--fg-dim); margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+    .perk-strip strong { color: var(--fg); }
+    .unlock-callout {
+      background: #0d0d10; border: 1px solid rgba(255, 93, 46, 0.45); border-radius: 12px;
+      padding: 1rem 1.15rem; display: grid; gap: 0.75rem;
+    }
+    .code-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: stretch; }
+    .code-mini {
+      flex: 1 1 320px; background: #060606; color: #e8e6e1; border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.65rem 0.85rem; overflow: auto; font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; max-height: none;
+    }
+    .copy { position: relative; display: inline-flex; align-items: center; }
+    .copy-button { min-inline-size: 44px; min-block-size: 44px; }
+    .copy-button[data-copied] { border-color: var(--ok); color: var(--ok); }
+    .copy-button[data-failed] { border-color: #ef4444; color: #ef4444; }
+    .copy-tip {
+      position: absolute; inset-block-end: calc(100% + 6px); inset-inline-end: 0;
+      background: #16161a; color: var(--fg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.25rem 0.55rem; font-size: 0.75rem; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity 0.15s ease-out;
+    }
+    .copy-button[data-copied] + .copy-tip,
+    .copy-button[data-failed] + .copy-tip { opacity: 1; }
 
     .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 1rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
@@ -147,7 +179,7 @@
       <a href="/">Home</a>
       <a href="/apps/agent-readiness/">AI Readiness Auditor (€5)</a>
       <a href="/kits/mcp-monetization-kit/">MCP Starter Kit (€9)</a>
-      <a href="#pricing">Pricing (from €3)</a>
+      <a href="#pricing">Pricing (from €0.99)</a>
       <a href="#live-test">Live Sandbox</a>
       <a href="https://github.com/lrnzsp/globalvisions-agent-data-mcp" target="_blank" rel="noopener">MCP Server</a>
     </nav>
@@ -159,15 +191,21 @@
       <h1>Structured live intelligence,<br /><em>tailored for autonomous agents.</em></h1>
       <p class="lede">
         Real-time normalized JSON across <strong>10 live international feeds</strong>: <strong>US SEC EDGAR Filings</strong>, <strong>Polymarket Spread &amp; Mispricing Scanner</strong>, <strong>DeFi Yield &amp; Exploit Risk Intel</strong>, <strong>ECB FX, US Treasury &amp; Sovereign Macro</strong>, <strong>US Federal Regulatory &amp; Executive Orders</strong>, <strong>Global Catastrophe &amp; Seismic Triggers</strong>, <strong>NIH Biotech Clinical Trials</strong>, <strong>EU Public Tenders (TED v3)</strong>, <strong>US FDA Recalls</strong>, and <strong>Global CVE/OSV Security Advisories</strong>.
-        Start for <strong>€3 (50 All-Access calls)</strong>, reload credits anytime onto your existing key, or pay per request over <strong>HTTP 402</strong>.
+        Start for <strong>€0.99 (15 All-Access calls)</strong>, reload credits anytime onto your existing key, or pay per request over <strong>HTTP 402</strong>.
       </p>
       <div class="actions">
-        <button class="btn btn-primary" type="button" onclick="buyTier('nano', this)">Impulse Try — €0.99 (15 calls)</button>
-        <button class="btn" type="button" onclick="buyTier('micro', this)">Micro Pack — €3 (50 calls)</button>
-        <button class="btn" type="button" onclick="buyTier('starter', this)">Builder Top-Up — €9 (250 calls)</button>
+        <button class="btn btn-primary" type="button" onclick="buyTier('nano', this, 'global-status')">Impulse Try — €0.99 (15 calls)</button>
+        <button class="btn" type="button" onclick="buyTier('micro', this, 'global-status')">Micro Pack — €3 (50 calls)</button>
+        <button class="btn" type="button" onclick="buyTier('starter', this, 'global-status')">Builder Top-Up — €9 (250 calls)</button>
         <a class="btn" href="#live-test">Test Live Free</a>
       </div>
-      <div id="global-status" class="status" aria-live="polite"></div>
+      <div class="perk-strip">
+        <span><strong>Instant X-API-Key</strong> delivered on checkout</span>
+        <span>· Works with <strong>Claude / Cursor MCP, Python &amp; n8n</strong></span>
+        <span>· <strong>Repeatable top-ups</strong>, zero subscription</span>
+        <span>· <strong>Stripe-secured</strong> checkout</span>
+      </div>
+      <div id="global-status" class="status" role="status" aria-live="polite"></div>
     </section>
 
     <section id="pricing" style="display:grid;gap:1.15rem;">
@@ -181,13 +219,15 @@
         <input id="topup-key" type="text" placeholder="aoe_live_... (leave empty for a brand-new key)" autocomplete="off" />
       </div>
 
+      <div id="pricing-status" class="status" role="status" aria-live="polite"></div>
+
       <div class="pricing-grid">
         <article class="card card-featured">
           <span class="tag">Sub-€1 Impulse Try</span>
           <h3>Nano Pass</h3>
           <div class="price">€0.99 <span class="unit">/ 15 calls</span></div>
           <p class="dim">€0.066/call · up to 750 live records across all 10 APIs. Try instantly for under €1.</p>
-          <button class="btn btn-primary" type="button" onclick="buyTier('nano', this)">Buy €0.99 Pass</button>
+          <button class="btn btn-primary" type="button" onclick="buyTier('nano', this, 'pricing-status')">Buy €0.99 Pass</button>
         </article>
 
         <article class="card">
@@ -195,15 +235,15 @@
           <h3>Micro Burst</h3>
           <div class="price">€3 <span class="unit">/ 50 calls</span></div>
           <p class="dim">€0.06/call · up to 2,500 live records. Perfect for quick agent runs &amp; repeatable reloads.</p>
-          <button class="btn" type="button" onclick="buyTier('micro', this)">Buy €3 Pack</button>
+          <button class="btn" type="button" onclick="buyTier('micro', this, 'pricing-status')">Buy €3 Pack</button>
         </article>
 
         <article class="card card-featured">
           <span class="tag">Most Popular Top-Up</span>
           <h3>Builder Pack</h3>
           <div class="price">€9 <span class="unit">/ 250 calls</span></div>
-          <p class="dim">€0.036/call · up to 12,500 live records across SEC, EU TED &amp; CVE feeds.</p>
-          <button class="btn btn-primary" type="button" onclick="buyTier('starter', this)">Buy €9 Pack</button>
+          <p class="dim">€0.036/call · up to 12,500 live records across all 10 live APIs.</p>
+          <button class="btn btn-primary" type="button" onclick="buyTier('starter', this, 'pricing-status')">Buy €9 Pack</button>
         </article>
 
         <article class="card">
@@ -211,7 +251,7 @@
           <h3>Pro Pack</h3>
           <div class="price">€29 <span class="unit">/ 1,200 calls</span></div>
           <p class="dim">€0.024/call · up to 60,000 records for daily cron jobs &amp; B2B alerts.</p>
-          <button class="btn" type="button" onclick="buyTier('pro', this)">Buy €29 Pack</button>
+          <button class="btn" type="button" onclick="buyTier('pro', this, 'pricing-status')">Buy €29 Pack</button>
         </article>
 
         <article class="card">
@@ -219,7 +259,7 @@
           <h3>Scale Bundle</h3>
           <div class="price">€79 <span class="unit">/ 5,000 calls</span></div>
           <p class="dim">€0.016/call · up to 250,000 live records for multi-agent fleets.</p>
-          <button class="btn" type="button" onclick="buyTier('scale', this)">Buy €79 Bundle</button>
+          <button class="btn" type="button" onclick="buyTier('scale', this, 'pricing-status')">Buy €79 Bundle</button>
         </article>
 
         <article class="card">
@@ -227,7 +267,7 @@
           <h3>Agency Pack</h3>
           <div class="price">€199 <span class="unit">/ 20,000 calls</span></div>
           <p class="dim">€0.010/call · up to 1,000,000 live records across all endpoints.</p>
-          <button class="btn" type="button" onclick="buyTier('agency', this)">Buy €199 Pack</button>
+          <button class="btn" type="button" onclick="buyTier('agency', this, 'pricing-status')">Buy €199 Pack</button>
         </article>
       </div>
       <p class="dim">Autonomous agents without a key can also call any endpoint directly and pay per request via <strong>HTTP 402 (Stripe MPP / x402 USDC on Base)</strong> at $0.03–$0.05/call.</p>
@@ -241,7 +281,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/sec-filings/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a>
           <a class="btn" href="/guides/sec-edgar-form-4-8k-api-python/">Python Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -251,7 +291,7 @@
         <p class="dim">Live European Union contracts normalized by CPV sector, ISO3 country, buyer name, and document links.</p>
         <div class="row">
           <a class="btn" href="/eu-tenders-api/">Full Docs</a>
-          <button class="btn" type="button" onclick="preview('/pods/eu-ted/v1/preview?sector=it_software')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/eu-ted/v1/preview?sector=it_software', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -262,7 +302,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/prediction-arb/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
           <a class="btn" href="/guides/polymarket-arbitrage-api-python/">Python Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/prediction-arb/v1/preview')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/prediction-arb/v1/preview', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -273,7 +313,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/defi-intel/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
           <a class="btn" href="/guides/defillama-yield-exploit-api-python/">Python Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/defi-intel/v1/preview?stablecoin_only=true')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/defi-intel/v1/preview?stablecoin_only=true', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -284,7 +324,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/clinical-trials/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
           <a class="btn" href="/guides/clinicaltrials-openfda-biotech-api-python/">Python Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/clinical-trials/v1/preview?condition=oncology')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/clinical-trials/v1/preview?condition=oncology', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -295,7 +335,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/us-regulations/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
           <a class="btn" href="/guides/us-federal-register-executive-orders-api-python/">Python Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/us-regulations/v1/preview?doc_type=rule')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/us-regulations/v1/preview?doc_type=rule', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -306,7 +346,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/macro-fx/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
           <a class="btn" href="/guides/usgs-parametric-insurance-ecb-fx-api-python/">Python Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/macro-fx/v1/preview?base=USD')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/macro-fx/v1/preview?base=USD', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -317,7 +357,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/catastrophe-triggers/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
           <a class="btn" href="/guides/usgs-parametric-insurance-ecb-fx-api-python/">InsurTech Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/catastrophe-triggers/v1/preview?feed=earthquakes')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/catastrophe-triggers/v1/preview?feed=earthquakes', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -328,7 +368,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/fda-recalls/openapi.json" target="_blank" rel="noopener">OpenAPI 3.0</a>
           <a class="btn" href="/guides/clinicaltrials-openfda-biotech-api-python/">Python Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/fda-recalls/v1/preview?domain=drug')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/fda-recalls/v1/preview?domain=drug', true, this)">Preview Live</button>
         </div>
       </article>
 
@@ -339,7 +379,7 @@
         <div class="row">
           <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/vuln-intel/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a>
           <a class="btn" href="/guides/eu-cra-cyclonedx-sbom-guide/">EU CRA Guide</a>
-          <button class="btn" type="button" onclick="preview('/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain')">Preview Live</button>
+          <button class="btn" type="button" onclick="preview('/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain', true, this)">Preview Live</button>
         </div>
       </article>
     </section>
@@ -348,18 +388,33 @@
       <h2>Live Multi-Feed Sandbox (Free, Real Data)</h2>
       <p class="dim">Click any button to pull 3 real live records from our Fly.io production engine right now.</p>
       <div class="row">
-        <button class="btn" type="button" onclick="preview('/pods/prediction-arb/v1/preview')">Polymarket Signals</button>
-        <button class="btn" type="button" onclick="preview('/pods/defi-intel/v1/preview?stablecoin_only=true')">DeFi Yields</button>
-        <button class="btn" type="button" onclick="preview('/pods/us-regulations/v1/preview?doc_type=rule')">US Regulations</button>
-        <button class="btn" type="button" onclick="preview('/pods/catastrophe-triggers/v1/preview?feed=earthquakes')">Catastrophe Triggers</button>
-        <button class="btn" type="button" onclick="preview('/pods/macro-fx/v1/preview?base=USD')">ECB FX &amp; Treasury</button>
-        <button class="btn" type="button" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI')">US SEC 8-K</button>
-        <button class="btn" type="button" onclick="preview('/pods/clinical-trials/v1/preview?condition=oncology')">Biotech Trials</button>
-        <button class="btn" type="button" onclick="preview('/pods/fda-recalls/v1/preview?domain=drug')">US FDA Recalls</button>
-        <button class="btn" type="button" onclick="preview('/pods/eu-ted/v1/preview?sector=it_software')">EU TED Tenders</button>
-        <button class="btn" type="button" onclick="preview('/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain')">PyPI CVEs</button>
+        <button class="btn" type="button" data-preview="/pods/prediction-arb/v1/preview" aria-pressed="false" onclick="preview('/pods/prediction-arb/v1/preview', false, this)">Polymarket Signals</button>
+        <button class="btn" type="button" data-preview="/pods/defi-intel/v1/preview?stablecoin_only=true" aria-pressed="false" onclick="preview('/pods/defi-intel/v1/preview?stablecoin_only=true', false, this)">DeFi Yields</button>
+        <button class="btn" type="button" data-preview="/pods/us-regulations/v1/preview?doc_type=rule" aria-pressed="false" onclick="preview('/pods/us-regulations/v1/preview?doc_type=rule', false, this)">US Regulations</button>
+        <button class="btn" type="button" data-preview="/pods/catastrophe-triggers/v1/preview?feed=earthquakes" aria-pressed="false" onclick="preview('/pods/catastrophe-triggers/v1/preview?feed=earthquakes', false, this)">Catastrophe Triggers</button>
+        <button class="btn" type="button" data-preview="/pods/macro-fx/v1/preview?base=USD" aria-pressed="false" onclick="preview('/pods/macro-fx/v1/preview?base=USD', false, this)">ECB FX &amp; Treasury</button>
+        <button class="btn" type="button" data-preview="/pods/sec-filings/v1/preview?category=material_events&q=AI" aria-pressed="false" onclick="preview('/pods/sec-filings/v1/preview?category=material_events&q=AI', false, this)">US SEC 8-K</button>
+        <button class="btn" type="button" data-preview="/pods/clinical-trials/v1/preview?condition=oncology" aria-pressed="false" onclick="preview('/pods/clinical-trials/v1/preview?condition=oncology', false, this)">Biotech Trials</button>
+        <button class="btn" type="button" data-preview="/pods/fda-recalls/v1/preview?domain=drug" aria-pressed="false" onclick="preview('/pods/fda-recalls/v1/preview?domain=drug', false, this)">US FDA Recalls</button>
+        <button class="btn" type="button" data-preview="/pods/eu-ted/v1/preview?sector=it_software" aria-pressed="false" onclick="preview('/pods/eu-ted/v1/preview?sector=it_software', false, this)">EU TED Tenders</button>
+        <button class="btn" type="button" data-preview="/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain" aria-pressed="false" onclick="preview('/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain', false, this)">PyPI CVEs</button>
       </div>
-      <pre id="sandbox-out">Select a live feed above to inspect real structured JSON output…</pre>
+      <pre id="sandbox-out" tabindex="0">Select a live feed above to inspect real structured JSON output…</pre>
+      <div id="unlock-callout" class="unlock-callout">
+        <p class="dim">Showing up to <strong>3 free preview records</strong>. Unlock full <strong>50-record JSON payloads</strong> across all 10 feeds with one All-Access <code>X-API-Key</code>:</p>
+        <div class="code-row">
+          <pre tabindex="0" class="code-mini"><code id="curl-snippet">curl -H "X-API-Key: aoe_live_YOUR_KEY" "https://aoe-gv-engine.fly.dev/pods/sec-filings/v1/filings?category=material_events&amp;q=AI&amp;limit=50"</code></pre>
+          <span class="copy">
+            <button type="button" class="btn copy-button" command="--copy" commandfor="curl-snippet">Copy curl</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="button" onclick="buyTier('nano', this, 'sandbox-status')">Unlock Full Feed — €0.99 (15 calls)</button>
+          <button class="btn" type="button" onclick="buyTier('micro', this, 'sandbox-status')">Micro Pack — €3 (50 calls)</button>
+        </div>
+        <div id="sandbox-status" class="status" role="status" aria-live="polite"></div>
+      </div>
     </section>
 
     <section class="card" aria-label="Developer Integrations & Engineering Guides">
@@ -372,7 +427,7 @@
         <a class="btn" href="https://github.com/lrnzsp/globalvisions-data-cli" target="_blank" rel="noopener">Python CLI &amp; SDK ↗</a>
         <a class="btn" href="https://github.com/lrnzsp/vscode-globalvisions-compliance" target="_blank" rel="noopener">VS Code / Cursor Ext ↗</a>
         <a class="btn" href="/guides/monetize-mcp-server-http-402-stripe/">MCP HTTP 402 Guide</a>
-        <a class="btn" href="/guides/">All 12 Guides →</a>
+        <a class="btn" href="/guides/">All 15 Guides →</a>
       </div>
     </section>
   </main>
@@ -384,9 +439,102 @@
 
   <script>
     const ROOT = "https://aoe-gv-engine.fly.dev";
+    const PAID_PATHS = {
+      "/pods/sec-filings/v1/preview?category=material_events&q=AI": "/pods/sec-filings/v1/filings?category=material_events&q=AI&limit=50",
+      "/pods/eu-ted/v1/preview?sector=it_software": "/pods/eu-ted/v1/tenders?sector=it_software&limit=50",
+      "/pods/prediction-arb/v1/preview": "/pods/prediction-arb/v1/signals?limit=50",
+      "/pods/defi-intel/v1/preview?stablecoin_only=true": "/pods/defi-intel/v1/yields?stablecoin_only=true&limit=50",
+      "/pods/clinical-trials/v1/preview?condition=oncology": "/pods/clinical-trials/v1/studies?condition=oncology&limit=50",
+      "/pods/us-regulations/v1/preview?doc_type=rule": "/pods/us-regulations/v1/regulations?doc_type=rule&limit=50",
+      "/pods/macro-fx/v1/preview?base=USD": "/pods/macro-fx/v1/fx?base=USD",
+      "/pods/catastrophe-triggers/v1/preview?feed=earthquakes": "/pods/catastrophe-triggers/v1/earthquakes?limit=50",
+      "/pods/fda-recalls/v1/preview?domain=drug": "/pods/fda-recalls/v1/recalls?domain=drug&limit=50",
+      "/pods/vuln-intel/v1/preview?ecosystem=PyPI&package=langchain": "/pods/vuln-intel/v1/advisories?ecosystem=PyPI&package=langchain&limit=50"
+    };
 
-    async function preview(path) {
+    const copyTimers = new WeakMap();
+    let lastCopyMessage = "";
+
+    function reportCopy(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(copyTimers.get(button));
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+      let message = ok ? "Copied" : "Copy failed";
+      if (message === lastCopyMessage) message += "\u00A0";
+      lastCopyMessage = message;
+      tip.textContent = "";
+      void button.offsetWidth;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+      requestAnimationFrame(() => { tip.textContent = message; });
+      copyTimers.set(button, setTimeout(() => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        tip.textContent = "";
+      }, 2000));
+    }
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const field = Object.assign(document.createElement("textarea"), { value: text });
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand("copy");
+      } finally {
+        field.remove();
+        prev?.focus({ preventScroll: true });
+      }
+    }
+
+    async function copySnippet(button, target) {
+      const text = target.matches("input, textarea") ? target.value : target.innerText.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        reportCopy(button, true);
+      } catch {
+        try {
+          reportCopy(button, legacyCopy(text));
+        } catch {
+          reportCopy(button, false);
+        }
+      }
+    }
+
+    document.addEventListener("command", (event) => {
+      if (event.command === "--copy" && event.source && event.target) {
+        copySnippet(event.source, event.target);
+      }
+    }, true);
+
+    if (!("CommandEvent" in window)) {
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute("commandfor"));
+        if (target) copySnippet(button, target);
+      });
+    }
+
+    async function preview(path, scroll = false) {
       const out = document.getElementById("sandbox-out");
+      const curl = document.getElementById("curl-snippet");
+      const liveTest = document.getElementById("live-test");
+      document.querySelectorAll("[data-preview]").forEach((el) => {
+        el.setAttribute("aria-pressed", String(el.getAttribute("data-preview") === path));
+      });
+      if (curl) {
+        const paidPath = PAID_PATHS[path] || path.replace("/v1/preview", "/v1/data");
+        curl.textContent = `curl -H "X-API-Key: aoe_live_YOUR_KEY" "${ROOT}${paidPath}"`;
+      }
+      if (scroll && liveTest) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        liveTest.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }
       out.textContent = "Fetching live data from " + ROOT + path + " ...";
       try {
         const res = await fetch(ROOT + path);
@@ -397,11 +545,16 @@
       }
     }
 
-    async function buyTier(tier, btn) {
-      const status = document.getElementById("global-status");
+    async function buyTier(tier, btn, statusId = "global-status") {
+      const status = document.getElementById(statusId);
+      const globalStatus = document.getElementById("global-status");
       const topup = document.getElementById("topup-key").value.trim();
+      const origLabel = btn.textContent;
       btn.disabled = true;
-      status.textContent = "Creating secure Stripe Checkout session (" + tier + ")...";
+      btn.textContent = "Opening Stripe Checkout…";
+      const msg = "Creating secure Stripe Checkout session (" + tier + ")...";
+      if (status) status.textContent = msg;
+      if (globalStatus && globalStatus !== status) globalStatus.textContent = msg;
       try {
         const headers = {};
         if (topup.startsWith("aoe_live_")) headers["X-API-Key"] = topup;
@@ -410,11 +563,17 @@
         if (data.checkout_url) {
           window.location.href = data.checkout_url;
         } else {
-          status.textContent = "Checkout error: " + (data.error || "Unknown error");
+          const errMsg = "Checkout error: " + (data.error || "Unknown error");
+          if (status) status.textContent = errMsg;
+          if (globalStatus && globalStatus !== status) globalStatus.textContent = errMsg;
+          btn.textContent = origLabel;
           btn.disabled = false;
         }
       } catch (err) {
-        status.textContent = "Network error: " + err;
+        const netMsg = "Network error: " + err;
+        if (status) status.textContent = netMsg;
+        if (globalStatus && globalStatus !== status) globalStatus.textContent = netMsg;
+        btn.textContent = origLabel;
         btn.disabled = false;
       }
     }
