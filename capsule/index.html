@@ -168,10 +168,13 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
-          <button id="btn-std" class="btn btn-primary" type="submit">Seal Permanently — €0.99 (Stripe / Apple Pay)</button>
+          <button id="btn-std" class="btn btn-primary" type="submit">Claim &amp; Seal #0001 — €0.99 (Apple Pay / Card)</button>
           <button id="btn-pillar" class="btn btn-gold" type="button">Pin Forever as Golden Pillar — €99</button>
           <span id="c-status" class="dim" style="color:var(--accent);" role="status" aria-live="polite"></span>
         </div>
+        <p class="dim" style="font-size:0.8rem;margin-top:-0.25rem;">
+          No account or signup required · Encrypted Stripe Checkout (Card, Apple Pay, Google Pay, Link) · Automatic redirect back to your SHA-256 SVG certificate immediately after payment.
+        </p>
       </form>
     </section>
 
@@ -215,8 +218,15 @@
       const year = document.getElementById("c-year").value || "2036";
       const msg = rawMsg.trim() || PRESETS.ai.msg;
       document.getElementById("p-head").textContent = `CAPSULE · ${cat.toUpperCase()} · TARGET ${year}`;
-      document.getElementById("p-line1").textContent = `"${msg.slice(0, 58)}`;
-      document.getElementById("p-line2").textContent = `${msg.slice(58, 116)}"`;
+      let splitAt = 58;
+      if (msg.length > 58) {
+        const ws = msg.lastIndexOf(" ", 58);
+        if (ws > 24) splitAt = ws;
+      }
+      const line1 = msg.slice(0, splitAt).trimEnd();
+      const rest = msg.slice(splitAt).trimStart();
+      document.getElementById("p-line1").textContent = `"${line1}${rest ? "" : '"'}`;
+      document.getElementById("p-line2").textContent = rest ? `${rest.slice(0, 56)}${rest.length > 56 ? "…" : ""}"` : "";
       document.getElementById("p-author").textContent = `— ${author} · Sealed Dec 2026`;
       try {
         if (window.crypto?.subtle) {
@@ -272,6 +282,8 @@
         const res = await fetch(API_BASE + "/v1/capsules");
         const d = await res.json();
         const caps = d.capsules || [];
+        const nextNum = String(caps.length + 1).padStart(4, "0");
+        btnStd.textContent = `Claim & Seal #${nextNum} — €0.99 (Apple Pay / Card)`;
         if (!caps.length) {
           grid.innerHTML = `<article class="cap-tile" style="border-color:rgba(255,93,46,0.45);">
             <strong style="color:var(--accent);">CAPSULE #0001 IS OPEN</strong>
@@ -319,7 +331,8 @@
       }
       msgInput.removeAttribute("aria-invalid");
       delete statusEl.dataset.error;
-      btn.disabled = true;
+      btnStd.disabled = true;
+      btnPillar.disabled = true;
       statusEl.textContent = tier === "pillar" ? "Opening €99 Golden Pillar Stripe Checkout..." : "Opening €0.99 Stripe Checkout...";
       try {
         const res = await fetch(API_BASE + "/v1/checkout", {
@@ -335,10 +348,11 @@
         });
         const d = await res.json();
         if (d.checkout_url) window.location.href = d.checkout_url;
-        else { statusEl.textContent = d.error || "Checkout error"; btn.disabled = false; }
+        else { statusEl.textContent = d.error || "Checkout error"; btnStd.disabled = false; btnPillar.disabled = false; }
       } catch (e) {
         statusEl.textContent = "Error: " + e;
-        btn.disabled = false;
+        btnStd.disabled = false;
+        btnPillar.disabled = false;
       }
     }
 
