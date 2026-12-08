@@ -49,11 +49,18 @@
     .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.85rem; }
     .field { display:grid; gap:0.3rem; }
     label { font-size:0.84rem; font-weight:600; color:var(--fg); }
-    input, select, textarea { background:#050507; color:var(--fg); border:1px solid var(--border); padding:0.72rem 0.9rem; border-radius:10px; font-size:0.93rem; font-family:inherit; width:100%; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; padding:0.82rem 1.35rem; border-radius:999px; font-weight:700; font-size:0.9rem; cursor:pointer; border:1px solid var(--border); background:#1a1a1f; color:var(--fg); }
+    input, select, textarea { background:#050507; color:var(--fg); border:1px solid var(--border); padding:0.75rem 0.9rem; border-radius:10px; font:inherit; font-size:max(1rem,1em); min-height:48px; width:100%; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    input:user-invalid, textarea:user-invalid { border-color:#ef4444; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0.82rem 1.35rem; border-radius:999px; font-weight:700; font-size:0.95rem; cursor:pointer; border:1px solid var(--border); background:#1a1a1f; color:var(--fg); }
     .btn-primary { background:var(--accent); color:#080808; border-color:transparent; }
     .btn-gold { background:var(--gold); color:#080808; border-color:transparent; }
     .btn:disabled { opacity:0.55; cursor:not-allowed; }
+    .chip-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .chip { background:#16161b; color:var(--fg); border:1px solid var(--border); border-radius:999px; padding:0.48rem 0.9rem; min-height:40px; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .chip[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); background:rgba(255,93,46,0.12); }
+    .perk-strip { display:flex; flex-wrap:wrap; gap:0.75rem 1.25rem; font-size:0.84rem; color:var(--dim); border-top:1px solid var(--border); padding-top:0.85rem; }
+    .perk-strip strong { color:var(--fg); }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
     .cap-tile { background:#0d0d11; border:1px solid var(--border); border-radius:14px; padding:1.15rem; display:grid; gap:0.55rem; }
     .cap-tile.pillar { border-color:rgba(212,175,55,0.65); background:linear-gradient(145deg,#12100a,#0b0b0e); }
@@ -95,57 +102,77 @@
     </section>
 
     <section class="card card-featured">
-      <h2 style="font-family:var(--serif);font-weight:400;font-size:1.75rem;">Seal Your Capsule &amp; Watch Your Certificate Engrave Live</h2>
-      <div class="form-grid">
-        <div class="field">
-          <label for="c-author">Your Name, Handle or Alias</label>
-          <input id="c-author" type="text" maxlength="40" placeholder="e.g. @alex / Maria R." />
+      <h2 id="capsule-form-title" style="font-family:var(--serif);font-weight:400;font-size:1.75rem;">Seal Your Capsule &amp; Watch Your Certificate Engrave Live</h2>
+      <form id="capsule-form" aria-labelledby="capsule-form-title" novalidate style="display:grid;gap:1rem;">
+        <div class="chip-row" role="group" aria-label="One-click starter prompts">
+          <span class="dim" style="font-size:0.82rem;">Quick fill:</span>
+          <button type="button" class="chip" data-preset="ai" aria-pressed="false">AI Agents 2030</button>
+          <button type="button" class="chip" data-preset="vow" aria-pressed="false">Founder Vow 2028</button>
+          <button type="button" class="chip" data-preset="future" aria-pressed="false">10-Year Self Note</button>
+          <button type="button" class="chip" data-preset="macro" aria-pressed="false">Macro / Bitcoin Call</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-author">Your Name, Handle or Alias</label>
+            <input id="c-author" name="author" type="text" maxlength="40" autocomplete="nickname" enterkeyhint="next" placeholder="e.g. @alex / Maria R." />
+          </div>
+          <div class="field">
+            <label for="c-cat">Type</label>
+            <select id="c-cat" name="category">
+              <option value="Prediction">Bold Prediction</option>
+              <option value="Time Capsule">Time Capsule Note</option>
+              <option value="Founder Vow">Founder Vow</option>
+              <option value="Dedication">Love / Dedication</option>
+              <option value="Manifesto">Manifesto</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-year">Target Year</label>
+            <select id="c-year" name="unlock_year">
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2030">2030</option>
+              <option value="2036" selected>2036 (10-Year Capsule)</option>
+              <option value="2050">2050</option>
+            </select>
+          </div>
         </div>
         <div class="field">
-          <label for="c-cat">Type</label>
-          <select id="c-cat">
-            <option value="Prediction">Bold Prediction</option>
-            <option value="Time Capsule">Time Capsule Note</option>
-            <option value="Founder Vow">Founder Vow</option>
-            <option value="Dedication">Love / Dedication</option>
-            <option value="Manifesto">Manifesto</option>
-          </select>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;">
+            <label for="c-msg">Your Permanent Prediction or Message <span aria-hidden="true">*</span></label>
+            <span id="c-count" class="dim" style="font-size:0.8rem;">0 / 220</span>
+          </div>
+          <textarea id="c-msg" name="message" rows="2" minlength="4" maxlength="220" required enterkeyhint="done" aria-describedby="c-msg-help c-status" placeholder="Write yours or tap a Quick Fill preset above..."></textarea>
+          <span id="c-msg-help" class="dim" style="font-size:0.8rem;">Minimum 4 characters, maximum 220 characters. Engraved verbatim into your SHA-256 proof.</span>
         </div>
-        <div class="field">
-          <label for="c-year">Target Year</label>
-          <select id="c-year">
-            <option value="2027">2027</option>
-            <option value="2028">2028</option>
-            <option value="2030">2030</option>
-            <option value="2036" selected>2036 (10-Year Capsule)</option>
-            <option value="2050">2050</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="c-msg">Your Permanent Prediction or Message (max 220 chars)</label>
-        <textarea id="c-msg" rows="2" maxlength="220" placeholder="By 2030, autonomous agents will run more than half of all SaaS micro-businesses."></textarea>
-      </div>
 
-      <div style="background:#040406;border:1px solid var(--border);border-radius:12px;padding:1rem;display:grid;place-items:center;">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="680" height="240" style="width:100%;max-width:680px;height:auto;" role="img" aria-label="Live preview of your cryptographic proof certificate">
-          <rect width="680" height="240" rx="14" fill="#070709" />
-          <rect x="10" y="10" width="660" height="220" rx="10" fill="none" stroke="#ff5d2e" stroke-opacity="0.7" stroke-width="1.2" />
-          <text x="340" y="40" text-anchor="middle" fill="#ff5d2e" font-family="Inter,system-ui,sans-serif" font-size="10.5" letter-spacing="3" font-weight="700">LIVE PREVIEW · SEAL PERMANENTLY FOR €0.99</text>
-          <text id="p-head" x="340" y="72" text-anchor="middle" fill="#f5f3ee" font-family="Fraunces,Georgia,serif" font-size="21">CAPSULE · PREDICTION · TARGET 2036</text>
-          <line x1="120" y1="86" x2="560" y2="86" stroke="#ff5d2e" stroke-opacity="0.3" />
-          <text id="p-line1" x="340" y="122" text-anchor="middle" fill="#f5f3ee" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="17">"By 2030, autonomous agents will run more than half of all</text>
-          <text id="p-line2" x="340" y="146" text-anchor="middle" fill="#f5f3ee" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="17">SaaS micro-businesses."</text>
-          <text id="p-author" x="340" y="182" text-anchor="middle" fill="#ff5d2e" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600">— Anonymous Witness · Dec 2026</text>
-          <text id="p-hash" x="340" y="212" text-anchor="middle" fill="#9a958b" font-family="ui-monospace,monospace" font-size="10.5">SHA-256 PREVIEW · IMMUTABLE UPON SETTLEMENT</text>
-        </svg>
-      </div>
+        <div style="background:#040406;border:1px solid var(--border);border-radius:12px;padding:1rem;display:grid;place-items:center;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="680" height="240" style="width:100%;max-width:680px;height:auto;" role="img" aria-label="Live preview of your cryptographic proof certificate">
+            <rect width="680" height="240" rx="14" fill="#070709" />
+            <rect x="10" y="10" width="660" height="220" rx="10" fill="none" stroke="#ff5d2e" stroke-opacity="0.7" stroke-width="1.2" />
+            <text x="340" y="40" text-anchor="middle" fill="#ff5d2e" font-family="Inter,system-ui,sans-serif" font-size="10.5" letter-spacing="3" font-weight="700">LIVE PREVIEW · SEAL PERMANENTLY FOR €0.99</text>
+            <text id="p-head" x="340" y="72" text-anchor="middle" fill="#f5f3ee" font-family="Fraunces,Georgia,serif" font-size="21">CAPSULE · PREDICTION · TARGET 2036</text>
+            <line x1="120" y1="86" x2="560" y2="86" stroke="#ff5d2e" stroke-opacity="0.3" />
+            <text id="p-line1" x="340" y="122" text-anchor="middle" fill="#f5f3ee" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="17">"By 2030, autonomous agents will run more than half of all</text>
+            <text id="p-line2" x="340" y="146" text-anchor="middle" fill="#f5f3ee" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="17">SaaS micro-businesses."</text>
+            <text id="p-author" x="340" y="182" text-anchor="middle" fill="#ff5d2e" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600">— Anonymous Witness · Dec 2026</text>
+            <text id="p-hash" x="340" y="212" text-anchor="middle" fill="#9a958b" font-family="ui-monospace,monospace" font-size="10.5">SHA-256 PREVIEW · IMMUTABLE UPON SETTLEMENT</text>
+          </svg>
+        </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
-        <button id="btn-std" class="btn btn-primary" type="button" onclick="seal('standard', this)">Seal Permanently — €0.99 (Stripe / Apple Pay)</button>
-        <button id="btn-pillar" class="btn btn-gold" type="button" onclick="seal('pillar', this)">Pin Forever as Golden Pillar — €99</button>
-        <span id="c-status" class="dim" style="color:var(--accent);" aria-live="polite"></span>
-      </div>
+        <div class="perk-strip">
+          <span><strong>Included immediately:</strong></span>
+          <span>1. Permanent archive slot (#0001 open)</span>
+          <span>2. Verifiable SHA-256 hash &amp; JSON ledger</span>
+          <span>3. Instant SVG certificate for X / LinkedIn</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
+          <button id="btn-std" class="btn btn-primary" type="submit">Seal Permanently — €0.99 (Stripe / Apple Pay)</button>
+          <button id="btn-pillar" class="btn btn-gold" type="button">Pin Forever as Golden Pillar — €99</button>
+          <span id="c-status" class="dim" style="color:var(--accent);" role="status" aria-live="polite"></span>
+        </div>
+      </form>
     </section>
 
     <section style="display:grid;gap:1rem;">
@@ -167,12 +194,26 @@
   <script>
     const API_BASE = "https://aoe-gv-engine.fly.dev/capsule";
     const statusEl = document.getElementById("c-status");
+    const msgInput = document.getElementById("c-msg");
+    const countEl = document.getElementById("c-count");
+    const formEl = document.getElementById("capsule-form");
+    const btnStd = document.getElementById("btn-std");
+    const btnPillar = document.getElementById("btn-pillar");
+
+    const PRESETS = {
+      ai: { cat: "Prediction", year: "2030", msg: "By 2030, autonomous AI agents will operate more than half of all independent software businesses." },
+      vow: { cat: "Founder Vow", year: "2028", msg: "By 2028 I will ship my flagship product to 1,000 paying customers without taking VC dilution." },
+      future: { cat: "Time Capsule", year: "2036", msg: "Dear 2036 me: remember what you risked in Dec 2026 and stay relentless about what truly matters." },
+      macro: { cat: "Prediction", year: "2030", msg: "Before 2030, programmable machine-to-machine HTTP 402 micropayments will rival traditional card rails for APIs." }
+    };
 
     async function updatePreview() {
+      const rawMsg = msgInput.value;
+      countEl.textContent = `${rawMsg.length} / 220`;
       const author = document.getElementById("c-author").value.trim() || "Anonymous Witness";
       const cat = document.getElementById("c-cat").value || "Prediction";
       const year = document.getElementById("c-year").value || "2036";
-      const msg = document.getElementById("c-msg").value.trim() || "By 2030, autonomous agents will run more than half of all SaaS micro-businesses.";
+      const msg = rawMsg.trim() || PRESETS.ai.msg;
       document.getElementById("p-head").textContent = `CAPSULE · ${cat.toUpperCase()} · TARGET ${year}`;
       document.getElementById("p-line1").textContent = `"${msg.slice(0, 58)}`;
       document.getElementById("p-line2").textContent = `${msg.slice(58, 116)}"`;
@@ -187,9 +228,42 @@
     }
 
     for (const id of ["c-author", "c-cat", "c-year", "c-msg"]) {
-      document.getElementById(id).addEventListener("input", updatePreview);
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "c-msg" && msgInput.value.trim().length >= 4) {
+          msgInput.removeAttribute("aria-invalid");
+          if (statusEl.dataset.error === "1") {
+            statusEl.textContent = "";
+            delete statusEl.dataset.error;
+          }
+        }
+        updatePreview();
+      });
       document.getElementById(id).addEventListener("change", updatePreview);
     }
+
+    document.querySelectorAll(".chip[data-preset]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const preset = PRESETS[chip.dataset.preset];
+        if (!preset) return;
+        document.querySelectorAll(".chip[data-preset]").forEach((c) => c.setAttribute("aria-pressed", c === chip ? "true" : "false"));
+        document.getElementById("c-cat").value = preset.cat;
+        document.getElementById("c-year").value = preset.year;
+        msgInput.value = preset.msg;
+        msgInput.removeAttribute("aria-invalid");
+        if (statusEl.dataset.error === "1") {
+          statusEl.textContent = "";
+          delete statusEl.dataset.error;
+        }
+        updatePreview();
+        msgInput.focus();
+      });
+    });
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      seal("standard", btnStd);
+    });
+    btnPillar.addEventListener("click", () => seal("pillar", btnPillar));
     updatePreview();
 
     async function loadArchive() {
@@ -235,12 +309,16 @@
     }
 
     async function seal(tier, btn) {
-      const msg = document.getElementById("c-msg").value.trim();
+      const msg = msgInput.value.trim();
       if (msg.length < 4) {
-        statusEl.textContent = "Write your prediction or message (at least 4 characters) first.";
-        document.getElementById("c-msg").focus();
+        msgInput.setAttribute("aria-invalid", "true");
+        statusEl.dataset.error = "1";
+        statusEl.textContent = "Write at least 4 characters (or tap a Quick Fill preset) before sealing.";
+        msgInput.focus();
         return;
       }
+      msgInput.removeAttribute("aria-invalid");
+      delete statusEl.dataset.error;
       btn.disabled = true;
       statusEl.textContent = tier === "pillar" ? "Opening €99 Golden Pillar Stripe Checkout..." : "Opening €0.99 Stripe Checkout...";
       try {
