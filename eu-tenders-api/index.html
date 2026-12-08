@@ -141,9 +141,13 @@
         country ISO3, and full-text keyword. Built for B2B sales teams, procurement intelligence, and autonomous AI agents.
       </p>
       <div class="actions">
-        <button id="buy-btn" class="btn btn-primary" type="button" onclick="startCheckout()">
-          Get Instant API Key — €29 (1,000 calls)
+        <button class="btn btn-primary" type="button" onclick="startTierCheckout('nano', this)">
+          Impulse Try — €0.99 (15 calls)
         </button>
+        <button id="buy-btn" class="btn" type="button" onclick="startCheckout()">
+          B2B Pack — €29 (1,000 calls)
+        </button>
+        <a class="btn" href="https://apify.com/lrnz/aoe-eu-ted-tenders-intelligence" target="_blank" rel="noopener">Run on Apify ($0.01/run) ↗</a>
         <a class="btn" href="#sandbox">Try Live Preview Free</a>
         <a class="btn" href="https://aoe-gv-engine.fly.dev/pods/eu-ted/openapi.json" target="_blank" rel="noopener">Import OpenAPI</a>
       </div>
@@ -169,9 +173,9 @@
 
     <section class="grid" aria-label="Pricing and Integration Options">
       <div class="card">
-        <h3>B2B API Key Pack</h3>
-        <div class="price">€29</div>
-        <p class="dim">One-time via Stripe Checkout. Includes <strong>1,000 verified live calls</strong> (up to 50 tenders/call = up to 50,000 notices). Your <code>aoe_live_...</code> key is displayed instantly after payment.</p>
+        <h3>Instant API Key Packs</h3>
+        <div class="price">€0.99 <span class="dim">/ 15 calls · €29 / 1,000</span></div>
+        <p class="dim">One-time via Stripe Checkout (`nano` €0.99 across all 10 Global Visions feeds, or `€29` for 1,000 calls up to 50 tenders/call). Your <code>aoe_live_...</code> key displays instantly after payment.</p>
       </div>
       <div class="card">
         <h3>Machine-to-Machine (HTTP 402)</h3>
@@ -216,6 +220,25 @@
         out.textContent = JSON.stringify(data, null, 2);
       } catch (err) {
         out.textContent = "Error: " + err;
+      }
+    }
+
+    async function startTierCheckout(tier, btn) {
+      const status = document.getElementById("checkout-status");
+      btn.disabled = true;
+      status.textContent = "Creating secure Stripe Checkout session (" + tier + ")...";
+      try {
+        const res = await fetch("https://aoe-gv-engine.fly.dev/v1/checkout/" + tier, { method: "POST" });
+        const data = await res.json();
+        if (data.checkout_url) {
+          window.location.href = data.checkout_url;
+        } else {
+          status.textContent = "Unable to start checkout: " + (data.error || "Unknown error");
+          btn.disabled = false;
+        }
+      } catch (err) {
+        status.textContent = "Network error: " + err;
+        btn.disabled = false;
       }
     }
 
